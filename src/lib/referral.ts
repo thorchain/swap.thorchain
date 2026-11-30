@@ -3,7 +3,7 @@
 // server can credit swaps to the link that brought the user in.
 
 const STORAGE_KEY = 'tc:referral'
-const ATTRIBUTION_WINDOW_MS = 30 * 24 * 60 * 60 * 1000
+const ATTRIBUTION_WINDOW_MS = 365 * 24 * 60 * 60 * 1000
 const QUERY_PARAM = 'ref'
 
 // Kept in sync with normalizeReferralCode() in tcswap-server.
@@ -74,7 +74,7 @@ export function referralHeaders(): Record<string, string> {
 /**
  * Reads `?ref=` off the current URL, stores it, and reports the click-through.
  * A later link overwrites an earlier one — last touch wins, and re-arriving on
- * the same link restarts the 30-day window.
+ * the same link restarts the 365-day window.
  */
 export async function captureReferral(): Promise<void> {
   if (typeof window === 'undefined') return
