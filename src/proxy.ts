@@ -88,13 +88,17 @@ export async function proxy(req: NextRequest) {
     })
   }
 
+  // A tab of this subdomain's page (bond.thorchain.org/unbond); next.config rewrites it to the page
+  const owner = SUBDOMAIN_ROUTES.find(r => r.host === host)
+  if (owner?.tabs?.includes(pathname.slice(1))) return NextResponse.next()
+
   for (const route of SUBDOMAIN_ROUTES) {
     if (pathname === route.path || pathname.startsWith(route.path + '/')) {
-      return NextResponse.redirect(`https://${route.host}/${search}`)
+      const tab = pathname.slice(route.path.length + 1)
+      return NextResponse.redirect(`https://${route.host}/${route.tabs?.includes(tab) ? tab : ''}${search}`)
     }
   }
 
-  const owner = SUBDOMAIN_ROUTES.find(r => r.host === host)
   if (owner && pathname !== '/' && !pathname.includes('.')) {
     return NextResponse.redirect(`https://${PRIMARY_HOST}${pathname}${search}`)
   }

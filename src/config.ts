@@ -25,11 +25,25 @@ export const AppConfig = {
 
 export const PRIMARY_HOST = 'swap.thorchain.org'
 
-export const SUBDOMAIN_ROUTES = [
+// Bond is the page itself; every other tab has its own URL: bond.thorchain.org/unbond, or /bond/unbond off the subdomain
+export const BOND_PATH_TABS = ['unbond', 'rebond', 'yield', 'track'] as const
+export const BOND_TABS = ['bond', ...BOND_PATH_TABS] as const
+export type BondTab = (typeof BOND_TABS)[number]
+
+export const BOND_HOST = 'bond.thorchain.org'
+
+interface SubdomainRoute {
+  path: string
+  host: string
+  // First path segments the subdomain serves itself, as tabs of its page
+  tabs?: readonly string[]
+}
+
+export const SUBDOMAIN_ROUTES: readonly SubdomainRoute[] = [
   { path: '/tcy', host: 'tcy.thorchain.org' },
-  { path: '/bond', host: 'bond.thorchain.org' },
+  { path: '/bond', host: BOND_HOST, tabs: BOND_PATH_TABS },
   { path: '/memo', host: 'memo.thorchain.org' },
   { path: '/pool', host: 'pool.thorchain.org' },
   { path: '/thorname', host: 'thorname.thorchain.org' },
   { path: '/affiliate', host: 'affiliate.thorchain.org' }
-] as const
+]

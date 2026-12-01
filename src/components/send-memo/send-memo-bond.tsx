@@ -2,7 +2,7 @@
 
 import { ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { useSearchParams } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { Chain, USwapNumber } from '@tcswap/core'
 import { LoaderCircle } from 'lucide-react'
@@ -33,10 +33,7 @@ import { deleteCookie, readCookie, writeCookie } from '@/lib/cookies'
 import { getUSwap } from '@/lib/wallets'
 import { WalletAccount } from '@/store/wallets-store'
 import { cn, toCurrencyFixed } from '@/lib/utils'
-
-type BondTab = 'bond' | 'unbond' | 'rebond' | 'yield' | 'track'
-
-const BOND_TABS: BondTab[] = ['bond', 'unbond', 'rebond', 'yield', 'track']
+import { BOND_HOST, BOND_PATH_TABS, BOND_TABS, BondTab } from '@/config'
 
 const RUNE_IDENTIFIER = 'THOR.RUNE'
 const RATE_IDS = [RUNE_IDENTIFIER]
@@ -49,7 +46,33 @@ function writeBondAddressParam(value: string): void {
   const url = new URL(window.location.href)
   if (value) url.searchParams.set(BOND_ADDRESS_PARAM, value)
   else url.searchParams.delete(BOND_ADDRESS_PARAM)
-  window.history.replaceState(window.history.state, '', url)
+  // Null like writeTabPath: an address written behind Next's back is dropped when it next syncs the URL
+  window.history.replaceState(null, '', url)
+}
+
+// The page sits at the root of its own subdomain and under /bond everywhere else
+function bondBasePath(): string {
+  return window.location.hostname === BOND_HOST ? '' : '/bond'
+}
+
+// A tab in the path wins; a bare link with a bond address is one to the tracker
+function tabFromLocation(): BondTab {
+  const { pathname, search } = window.location
+  const prefix = bondBasePath() + '/'
+  const segment = pathname.startsWith(prefix) ? pathname.slice(prefix.length) : ''
+  const fallback = new URLSearchParams(search).get(BOND_ADDRESS_PARAM)?.trim() ? 'track' : 'bond'
+  return BOND_PATH_TABS.find(key => key === segment) ?? fallback
+}
+
+// A history entry per tab, so each has a URL to link to and Back returns to the previous one.
+// The state is null on purpose: handed its own state back, Next skips the URL and usePathname goes stale
+function writeTabPath(tab: BondTab, replace = false): void {
+  const url = new URL(window.location.href)
+  // Bond is the page's own URL, with no segment
+  url.pathname = (tab === 'bond' ? bondBasePath() : `${bondBasePath()}/${tab}`) || '/'
+  if (tab !== 'track') url.searchParams.delete(BOND_ADDRESS_PARAM)
+  if (replace) window.history.replaceState(null, '', url)
+  else window.history.pushState(null, '', url)
 }
 
 interface BondFormProps {
@@ -57,7 +80,7 @@ interface BondFormProps {
   initialTab?: BondTab
 }
 
-export function SendMemoBond({ account, initialTab = 'bond' }: BondFormProps) {
+export function SendMemoBond({ account, initialTab }: BondFormProps) {
   const t = useTranslations('send')
   const uSwap = getUSwap()
   const queryClient = useQueryClient()
@@ -73,7 +96,30 @@ export function SendMemoBond({ account, initialTab = 'bond' }: BondFormProps) {
   const searchParams = useSearchParams()
   const bondAddressParam = searchParams.get(BOND_ADDRESS_PARAM)?.trim() ?? ''
 
-  const [tab, setTab] = useState<BondTab>(bondAddressParam ? 'track' : initialTab)
+  const [tab, setTab] = useState<BondTab>(initialTab ?? (bondAddressParam ? 'track' : 'bond'))
+  const shownTab = useRef(tab)
+  const selectTab = (key: BondTab) => {
+    shownTab.current = key
+    setTab(key)
+    setAmount('')
+    setYieldPercent('')
+    setPayoutAddress('')
+  }
+
+  // A bare link with a bond address opened the tracker: give it the tracker's URL, or clearing the address would leave Bond's
+  useEffect(() => {
+    if (shownTab.current === 'track' && window.location.pathname !== `${bondBasePath()}/track`) writeTabPath('track', true)
+  }, [])
+
+  // Back and Forward move between the tab URLs without a navigation
+  const pathname = usePathname()
+  useEffect(() => {
+    const next = tabFromLocation()
+    if (next !== shownTab.current) selectTab(next)
+    // A tracker entry reached through history shows the address in its own URL
+    const address = next === 'track' ? new URLSearchParams(window.location.search).get(BOND_ADDRESS_PARAM)?.trim() : ''
+    if (address && address !== bondAddress.trim()) chooseBondAddress(address)
+  }, [pathname])
   const [nodeAddress, setNodeAddress] = useState('')
   const [bondAddress, setBondAddress] = useState(bondAddressParam)
   // Once set, the connected wallet no longer fills the address in
@@ -319,11 +365,9 @@ export function SendMemoBond({ account, initialTab = 'bond' }: BondFormProps) {
           <button
             key={key}
             onClick={() => {
-              setTab(key)
-              setAmount('')
-              setYieldPercent('')
-              setPayoutAddress('')
-              if (key !== 'track') writeBondAddressParam('')
+              if (key === tab) return
+              selectTab(key)
+              writeTabPath(key)
             }}
             className={cn('cursor-pointer transition-colors', tab === key ? 'text-txt-contrast-1-default' : 'text-txt-text-modal')}
           >
