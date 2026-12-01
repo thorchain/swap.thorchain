@@ -11,6 +11,7 @@ import { AssetIcon } from '@/components/asset-icon'
 import { chainLabel } from '@/components/connect-wallet/config'
 import { Asset } from '@/components/swap/asset'
 import { useModeAssets } from '@/hooks/use-assets'
+import { useHaltedPools } from '@/hooks/use-halted-pools'
 import { useIsWidget } from '@/hooks/use-is-widget'
 import { useMemolessAssets } from '@/hooks/use-memoless-assets'
 import { useMimir } from '@/hooks/use-mimir'
@@ -65,13 +66,14 @@ export const SwapSelectAsset = ({ isOpen, onOpenChange, selected, onSelectAsset 
 
   const { assets } = useModeAssets()
   const { mimir, mayaMimir } = useMimir()
+  const haltedPools = useHaltedPools()
   const { assets: memolessAssets } = useMemolessAssets()
   const isPrivateSwap = useIsPrivateSwap()
 
   const memolessIdentifiers = useMemo(() => memolessAssets && new Set(memolessAssets.map(a => a.asset)), [memolessAssets])
 
-  // A Mimir halt stops the native protocols; a private swap never touches them.
-  const isHalted = (asset: Asset) => !isPrivateSwap && isAssetHalted(asset, mimir, mayaMimir)
+  // A halted chain or paused pool stops the native protocols; a private swap never touches them.
+  const isHalted = (asset: Asset) => !isPrivateSwap && isAssetHalted(asset, mimir, mayaMimir, haltedPools)
 
   const chainMap: Map<FilterChain, Asset[]> = useMemo(() => {
     if (!assets?.length) return new Map()

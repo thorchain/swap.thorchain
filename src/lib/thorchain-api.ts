@@ -74,6 +74,7 @@ export const getThorLastBlock = async (): Promise<number> => {
 export interface ThorPool {
   asset: string
   status: string
+  trading_halted?: boolean
   balance_asset: string
   balance_rune: string
   asset_tor_price: string
