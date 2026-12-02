@@ -74,6 +74,7 @@ export const getThorLastBlock = async (): Promise<number> => {
 export interface ThorPool {
   asset: string
   status: string
+  trading_halted?: boolean
   balance_asset: string
   balance_rune: string
   asset_tor_price: string
@@ -81,7 +82,8 @@ export interface ThorPool {
 }
 
 export const getThorPools = async (): Promise<ThorPool[]> => {
-  return thornode.get('/thorchain/pools').then(res => res.data)
+  // Bounded, so a stalled node fails over instead of leaving its callers waiting
+  return thornode.get('/thorchain/pools', { timeout: 10_000 }).then(res => res.data)
 }
 
 // A single LP position from Midgard's member view. All numeric fields are

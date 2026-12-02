@@ -2,7 +2,7 @@
 // client-side for an attribution window.
 
 const STORAGE_KEY = 'tc:referral'
-const ATTRIBUTION_WINDOW_MS = 30 * 24 * 60 * 60 * 1000
+const ATTRIBUTION_WINDOW_MS = 365 * 24 * 60 * 60 * 1000
 const QUERY_PARAM = 'ref'
 
 // Kept in sync with normalizeReferralCode() in tcswap-server.
@@ -66,7 +66,7 @@ export function getReferralCode(): string | null {
 
 /**
  * Reads `?ref=` off the current URL and stores it. A later link overwrites an earlier one — last
- * touch wins, and re-arriving on the same link restarts the 30-day window.
+ * touch wins, and re-arriving on the same link restarts the 365-day window.
  *
  * The aggregator's /v3 API has no referral endpoint and takes no per-request referral code (partners
  * are attributed by their own API key), so the code is only kept here, not reported.

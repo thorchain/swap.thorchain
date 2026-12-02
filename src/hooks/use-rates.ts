@@ -16,6 +16,7 @@ import {
   getMidgardRunePrice
 } from '@/lib/api'
 import { isHoudiniProvider } from '@/lib/swap-helpers'
+import { getThorPools } from '@/lib/thorchain-api'
 import { useIsLimitSwap } from '@/store/limit-swap-store'
 import { useIsPrivateSwap } from '@/store/private-swap-store'
 
@@ -36,6 +37,28 @@ const PRICE_TTL = 3 * 60_000
 const isMayaProvider = (provider?: ProviderName) => provider === ProviderName.MAYACHAIN || provider === ProviderName.MAYACHAIN_STREAMING
 const isThorProvider = (provider?: ProviderName) => provider === ProviderName.THORCHAIN || provider === ProviderName.THORCHAIN_STREAMING
 
+const TOR_UNIT = 1e8
+
+// THORChain USD prices come from THORNode, in TOR - the chain's own USD unit of account, the median of its
+// stablecoin pools. Midgard's `assetPriceUSD` is rebuilt from the pool depths it tracks event by event, and
+// those drift from the real balances: ETH.USDT and BSC.USDT read $0.83 and $0.57 while the chain swapped them
+// at $1 (issue #220). Midgard is only the fallback for a THORNode outage.
+const getThorPrices = async (): Promise<[{ asset: string; price: number }[], number]> => {
+  try {
+    const pools = await getThorPools()
+    // RUNE is priced off the deepest pool: a pool's TOR price is RUNE's TOR price times its RUNE/asset ratio.
+    const deepest = pools.reduce((a, b) => (parseFloat(b.balance_rune) > parseFloat(a.balance_rune) ? b : a))
+    const runePrice = ((parseFloat(deepest.asset_tor_price) / TOR_UNIT) * parseFloat(deepest.balance_asset)) / parseFloat(deepest.balance_rune)
+    // With no stablecoin pool to anchor TOR the node answers 200 with every price at zero
+    if (!(runePrice > 0)) throw new Error('THORNode has no TOR prices')
+    return [pools.map(pool => ({ asset: pool.asset, price: parseFloat(pool.asset_tor_price) / TOR_UNIT })), runePrice]
+  } catch (error) {
+    console.warn('THORNode prices unavailable, falling back to Midgard', error)
+    const [pools, runePrice] = await Promise.all([getMidgardPools(), getMidgardRunePrice()])
+    return [pools.map(pool => ({ asset: pool.asset, price: parseFloat(pool.assetPriceUSD) })), runePrice]
+  }
+}
+
 // Where a price comes from depends on the route:
 //   - a THORChain or Maya route: that protocol's own pools, the price the swap executes against;
 //   - another provider's route: the market first, through the asset's CoinGecko id, then the pools;
@@ -49,13 +72,12 @@ export const useRates = (identifiers: string[], provider?: ProviderName): { rate
 
   const queryClient = useQueryClient()
 
-  const { data: midgardData, isLoading: midgardLoading } = useQuery({
+  const { data: poolData, isLoading: poolLoading } = useQuery({
     queryKey: POOL_PRICES_KEY,
     queryFn: async () => {
       // Maya's Midgard being down must not cost THORChain's prices, so its two reads fail softly.
-      const [pools, runePrice, mayaPools, cacaoPrice] = await Promise.all([
-        getMidgardPools(),
-        getMidgardRunePrice(),
+      const [[pools, runePrice], mayaPools, cacaoPrice] = await Promise.all([
+        getThorPrices(),
         getMayaMidgardPools().catch(() => undefined),
         getMayaMidgardCacaoPrice().catch(() => NaN)
       ])
@@ -76,7 +98,7 @@ export const useRates = (identifiers: string[], provider?: ProviderName): { rate
       }
 
       for (const pool of pools) {
-        const price = parseFloat(pool.assetPriceUSD)
+        const price = pool.price
         if (pool.asset && !isNaN(price) && price > 0) {
           thor[pool.asset.toLowerCase()] = new USwapNumber(price)
 
@@ -113,7 +135,7 @@ export const useRates = (identifiers: string[], provider?: ProviderName): { rate
     retry: 2
   })
 
-  // Collect Solana mint addresses for tokens not covered by Midgard pools
+  // Collect Solana mint addresses for tokens not covered by THORChain/Maya pools
   const solanaMints = useMemo(() => {
     const mints: string[] = []
     for (const id of identifiers) {
@@ -207,17 +229,17 @@ export const useRates = (identifiers: string[], provider?: ProviderName): { rate
   // so only what they do not price is asked for - once they have answered (or failed to).
   const geckoTargets = useMemo(() => {
     const targets: { id: string; geckoId: string }[] = []
-    if (!geckoMap || isNativeRoute || (!marketFirst && midgardLoading)) return targets
+    if (!geckoMap || isNativeRoute || (!marketFirst && poolLoading)) return targets
 
     for (const id of identifiers) {
       const key = id.toLowerCase()
-      if (!marketFirst && (midgardData?.thor[poolKey(key)] ?? midgardData?.maya[poolKey(key)])) continue
+      if (!marketFirst && (poolData?.thor[poolKey(key)] ?? poolData?.maya[poolKey(key)])) continue
 
       const geckoId = geckoMap[key]
       if (geckoId) targets.push({ id, geckoId })
     }
     return targets
-  }, [identifiers, geckoMap, isNativeRoute, marketFirst, midgardData, midgardLoading])
+  }, [identifiers, geckoMap, isNativeRoute, marketFirst, poolData, poolLoading])
 
   const geckoIds = useMemo(() => Array.from(new Set(geckoTargets.map(t => t.geckoId))), [geckoTargets])
 
@@ -247,11 +269,11 @@ export const useRates = (identifiers: string[], provider?: ProviderName): { rate
 
   if (marketFirst) Object.assign(rates, market)
 
-  if (midgardData) {
+  if (poolData) {
     // Price from the route's own network first
     const preferMaya = isMayaProvider(provider)
-    const primary = preferMaya ? midgardData.maya : midgardData.thor
-    const secondary = preferMaya ? midgardData.thor : midgardData.maya
+    const primary = preferMaya ? poolData.maya : poolData.thor
+    const secondary = preferMaya ? poolData.thor : poolData.maya
     for (const id of identifiers) {
       const key = id.toLowerCase()
       const priceKey = poolKey(key)
@@ -315,7 +337,7 @@ export const useRates = (identifiers: string[], provider?: ProviderName): { rate
     rates,
     logos,
     isLoading:
-      midgardLoading ||
+      poolLoading ||
       dexScreenerPending ||
       dexScreenerEthPending ||
       dexScreenerNearPending ||

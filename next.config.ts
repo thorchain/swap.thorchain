@@ -52,11 +52,12 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return {
-      beforeFiles: SUBDOMAIN_ROUTES.map(({ host, path }) => ({
-        source: '/',
-        has: [{ type: 'host', value: host }],
-        destination: path
-      })),
+      beforeFiles: SUBDOMAIN_ROUTES.flatMap(({ host, path, tabs }) => {
+        const has = [{ type: 'host' as const, value: host }]
+        const root = { source: '/', has, destination: path }
+        // bond.thorchain.org/unbond -> /bond/unbond
+        return tabs ? [root, { source: `/:tab(${tabs.join('|')})`, has, destination: `${path}/:tab` }] : [root]
+      }),
       afterFiles: [],
       fallback: []
     }
