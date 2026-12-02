@@ -148,7 +148,7 @@ export const SwapButton = ({ instantSwapSupported, instantSwapAvailable }: SwapB
         return {
           text: t('button.connectWallet', { chain: chainLabel(assetFrom.chain) }),
           spinner: false,
-          accent: false,
+          accent: true,
           onClick: () => {
             if (externalWalletMode) {
               if (!isMemolessHalted) toast.warning(tWallet('externalWalletAssetUnsupported'))
