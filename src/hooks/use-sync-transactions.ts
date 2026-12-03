@@ -5,7 +5,15 @@ import { AxiosError } from 'axios'
 import { getLegacySwapStatus, getTrack } from '@/lib/api'
 import { isHoudiniProvider, isMayaProvider } from '@/lib/swap-helpers'
 import { getTransferStatus, transferDropWindow } from '@/lib/transfer-status'
-import { isDepositChannel, SendTransaction, TxStatus, usePendingTransactions, useSetTransactionDetails, useSetTransactionStatus } from '@/store/transaction-store'
+import {
+  isDepositChannel,
+  SendTransaction,
+  Transaction,
+  TxStatus,
+  usePendingTransactions,
+  useSetTransactionDetails,
+  useSetTransactionStatus
+} from '@/store/transaction-store'
 
 // A send still unseen past its drop window becomes 'unknown' - but only after this many inconclusive
 // lookups, at most one per poll interval, so a single erroring or lagging node can't freeze a
@@ -47,16 +55,34 @@ const syncSend = async (tx: SendTransaction, setStatus: (uid: string, status: Tx
   return lookup.status
 }
 
+// Placed before the aggregator tracked by uuid. Only a THORChain or Maya swap that was broadcast can
+// still be followed, on the protocol itself, by its inbound hash; v3 knows the others (Houdini, NEAR,
+// a memoless deposit with no hash) only by a uuid they never got, and Houdini's own order lookup
+// needs the server's partner key.
+// How long such a swap keeps the last status this app saw before it reads as 'unknown': long enough for
+// one still running to finish (the history links a Houdini order's page meanwhile), short enough that a
+// settled one does not show as in progress for good.
+const LEGACY_STATUS_KEPT_MS = 24 * 60 * 60 * 1000
+const UNTRACKABLE_CHECK_MS = 60_000
+
+const isUntrackableLegacySwap = (tx: Transaction) => {
+  if (tx.kind === 'send' || tx.uuid) return false
+  const isNative = tx.provider === ProviderName.THORCHAIN || tx.provider === ProviderName.THORCHAIN_STREAMING || isMayaProvider(tx.provider)
+  return typeof tx.hash !== 'string' || !tx.hash || !isNative
+}
+
 export const useSyncTransactions = () => {
   const pendingTransactions = usePendingTransactions()
   const setTransactionDetails = useSetTransactionDetails()
   const setTransactionStatus = useSetTransactionStatus()
 
   const queries = pendingTransactions.map(tx => {
+    const untrackable = isUntrackableLegacySwap(tx)
     return {
       queryKey: ['transaction', tx.uid],
-      // Sends hit public nodes and keyless explorers, so they poll slower.
-      refetchInterval: tx.kind === 'send' ? SEND_POLL_MS : 5_000,
+      // Sends hit public nodes and keyless explorers, so they poll slower. A swap nothing can track makes
+      // no request at all: it is only re-checked against the clock (a lapsed deposit window, its status's age).
+      refetchInterval: untrackable ? UNTRACKABLE_CHECK_MS : tx.kind === 'send' ? SEND_POLL_MS : 5_000,
       // syncSend counts failed lookups itself.
       ...(tx.kind === 'send' && { retry: false }),
       refetchIntervalInBackground: false,
@@ -77,11 +103,11 @@ export const useSyncTransactions = () => {
         }
 
         if (!tx.uuid) {
-          // Placed before the aggregator tracked by uuid. Only a THORChain or Maya swap that was
-          // broadcast can still be followed, on the protocol itself, by its inbound hash.
-          const isNative = tx.provider === ProviderName.THORCHAIN || tx.provider === ProviderName.THORCHAIN_STREAMING || isMayaProvider(tx.provider)
-          if (typeof tx.hash !== 'string' || !tx.hash || !isNative) {
-            setTransactionStatus(tx.uid, isUnpaidChannel && isLapsed ? 'expired' : 'unknown')
+          if (untrackable || typeof tx.hash !== 'string' || !tx.hash) {
+            // The last status this app saw is kept for a while, as the swap may still be running; past that it
+            // is 'unknown' rather than in progress for good.
+            if (isUnpaidChannel && isLapsed) setTransactionStatus(tx.uid, 'expired')
+            else if (Date.now() - new Date(tx.timestamp).getTime() > LEGACY_STATUS_KEPT_MS) setTransactionStatus(tx.uid, 'unknown')
             return null
           }
 

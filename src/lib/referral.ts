@@ -63,8 +63,10 @@ function clear(): void {
  */
 export function getReferralCode(): string | null {
   if (typeof window === 'undefined') return null
+  // This page's own link is the latest touch, even when storage could not take it over an older one.
+  if (pageCode) return pageCode
   const stored = read()
-  if (!stored) return pageCode
+  if (!stored) return null
   if (Date.now() - stored.ts > ATTRIBUTION_WINDOW_MS) {
     clear()
     return null

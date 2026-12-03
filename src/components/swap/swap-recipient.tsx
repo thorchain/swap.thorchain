@@ -85,7 +85,7 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
   // A route with ZEC on either side says which Zcash addresses it takes. The form's quote empties
   // while it refetches, so the last rules seen for this provider are kept.
   const { pricingQuote } = useQuote()
-  const { getProvider } = useProviders()
+  const { loadProvider } = useProviders()
   const quotedRules = pricingQuote?.providers[0] === provider ? pricingQuote.addressRules : undefined
   const rulesRef = useRef(quotedRules)
   if (quotedRules) rulesRef.current = quotedRules
@@ -136,12 +136,14 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
     if (refundName.address) setRefundAddress(refundName.address)
   }, [refundName.address])
 
-  const requestQuote = (): Promise<RecipientQuote> => {
+  const requestQuote = async (): Promise<RecipientQuote> => {
     const isThorchain = provider === 'THORCHAIN' || provider === 'THORCHAIN_STREAMING'
     const supportsStreaming = isThorchain || isMayachain
     // Without a wallet there is nothing to attach a memo with: THORChain is paid through a memoless
     // deposit instead. A limit order always has a wallet.
     const wireProvider = toWireProvider(provider, isThorchain && !selectedAccount && !isLimitSwap)
+    // How the provider is paid decides the preview's shape (see getPreview), so it must be known first.
+    const executionType = (await loadProvider(wireProvider))?.executionType
 
     return getPreview(
       {
@@ -161,7 +163,7 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
         ...(memo && { destinationMemo: memo }),
         ...(supportsStreaming && !isLimitSwap && { streamingInterval: customInterval, streamingQuantity: customQuantity })
       },
-      getProvider(wireProvider)?.executionType
+      executionType
     ).then(preview => {
       let quote: RecipientQuote = preview
 
