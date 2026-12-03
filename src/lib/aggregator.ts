@@ -2,6 +2,7 @@ import axios, { AxiosError } from 'axios'
 import { ProviderName, USwapConfig } from '@tcswap/helpers'
 import { flattenSwapRoute, PreviewRequest, QuoteResponseRoute, RateRequest, SwapExecutionMethod } from '@tcswap/helpers/api'
 import { bestProviderError, unwrapProviderError } from '@/lib/errors'
+import { referralHeaders } from '@/lib/referral'
 import { isRobinhoodChain, toAggregatorIdentifier } from '@/lib/robinhood/asset-list'
 import { AggregatorProvider, CatalogToken } from '@/types'
 
@@ -248,7 +249,8 @@ export const commitRoute = async <T extends QuoteResponseRoute>(route: T): Promi
 
   for (let attempt = 0; ; attempt++) {
     try {
-      const { data } = await client.post('/commit', { previewToken })
+      // The `?ref=` link the user came in by: the server attributes the swap to it at commit (tracking only).
+      const { data } = await client.post('/commit', { previewToken }, { headers: referralHeaders() })
       const meta = { ...route.meta, ...data.meta }
 
       sessionId = newSessionId()
@@ -282,6 +284,16 @@ export const commitRoute = async <T extends QuoteResponseRoute>(route: T): Promi
       throw toError(error)
     }
   }
+}
+
+// A referral link was opened (`?ref=<code>`). Public, no API key, always 204; fire and forget with
+// `keepalive` so a navigation does not cancel it. A missed ping only undercounts clicks: the code is
+// still attributed at commit.
+export const reportReferralVisit = (code: string) => {
+  const base = client.defaults.baseURL
+  if (!base) return
+  const root = base.endsWith('/') ? base.slice(0, -1) : base
+  fetch(`${root}/referral/${encodeURIComponent(code)}/visit`, { method: 'POST', keepalive: true }).catch(() => {})
 }
 
 // Reports the inbound transaction's hash, so the server can finish tracking the swap even if this
