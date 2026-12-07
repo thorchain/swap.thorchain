@@ -63,8 +63,6 @@
       "send": "بھیجیں",
       "connectWallet": "{chain} والٹ کنیکٹ کریں",
       "insufficientBalance": "ناکافی بیلنس",
-      "insufficientNetworkFee": "نیٹ ورک فیس کے لیے {amount} {ticker} درکار ہیں",
-      "networkFeeCheckFailed": "{ticker} نیٹ ورک فیس چیک نہیں ہو سکی۔ دوبارہ کوشش کریں",
       "approve": "{ticker} منظور کریں"
     },
     "halted": {

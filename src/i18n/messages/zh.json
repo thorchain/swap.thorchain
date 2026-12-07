@@ -63,8 +63,6 @@
       "send": "发送",
       "connectWallet": "连接{chain}钱包",
       "insufficientBalance": "余额不足",
-      "insufficientNetworkFee": "需要 {amount} {ticker} 支付网络费",
-      "networkFeeCheckFailed": "无法检查 {ticker} 网络费。重试",
       "approve": "授权{ticker}"
     },
     "halted": {

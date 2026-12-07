@@ -47,8 +47,6 @@
   "swap.button.send": ["Send", "Gửi"],
   "swap.button.connectWallet": ["Connect {chain} Wallet", "Kết nối ví {chain}"],
   "swap.button.insufficientBalance": ["Insufficient Balance", "Số dư không đủ"],
-  "swap.button.insufficientNetworkFee": ["Need {amount} {ticker} for Network Fee", "Cần {amount} {ticker} cho phí mạng"],
-  "swap.button.networkFeeCheckFailed": ["Couldn't check {ticker} Network Fee. Retry", "Không thể kiểm tra phí mạng {ticker}. Thử lại"],
   "swap.button.approve": ["Approve {ticker}", "Phê duyệt {ticker}"],
   "swap.halted.title": ["Trading is Halted", "Giao dịch đã tạm dừng"],
   "swap.halted.description": ["The network has temporarily halted trading for this pair. Swaps will resume automatically once trading is restored.", "Mạng lưới đã tạm dừng giao dịch cho cặp này. Việc hoán đổi sẽ tự động tiếp tục khi giao dịch được khôi phục."],

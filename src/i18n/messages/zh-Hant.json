@@ -63,8 +63,6 @@
       "send": "發送",
       "connectWallet": "連接{chain}錢包",
       "insufficientBalance": "餘額不足",
-      "insufficientNetworkFee": "需要 {amount} {ticker} 支付網路手續費",
-      "networkFeeCheckFailed": "無法檢查 {ticker} 網路手續費。重試",
       "approve": "授權{ticker}"
     },
     "halted": {

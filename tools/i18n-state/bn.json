@@ -47,8 +47,6 @@
   "swap.button.send": ["Send", "পাঠান"],
   "swap.button.connectWallet": ["Connect {chain} Wallet", "{chain} ওয়ালেট সংযুক্ত করুন"],
   "swap.button.insufficientBalance": ["Insufficient Balance", "অপর্যাপ্ত ব্যালেন্স"],
-  "swap.button.insufficientNetworkFee": ["Need {amount} {ticker} for Network Fee", "নেটওয়ার্ক ফি-র জন্য {amount} {ticker} প্রয়োজন"],
-  "swap.button.networkFeeCheckFailed": ["Couldn't check {ticker} Network Fee. Retry", "{ticker} নেটওয়ার্ক ফি যাচাই করা যায়নি। আবার চেষ্টা করুন"],
   "swap.button.approve": ["Approve {ticker}", "{ticker} অনুমোদন করুন"],
   "swap.halted.title": ["Trading is Halted", "ট্রেডিং স্থগিত রয়েছে"],
   "swap.halted.description": ["The network has temporarily halted trading for this pair. Swaps will resume automatically once trading is restored.", "নেটওয়ার্ক সাময়িকভাবে এই জোড়ার ট্রেডিং স্থগিত করেছে। ট্রেডিং পুনরায় চালু হলে সোয়াপ স্বয়ংক্রিয়ভাবে শুরু হবে।"],

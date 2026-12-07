@@ -63,8 +63,6 @@
       "send": "Gửi",
       "connectWallet": "Kết nối ví {chain}",
       "insufficientBalance": "Số dư không đủ",
-      "insufficientNetworkFee": "Cần {amount} {ticker} cho phí mạng",
-      "networkFeeCheckFailed": "Không thể kiểm tra phí mạng {ticker}. Thử lại",
       "approve": "Phê duyệt {ticker}"
     },
     "halted": {

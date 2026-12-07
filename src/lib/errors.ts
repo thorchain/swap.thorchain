@@ -94,7 +94,7 @@ export const readableError = (error: unknown, fallback: string, sourceChain?: st
 // The Ledger TRON app refuses, before any prompt, what a setting of its own has switched off (a swap's memo is
 // transaction data). The SDK's message is the bare error key; the device status is on `cause.error`.
 const LEDGER_TRON_SETTINGS: Record<number, string> = {
-  0x6a8b: 'Enable "Transactions data" in the Ledger TRON app settings, then try again',
+  0x6a8b: 'Enable "Transactions data" or "Blind signing" in the Ledger TRON app settings, then try again',
   0x6a8d: 'Enable "Custom contracts" in the Ledger TRON app settings, then try again'
 }
 

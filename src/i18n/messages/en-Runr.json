@@ -63,8 +63,6 @@
       "send": "ᛊᛖᚾᛞ",
       "connectWallet": "ᚲᛟᚾᚾᛖᚲᛏ {chain} ᚹᚨᛚᛚᛖᛏ",
       "insufficientBalance": "ᛁᚾᛊᚢᚠᚠᛁᚲᛁᛖᚾᛏ ᛒᚨᛚᚨᚾᚲᛖ",
-      "insufficientNetworkFee": "ᚾᛖᛖᛞ {amount} {ticker} ᚠᛟᚱ ᚾᛖᛏᚹᛟᚱᚲ ᚠᛖᛖ",
-      "networkFeeCheckFailed": "ᚲᛟᚢᛚᛞᚾ'ᛏ ᚲᚺᛖᚲᚲ {ticker} ᚾᛖᛏᚹᛟᚱᚲ ᚠᛖᛖ. ᚱᛖᛏᚱᛁ",
       "approve": "ᚨᛈᛈᚱᛟᚹᛖ {ticker}"
     },
     "halted": {

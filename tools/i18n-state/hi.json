@@ -47,8 +47,6 @@
   "swap.button.send": ["Send", "भेजें"],
   "swap.button.connectWallet": ["Connect {chain} Wallet", "{chain} वॉलेट कनेक्ट करें"],
   "swap.button.insufficientBalance": ["Insufficient Balance", "अपर्याप्त शेष राशि"],
-  "swap.button.insufficientNetworkFee": ["Need {amount} {ticker} for Network Fee", "नेटवर्क शुल्क के लिए {amount} {ticker} चाहिए"],
-  "swap.button.networkFeeCheckFailed": ["Couldn't check {ticker} Network Fee. Retry", "{ticker} नेटवर्क शुल्क की जांच नहीं हो सकी. पुनः प्रयास करें"],
   "swap.button.approve": ["Approve {ticker}", "{ticker} को स्वीकृत करें"],
   "swap.halted.title": ["Trading is Halted", "ट्रेडिंग रोक दी गई है"],
   "swap.halted.description": ["The network has temporarily halted trading for this pair. Swaps will resume automatically once trading is restored.", "नेटवर्क ने इस पेयर के लिए ट्रेडिंग अस्थायी रूप से रोक दी है। ट्रेडिंग बहाल होते ही स्वैप अपने आप फिर से शुरू हो जाएंगे।"],

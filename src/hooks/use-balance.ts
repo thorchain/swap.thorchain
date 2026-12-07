@@ -33,6 +33,23 @@ type UseBalance = {
   error: Error | null
 }
 
+// A token's balance read from its contract; undefined when it cannot be read, so the caller falls back to the list.
+const getTrc20Balance = async (wallet: { address: string; tronWeb?: any }, contract: string): Promise<bigint | undefined> => {
+  try {
+    const result = await wallet.tronWeb.transactionBuilder.triggerConstantContract(
+      contract,
+      'balanceOf(address)',
+      {},
+      [{ type: 'address', value: wallet.address }],
+      wallet.address
+    )
+    const hex: string | undefined = result?.constant_result?.[0]
+    return hex ? BigInt(`0x${hex}`) : undefined
+  } catch {
+    return undefined
+  }
+}
+
 export const useBalance = (): UseBalance => {
   const uSwap = getUSwap()
   const assetFrom = useAssetFrom()
@@ -45,7 +62,9 @@ export const useBalance = (): UseBalance => {
     isLoading,
     error
   } = useQuery({
-    queryKey: ['balance', assetFrom?.identifier, selected?.provider],
+    // The address is part of the key: one provider holds an account per chain, and a hardware wallet reconnected
+    // on another derivation path is a different account under the same provider.
+    queryKey: ['balance', assetFrom?.identifier, selected?.provider, selected?.address],
     queryFn: async () => {
       if (!selected || !assetFrom) {
         return null
@@ -74,8 +93,13 @@ export const useBalance = (): UseBalance => {
         return id.toLowerCase() === assetFrom.identifier.toLowerCase()
       }
 
-      // The aggregator's /balance has no Robinhood Chain, so its balances come from the chain's own RPC.
-      if (isRobinhoodChain(assetFrom.chain)) {
+      // The SDK's TRON balance list is not to be trusted for a token: a failed TronGrid read comes back as an
+      // empty list, and a failed symbol() or decimals() call as an "UNKNOWN" token or one with 18 decimals.
+      const trc20 = assetFrom.chain === Chain.Tron && assetFrom.address ? await getTrc20Balance(wallet, assetFrom.address) : undefined
+
+      if (trc20 !== undefined) {
+        value = AssetValue.from({ asset: assetFrom.identifier, fromBaseDecimal: assetFrom.decimals, value: trc20.toString() })
+      } else if (isRobinhoodChain(assetFrom.chain)) {
         value = await getRobinhoodBalance(selected.address, assetFrom)
       } else if (assetFrom.chain === Chain.Near) {
         const balances = await getAssetBalance(assetFrom.chain, wallet.address, assetFrom.identifier)

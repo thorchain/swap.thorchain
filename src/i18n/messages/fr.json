@@ -63,8 +63,6 @@
       "send": "Envoyer",
       "connectWallet": "Connecter le portefeuille {chain}",
       "insufficientBalance": "Solde insuffisant",
-      "insufficientNetworkFee": "Il faut {amount} {ticker} pour les frais de réseau",
-      "networkFeeCheckFailed": "Impossible de vérifier les frais de réseau {ticker}. Réessayer",
       "approve": "Approuver {ticker}"
     },
     "halted": {

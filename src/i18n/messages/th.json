@@ -63,8 +63,6 @@
       "send": "ส่ง",
       "connectWallet": "เชื่อมต่อกระเป๋าเงิน {chain}",
       "insufficientBalance": "ยอดคงเหลือไม่เพียงพอ",
-      "insufficientNetworkFee": "ต้องใช้ {amount} {ticker} สำหรับค่าธรรมเนียมเครือข่าย",
-      "networkFeeCheckFailed": "ไม่สามารถตรวจสอบค่าธรรมเนียมเครือข่าย {ticker} ได้ ลองอีกครั้ง",
       "approve": "อนุมัติ {ticker}"
     },
     "halted": {

@@ -63,8 +63,6 @@
       "send": "ارسال",
       "connectWallet": "اتصال کیف پول {chain}",
       "insufficientBalance": "موجودی ناکافی",
-      "insufficientNetworkFee": "برای کارمزد شبکه به {amount} {ticker} نیاز است",
-      "networkFeeCheckFailed": "بررسی کارمزد شبکه {ticker} ممکن نشد. تلاش دوباره",
       "approve": "تأیید {ticker}"
     },
     "halted": {

@@ -1,4 +1,4 @@
-import { assetFromString, Chain, getThorFactoryAssetDenom, getThorFactoryAssetTicker, USwapNumber } from '@tcswap/core'
+import { assetFromString, Chain, CosmosChain, CosmosChains, getThorFactoryAssetDenom, getThorFactoryAssetTicker, USwapNumber } from '@tcswap/core'
 import { ProviderName } from '@tcswap/helpers'
 import { QuoteResponseRoute } from '@tcswap/helpers/api'
 import { intervalToDuration } from 'date-fns'
@@ -122,11 +122,13 @@ export function normalizeThorBankDenom(denom: string): string | null {
 }
 
 // What a memoless THORChain swap can sell (the aggregator's THORCHAIN_MEMOLESS): a chain's own coin
-// that THORChain lists, paid as a plain transfer - never RUNE, a token, or a secured or trade asset.
+// that THORChain lists, paid as a plain transfer - never RUNE, a token, or a secured or trade asset. Nor a
+// Cosmos chain's coin: the provider refuses those (GAIA.ATOM), as it does RUNE.
 export const isMemolessCoin = (asset?: Asset): boolean =>
   !!asset &&
   !asset.address &&
   asset.chain !== Chain.THORChain &&
+  !CosmosChains.includes(asset.chain as CosmosChain) &&
   !asset.isSecuredAsset &&
   !asset.isTradeAsset &&
   (asset.providers ?? []).includes(ProviderName.THORCHAIN)

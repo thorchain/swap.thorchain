@@ -63,8 +63,6 @@
       "send": "পাঠান",
       "connectWallet": "{chain} ওয়ালেট সংযুক্ত করুন",
       "insufficientBalance": "অপর্যাপ্ত ব্যালেন্স",
-      "insufficientNetworkFee": "নেটওয়ার্ক ফি-র জন্য {amount} {ticker} প্রয়োজন",
-      "networkFeeCheckFailed": "{ticker} নেটওয়ার্ক ফি যাচাই করা যায়নি। আবার চেষ্টা করুন",
       "approve": "{ticker} অনুমোদন করুন"
     },
     "halted": {

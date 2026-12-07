@@ -63,8 +63,6 @@
       "send": "Gönder",
       "connectWallet": "{chain} Cüzdanı Bağla",
       "insufficientBalance": "Yetersiz Bakiye",
-      "insufficientNetworkFee": "Ağ Ücreti için {amount} {ticker} gerekli",
-      "networkFeeCheckFailed": "{ticker} Ağ Ücreti kontrol edilemedi. Tekrar dene",
       "approve": "{ticker} Onayla"
     },
     "halted": {

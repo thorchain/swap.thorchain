@@ -63,8 +63,6 @@
       "send": "送金",
       "connectWallet": "{chain} ウォレットを接続",
       "insufficientBalance": "残高が不足しています",
-      "insufficientNetworkFee": "ネットワーク手数料に{amount} {ticker}が必要です",
-      "networkFeeCheckFailed": "{ticker}のネットワーク手数料を確認できませんでした。再試行",
       "approve": "{ticker} を承認"
     },
     "halted": {

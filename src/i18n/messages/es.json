@@ -63,8 +63,6 @@
       "send": "Enviar",
       "connectWallet": "Conectar monedero {chain}",
       "insufficientBalance": "Saldo insuficiente",
-      "insufficientNetworkFee": "Necesitas {amount} {ticker} para la comisión de red",
-      "networkFeeCheckFailed": "No se pudo comprobar la comisión de red de {ticker}. Reintentar",
       "approve": "Aprobar {ticker}"
     },
     "halted": {

@@ -47,8 +47,6 @@
   "swap.button.send": ["Send", "Invia"],
   "swap.button.connectWallet": ["Connect {chain} Wallet", "Connetti il portafoglio {chain}", "Connetti il wallet {chain}"],
   "swap.button.insufficientBalance": ["Insufficient Balance", "Saldo insufficiente"],
-  "swap.button.insufficientNetworkFee": ["Need {amount} {ticker} for Network Fee", "Servono {amount} {ticker} per la commissione di rete"],
-  "swap.button.networkFeeCheckFailed": ["Couldn't check {ticker} Network Fee. Retry", "Impossibile verificare la commissione di rete {ticker}. Riprova"],
   "swap.button.approve": ["Approve {ticker}", "Approva {ticker}"],
   "swap.halted.title": ["Trading is Halted", "Trading sospeso"],
   "swap.halted.description": ["The network has temporarily halted trading for this pair. Swaps will resume automatically once trading is restored.", "La rete ha sospeso temporaneamente il trading per questa coppia. Gli swap riprenderanno automaticamente al ripristino del trading."],

@@ -47,8 +47,6 @@
   "swap.button.send": ["Send", "بھیجیں"],
   "swap.button.connectWallet": ["Connect {chain} Wallet", "{chain} والٹ کنیکٹ کریں"],
   "swap.button.insufficientBalance": ["Insufficient Balance", "ناکافی بیلنس"],
-  "swap.button.insufficientNetworkFee": ["Need {amount} {ticker} for Network Fee", "نیٹ ورک فیس کے لیے {amount} {ticker} درکار ہیں"],
-  "swap.button.networkFeeCheckFailed": ["Couldn't check {ticker} Network Fee. Retry", "{ticker} نیٹ ورک فیس چیک نہیں ہو سکی۔ دوبارہ کوشش کریں"],
   "swap.button.approve": ["Approve {ticker}", "{ticker} منظور کریں"],
   "swap.halted.title": ["Trading is Halted", "ٹریڈنگ روک دی گئی ہے"],
   "swap.halted.description": ["The network has temporarily halted trading for this pair. Swaps will resume automatically once trading is restored.", "نیٹ ورک نے اس جوڑے کی ٹریڈنگ عارضی طور پر روک دی ہے۔ ٹریڈنگ بحال ہوتے ہی Swaps خودکار طور پر دوبارہ شروع ہو جائیں گے۔"],

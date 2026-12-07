@@ -47,8 +47,6 @@
   "swap.button.send": ["Send", "Kirim"],
   "swap.button.connectWallet": ["Connect {chain} Wallet", "Hubungkan dompet {chain}"],
   "swap.button.insufficientBalance": ["Insufficient Balance", "Saldo tidak mencukupi"],
-  "swap.button.insufficientNetworkFee": ["Need {amount} {ticker} for Network Fee", "Perlu {amount} {ticker} untuk biaya jaringan"],
-  "swap.button.networkFeeCheckFailed": ["Couldn't check {ticker} Network Fee. Retry", "Tidak dapat memeriksa biaya jaringan {ticker}. Coba lagi"],
   "swap.button.approve": ["Approve {ticker}", "Setujui {ticker}"],
   "swap.halted.title": ["Trading is Halted", "Perdagangan Dihentikan"],
   "swap.halted.description": ["The network has temporarily halted trading for this pair. Swaps will resume automatically once trading is restored.", "Jaringan untuk sementara menghentikan perdagangan untuk pasangan ini. Swap akan otomatis dilanjutkan setelah perdagangan dipulihkan."],

@@ -47,8 +47,6 @@
   "swap.button.send": ["Send", "보내기"],
   "swap.button.connectWallet": ["Connect {chain} Wallet", "{chain} 지갑 연결"],
   "swap.button.insufficientBalance": ["Insufficient Balance", "잔액 부족"],
-  "swap.button.insufficientNetworkFee": ["Need {amount} {ticker} for Network Fee", "네트워크 수수료로 {amount} {ticker} 필요"],
-  "swap.button.networkFeeCheckFailed": ["Couldn't check {ticker} Network Fee. Retry", "{ticker} 네트워크 수수료를 확인하지 못했습니다. 다시 시도"],
   "swap.button.approve": ["Approve {ticker}", "{ticker} 승인"],
   "swap.halted.title": ["Trading is Halted", "거래가 중단됨"],
   "swap.halted.description": ["The network has temporarily halted trading for this pair. Swaps will resume automatically once trading is restored.", "네트워크에서 이 페어의 거래를 일시적으로 중단했습니다. 거래가 복구되면 스왑이 자동으로 재개됩니다."],

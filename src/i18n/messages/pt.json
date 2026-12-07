@@ -63,8 +63,6 @@
       "send": "Enviar",
       "connectWallet": "Conectar carteira {chain}",
       "insufficientBalance": "Saldo insuficiente",
-      "insufficientNetworkFee": "Precisa de {amount} {ticker} para a taxa de rede",
-      "networkFeeCheckFailed": "Não foi possível verificar a taxa de rede de {ticker}. Tentar novamente",
       "approve": "Aprovar {ticker}"
     },
     "halted": {

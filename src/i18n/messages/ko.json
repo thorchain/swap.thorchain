@@ -63,8 +63,6 @@
       "send": "보내기",
       "connectWallet": "{chain} 지갑 연결",
       "insufficientBalance": "잔액 부족",
-      "insufficientNetworkFee": "네트워크 수수료로 {amount} {ticker} 필요",
-      "networkFeeCheckFailed": "{ticker} 네트워크 수수료를 확인하지 못했습니다. 다시 시도",
       "approve": "{ticker} 승인"
     },
     "halted": {

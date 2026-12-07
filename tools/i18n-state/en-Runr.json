@@ -47,8 +47,6 @@
   "swap.button.send": ["Send", "ᛊᛖᚾᛞ"],
   "swap.button.connectWallet": ["Connect {chain} Wallet", "ᚲᛟᚾᚾᛖᚲᛏ {chain} ᚹᚨᛚᛚᛖᛏ"],
   "swap.button.insufficientBalance": ["Insufficient Balance", "ᛁᚾᛊᚢᚠᚠᛁᚲᛁᛖᚾᛏ ᛒᚨᛚᚨᚾᚲᛖ"],
-  "swap.button.insufficientNetworkFee": ["Need {amount} {ticker} for Network Fee", "ᚾᛖᛖᛞ {amount} {ticker} ᚠᛟᚱ ᚾᛖᛏᚹᛟᚱᚲ ᚠᛖᛖ"],
-  "swap.button.networkFeeCheckFailed": ["Couldn't check {ticker} Network Fee. Retry", "ᚲᛟᚢᛚᛞᚾ'ᛏ ᚲᚺᛖᚲᚲ {ticker} ᚾᛖᛏᚹᛟᚱᚲ ᚠᛖᛖ. ᚱᛖᛏᚱᛁ"],
   "swap.button.approve": ["Approve {ticker}", "ᚨᛈᛈᚱᛟᚹᛖ {ticker}"],
   "swap.halted.title": ["Trading is Halted", "ᛏᚱᚨᛞᛁᛜ ᛁᛊ ᚺᚨᛚᛏᛖᛞ"],
   "swap.halted.description": ["The network has temporarily halted trading for this pair. Swaps will resume automatically once trading is restored.", "ᚦᛖ ᚾᛖᛏᚹᛟᚱᚲ ᚺᚨᛊ ᛏᛖᛗᛈᛟᚱᚨᚱᛁᛚᛁ ᚺᚨᛚᛏᛖᛞ ᛏᚱᚨᛞᛁᛜ ᚠᛟᚱ ᚦᛁᛊ ᛈᚨᛁᚱ. ᛊᚹᚨᛈᛊ ᚹᛁᛚᛚ ᚱᛖᛊᚢᛗᛖ ᚨᚢᛏᛟᛗᚨᛏᛁᚲᚨᛚᛚᛁ ᛟᚾᚲᛖ ᛏᚱᚨᛞᛁᛜ ᛁᛊ ᚱᛖᛊᛏᛟᚱᛖᛞ."],

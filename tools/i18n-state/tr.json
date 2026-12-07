@@ -47,8 +47,6 @@
   "swap.button.send": ["Send", "Gönder"],
   "swap.button.connectWallet": ["Connect {chain} Wallet", "{chain} Cüzdanı Bağla"],
   "swap.button.insufficientBalance": ["Insufficient Balance", "Yetersiz Bakiye"],
-  "swap.button.insufficientNetworkFee": ["Need {amount} {ticker} for Network Fee", "Ağ Ücreti için {amount} {ticker} gerekli"],
-  "swap.button.networkFeeCheckFailed": ["Couldn't check {ticker} Network Fee. Retry", "{ticker} Ağ Ücreti kontrol edilemedi. Tekrar dene"],
   "swap.button.approve": ["Approve {ticker}", "{ticker} Onayla"],
   "swap.halted.title": ["Trading is Halted", "İşlemler Durduruldu"],
   "swap.halted.description": ["The network has temporarily halted trading for this pair. Swaps will resume automatically once trading is restored.", "Ağ, bu çift için işlemleri geçici olarak durdurdu. İşlemler yeniden başladığında takaslar otomatik olarak devam edecek."],

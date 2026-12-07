@@ -63,8 +63,6 @@
       "send": "إرسال",
       "connectWallet": "ربط محفظة {chain}",
       "insufficientBalance": "الرصيد غير كافٍ",
-      "insufficientNetworkFee": "محتاج {amount} {ticker} لرسوم الشبكة",
-      "networkFeeCheckFailed": "ماقدرناش نتحقق من رسوم شبكة {ticker}. حاول تاني",
       "approve": "الموافقة على {ticker}"
     },
     "halted": {

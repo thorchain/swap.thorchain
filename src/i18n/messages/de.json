@@ -63,8 +63,6 @@
       "send": "Senden",
       "connectWallet": "{chain}-Wallet verbinden",
       "insufficientBalance": "Unzureichendes Guthaben",
-      "insufficientNetworkFee": "{amount} {ticker} für die Netzwerkgebühr benötigt",
-      "networkFeeCheckFailed": "{ticker}-Netzwerkgebühr konnte nicht geprüft werden. Erneut versuchen",
       "approve": "{ticker} genehmigen"
     },
     "halted": {

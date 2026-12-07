@@ -47,8 +47,6 @@
   "swap.button.send": ["Send", "ارسال"],
   "swap.button.connectWallet": ["Connect {chain} Wallet", "اتصال کیف پول {chain}"],
   "swap.button.insufficientBalance": ["Insufficient Balance", "موجودی ناکافی"],
-  "swap.button.insufficientNetworkFee": ["Need {amount} {ticker} for Network Fee", "برای کارمزد شبکه به {amount} {ticker} نیاز است"],
-  "swap.button.networkFeeCheckFailed": ["Couldn't check {ticker} Network Fee. Retry", "بررسی کارمزد شبکه {ticker} ممکن نشد. تلاش دوباره"],
   "swap.button.approve": ["Approve {ticker}", "تأیید {ticker}"],
   "swap.halted.title": ["Trading is Halted", "معاملات متوقف شده است"],
   "swap.halted.description": ["The network has temporarily halted trading for this pair. Swaps will resume automatically once trading is restored.", "شبکه به‌طور موقت معاملات این جفت‌ارز را متوقف کرده است. به‌محض از سرگیری معاملات، سوآپ‌ها به‌صورت خودکار از سر گرفته می‌شوند."],

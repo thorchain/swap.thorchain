@@ -47,8 +47,6 @@
   "swap.button.send": ["Send", "发送"],
   "swap.button.connectWallet": ["Connect {chain} Wallet", "连接{chain}钱包"],
   "swap.button.insufficientBalance": ["Insufficient Balance", "余额不足"],
-  "swap.button.insufficientNetworkFee": ["Need {amount} {ticker} for Network Fee", "需要 {amount} {ticker} 支付网络费"],
-  "swap.button.networkFeeCheckFailed": ["Couldn't check {ticker} Network Fee. Retry", "无法检查 {ticker} 网络费。重试"],
   "swap.button.approve": ["Approve {ticker}", "授权{ticker}"],
   "swap.halted.title": ["Trading is Halted", "交易已暂停"],
   "swap.halted.description": ["The network has temporarily halted trading for this pair. Swaps will resume automatically once trading is restored.", "网络已暂时暂停该交易对的交易。交易恢复后，兑换将自动继续。"],

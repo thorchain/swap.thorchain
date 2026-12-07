@@ -63,8 +63,6 @@
       "send": "भेजें",
       "connectWallet": "{chain} वॉलेट कनेक्ट करें",
       "insufficientBalance": "अपर्याप्त शेष राशि",
-      "insufficientNetworkFee": "नेटवर्क शुल्क के लिए {amount} {ticker} चाहिए",
-      "networkFeeCheckFailed": "{ticker} नेटवर्क शुल्क की जांच नहीं हो सकी. पुनः प्रयास करें",
       "approve": "{ticker} को स्वीकृत करें"
     },
     "halted": {

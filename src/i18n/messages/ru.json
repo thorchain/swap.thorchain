@@ -63,8 +63,6 @@
       "send": "Отправить",
       "connectWallet": "Подключить {chain} кошелёк",
       "insufficientBalance": "Недостаточно средств",
-      "insufficientNetworkFee": "Нужно {amount} {ticker} на комиссию сети",
-      "networkFeeCheckFailed": "Не удалось проверить комиссию сети {ticker}. Повторить",
       "approve": "Одобрить {ticker}"
     },
     "halted": {

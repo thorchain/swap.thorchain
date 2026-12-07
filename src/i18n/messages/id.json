@@ -63,8 +63,6 @@
       "send": "Kirim",
       "connectWallet": "Hubungkan dompet {chain}",
       "insufficientBalance": "Saldo tidak mencukupi",
-      "insufficientNetworkFee": "Perlu {amount} {ticker} untuk biaya jaringan",
-      "networkFeeCheckFailed": "Tidak dapat memeriksa biaya jaringan {ticker}. Coba lagi",
       "approve": "Setujui {ticker}"
     },
     "halted": {

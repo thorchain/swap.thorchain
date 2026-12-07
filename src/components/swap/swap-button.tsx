@@ -13,7 +13,6 @@ import { useBalance } from '@/hooks/use-balance'
 import { useIsLimitSwapPaused, useIsMemolessHalted, useMimir } from '@/hooks/use-mimir'
 import { useQuote } from '@/hooks/use-quote'
 import { useSimulation } from '@/hooks/use-simulation'
-import { useTronTokenFee } from '@/hooks/use-tron-token-fee'
 import { useAssetFrom, useAssetTo, useSwap } from '@/hooks/use-swap'
 import { useExternalWalletMode, useSelectedAccount, useSetExternalWalletMode } from '@/hooks/use-wallets'
 import { readableError } from '@/lib/errors'
@@ -53,7 +52,6 @@ export const SwapButton = ({ instantSwapSupported, instantSwapAvailable }: SwapB
   const { isLoading: isSimulating, approveData } = useSimulation()
   const { balance, isLoading: isBalanceLoading } = useBalance()
   const { mimir } = useMimir()
-  const tronTokenFee = useTronTokenFee()
   const isLimitSwapPaused = useIsLimitSwapPaused()
   const isMayaChain = isMayaProvider(quote?.providers[0])
   const isLimitSwapDisabled = mimir['ENABLEADVSWAPQUEUE'] === 2 || isLimitSwapPaused || isMayaChain
@@ -169,20 +167,6 @@ export const SwapButton = ({ instantSwapSupported, instantSwapAvailable }: SwapB
     if (isBalanceLoading || !balance || balance.spendable.lt(valueFrom)) {
       return {
         text: t('button.insufficientBalance'),
-        spinner: false,
-        accent: false
-      }
-    }
-
-    // Selling a TRC20 token burns TRX for energy; short of it, the transfer fails on chain and still burns the TRX.
-    if (tronTokenFee.isPending) return { text: t('button.quoting'), spinner: true, accent: false }
-    if (tronTokenFee.isError) {
-      return { text: t('button.networkFeeCheckFailed', { ticker: 'TRX' }), spinner: false, accent: false, onClick: tronTokenFee.retry }
-    }
-    const { fee } = tronTokenFee
-    if (fee && fee.available.lt(fee.required)) {
-      return {
-        text: t('button.insufficientNetworkFee', { amount: fee.required.toSignificant(3), ticker: 'TRX' }),
         spinner: false,
         accent: false
       }

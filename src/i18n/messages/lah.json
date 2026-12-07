@@ -63,8 +63,6 @@
       "send": "بھیجو",
       "connectWallet": "{chain} والٹ کنیکٹ کرو",
       "insufficientBalance": "بیلنس کافی نئیں",
-      "insufficientNetworkFee": "نیٹ ورک فیس لئی {amount} {ticker} چاہیدے نیں",
-      "networkFeeCheckFailed": "{ticker} نیٹ ورک فیس چیک نئیں ہو سکی۔ دوبارہ کوشش کرو",
       "approve": "{ticker} منظور کرو"
     },
     "halted": {
