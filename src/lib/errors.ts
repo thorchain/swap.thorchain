@@ -84,9 +84,23 @@ export const translateError = (message: string, sourceChain?: string): string =>
 const MAX_READABLE_LENGTH = 160
 
 export const readableError = (error: unknown, fallback: string, sourceChain?: string): string => {
+  const ledgerSetting = ledgerTronSettingError(error)
+  if (ledgerSetting) return ledgerSetting
   const message = translateError((error as { message?: string })?.message || '', sourceChain)
 
   return message.length > 0 && message.length <= MAX_READABLE_LENGTH ? message : fallback
+}
+
+// The Ledger TRON app refuses, before any prompt, what a setting of its own has switched off (a swap's memo is
+// transaction data). The SDK's message is the bare error key; the device status is on `cause.error`.
+const LEDGER_TRON_SETTINGS: Record<number, string> = {
+  0x6a8b: 'Enable "Transactions data" in the Ledger TRON app settings, then try again',
+  0x6a8d: 'Enable "Custom contracts" in the Ledger TRON app settings, then try again'
+}
+
+const ledgerTronSettingError = (error: unknown) => {
+  const statusCode = (error as { cause?: { error?: { statusCode?: number } } })?.cause?.error?.statusCode
+  return statusCode ? LEDGER_TRON_SETTINGS[statusCode] : undefined
 }
 
 // A halted chain reports it in prose, e.g. "failed to simulate swap: trading is halted, can't

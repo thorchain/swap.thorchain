@@ -1,4 +1,4 @@
-import { useQueries } from '@tanstack/react-query'
+import { QueryClient, useQueries, useQueryClient } from '@tanstack/react-query'
 import { getChainConfig } from '@tcswap/core'
 import { ProviderName } from '@tcswap/helpers'
 import { AxiosError } from 'axios'
@@ -71,7 +71,14 @@ const isUntrackableLegacySwap = (tx: Transaction) => {
   return typeof tx.hash !== 'string' || !tx.hash || !isNative
 }
 
+// A swap or send that settles has moved funds, on both sides for a swap: refetch every balance rather than
+// leave the sidebar and the swap form on what they read before it.
+const refreshBalances = (queryClient: QueryClient) => {
+  for (const queryKey of [['account-balance'], ['wallet-all-balances'], ['balance']]) queryClient.invalidateQueries({ queryKey })
+}
+
 export const useSyncTransactions = () => {
+  const queryClient = useQueryClient()
   const pendingTransactions = usePendingTransactions()
   const setTransactionDetails = useSetTransactionDetails()
   const setTransactionStatus = useSetTransactionStatus()
@@ -87,7 +94,12 @@ export const useSyncTransactions = () => {
       ...(tx.kind === 'send' && { retry: false }),
       refetchIntervalInBackground: false,
       queryFn: () => {
-        if (tx.kind === 'send') return syncSend(tx, setTransactionStatus)
+        if (tx.kind === 'send') {
+          return syncSend(tx, setTransactionStatus).then(status => {
+            if (status === 'completed' || status === 'failed') refreshBalances(queryClient)
+            return status
+          })
+        }
 
         // A deposit channel the provider has not seen a deposit into: once its window closes there
         // is nothing to track. Not for a Houdini order - Houdini watches the deposit itself and
@@ -122,6 +134,7 @@ export const useSyncTransactions = () => {
             // Until something is observable the answer is the bare record, with no legs or amounts.
             if (data.fromAsset) setTransactionDetails(tx.uid, data)
             else setTransactionStatus(tx.uid, data.status)
+            if (data.status === 'completed' || data.status === 'failed' || data.status === 'refunded') refreshBalances(queryClient)
             return data
           })
           .catch(error => {

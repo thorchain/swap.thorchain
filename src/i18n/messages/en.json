@@ -63,6 +63,8 @@
       "send": "Send",
       "connectWallet": "Connect {chain} Wallet",
       "insufficientBalance": "Insufficient Balance",
+      "insufficientNetworkFee": "Need {amount} {ticker} for Network Fee",
+      "networkFeeCheckFailed": "Couldn't check {ticker} Network Fee. Retry",
       "approve": "Approve {ticker}"
     },
     "halted": {

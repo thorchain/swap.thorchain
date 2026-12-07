@@ -88,7 +88,7 @@ export const useWalletBalances = () => {
 
           const wallet = uSwap.getWallet(account.provider, account.network)
           if (!wallet || !('getBalance' in wallet)) return { account, balances: [] as AssetValue[], alchemyLogoMap: new Map<string, string>() }
-          const rawBalances = await queryClient.ensureQueryData({
+          const rawBalances = await queryClient.fetchQuery({
             queryKey: ['account-balance', account.network, account.address],
             queryFn: () => (wallet as any).getBalance(wallet.address, false),
             staleTime: 30_000

@@ -511,7 +511,7 @@ export function SendMemoPool() {
         )}
 
         <AnimatedButton
-          colorType={needConnect ? 'default' : 'accent'}
+          colorType="accent"
           className="w-full"
           onClick={needConnect ? () => openDialog(ConnectWallet, { chain: Chain.THORChain }) : handleSend}
           disabled={!needConnect && !canSend}

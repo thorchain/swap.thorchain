@@ -283,7 +283,7 @@ export function SendMemoStake({ account, initialTab = 'stake', stakedAmount }: S
         )}
 
         <AnimatedButton
-          colorType={!thorAccount ? 'default' : 'accent'}
+          colorType="accent"
           className="w-full"
           onClick={!thorAccount ? () => openDialog(ConnectWallet, { chain: Chain.THORChain }) : handleSend}
           disabled={!!thorAccount && !canSend}

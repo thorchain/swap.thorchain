@@ -89,7 +89,7 @@ export const useBalance = (): UseBalance => {
 
         if (balance) value = balance
       } else if ('getBalance' in wallet) {
-        const balances = await queryClient.ensureQueryData({
+        const balances = await queryClient.fetchQuery({
           queryKey: ['account-balance', assetFrom.chain, wallet.address],
           queryFn: () => wallet.getBalance(wallet.address, false),
           staleTime: 30_000
