@@ -14,7 +14,7 @@ import { GenericButton } from '@/components/generic-button'
 import { houdiniTxRates, useSwapRates } from '@/hooks/use-rates'
 import { commitRoute, QuoteChangedError } from '@/lib/aggregator'
 import { useAssetFrom, useAssetTo } from '@/hooks/use-swap'
-import { isHoudiniProvider, resolvePriceImpact } from '@/lib/swap-helpers'
+import { isHoudiniProvider, needsExchangeAcknowledgement, providerLabel, resolvePriceImpact } from '@/lib/swap-helpers'
 import { generateId } from '@/lib/utils'
 import { useSetTransaction } from '@/store/transaction-store'
 
@@ -50,10 +50,12 @@ export const InstantSwapDialog = ({ provider, isOpen, onOpenChange }: InstantSwa
   const [creatingChannel, setCreatingChannel] = useState(false)
   const [error, setError] = useState<Error | undefined>()
   const [highPriceImpactAccepted, setHighPriceImpactAccepted] = useState(false)
+  const [exchangeAcknowledged, setExchangeAcknowledged] = useState(false)
 
   const priceImpact = resolvePriceImpact(quote, rateFrom, rateTo)
   const requiresHighPriceImpactAcceptance = !!priceImpact && priceImpact.gt(2)
-  const confirmBlocked = requiresHighPriceImpactAcceptance && !highPriceImpactAccepted
+  const requiresExchangeAcknowledgement = needsExchangeAcknowledgement(quote?.providers[0])
+  const confirmBlocked = (requiresHighPriceImpactAcceptance && !highPriceImpactAccepted) || (requiresExchangeAcknowledgement && !exchangeAcknowledged)
 
   if (!assetFrom || !assetTo) return null
 
@@ -148,6 +150,15 @@ export const InstantSwapDialog = ({ provider, isOpen, onOpenChange }: InstantSwa
             )}
 
             <div className="space-y-3 p-4 pt-2 md:p-8 md:pt-2">
+              {requiresExchangeAcknowledgement && (
+                <SwapAddressWarning
+                  checked={exchangeAcknowledged}
+                  onCheckedChange={setExchangeAcknowledged}
+                  text={t('warning.otherExchange', { exchange: providerLabel(quote.providers[0]) })}
+                  className="bg-sub-container-modal border-border"
+                  classNameText="text-txt-high-contrast"
+                />
+              )}
               {requiresHighPriceImpactAcceptance && (
                 <SwapAddressWarning
                   checked={highPriceImpactAccepted}

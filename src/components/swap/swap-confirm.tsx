@@ -8,16 +8,14 @@ import { AssetIcon } from '@/components/asset-icon'
 import { CopyButton } from '@/components/button-copy'
 import { DecimalText } from '@/components/decimal/decimal-text'
 import { Icon } from '@/components/icons'
-import { useDialog } from '@/components/global-dialog'
 import { chainLabel } from '@/components/connect-wallet/config'
 import { PriceImpact } from '@/components/swap/price-impact'
-import { SwapFeeDialog } from '@/components/swap/swap-fee-dialog'
 import { SwapProvider } from '@/components/swap/swap-provider'
 import { InfoTooltip } from '@/components/tooltip'
-import { houdiniQuoteRates, useRates, useSwapRates } from '@/hooks/use-rates'
+import { houdiniQuoteRates, useSwapRates } from '@/hooks/use-rates'
 import { useAssetFrom, useAssetTo, useSlippage } from '@/hooks/use-swap'
 import { NO_PROTECTION_SLIPPAGE, resolveSlippage } from '@/lib/aggregator'
-import { formatExpiration, isHoudiniProvider, isPrivateSend, resolveFees } from '@/lib/swap-helpers'
+import { formatExpiration, isHoudiniProvider, isPrivateSend, resolveInboundFee } from '@/lib/swap-helpers'
 import { cn, toCurrencyFixed, truncate } from '@/lib/utils'
 import { useIsLimitSwap, useLimitSwapBuyAmount } from '@/store/limit-swap-store'
 
@@ -25,8 +23,6 @@ interface SwapConfirmProps {
   quote: QuoteResponseRoute & { refundAddress?: string; destinationMemo?: string }
   priceImpact?: USwapNumber
 }
-
-const isSameAsset = (a: string, b: string) => a.toLowerCase() === b.toLowerCase()
 
 export const SwapConfirm = ({ quote, priceImpact }: SwapConfirmProps) => {
   const t = useTranslations('swap')
@@ -36,8 +32,6 @@ export const SwapConfirm = ({ quote, priceImpact }: SwapConfirmProps) => {
   const isLimitSwap = useIsLimitSwap()
   const limitSwapBuyAmount = useLimitSwapBuyAmount()
 
-  const identifiers = useMemo(() => quote.fees.map(f => f.asset).sort(), [quote.fees])
-  const { rates } = useRates(identifiers, quote.providers[0])
   const swapRates = useSwapRates()
   // A Houdini route prices its own pair (a pool's price can be stale or missing).
   const quoteRates = useMemo(() => houdiniQuoteRates(quote), [quote])
@@ -64,13 +58,8 @@ export const SwapConfirm = ({ quote, priceImpact }: SwapConfirmProps) => {
   const floor = quote.minBuyAmount
   const minimumPayout = useMemo(() => (isProtected && floor ? new USwapNumber(floor) : undefined), [isProtected, floor])
 
-  const feeRates = { ...rates }
-  for (const { asset } of quote.fees) {
-    const pairRate = isSameAsset(asset, quote.buyAsset) ? quoteRates.rateTo : isSameAsset(asset, quote.sellAsset) ? quoteRates.rateFrom : undefined
-    if (pairRate) feeRates[asset] = pairRate
-  }
-  const { inbound, outbound, liquidity, platform, included } = resolveFees(quote, feeRates)
-  const { openDialog } = useDialog()
+  // The one fee paid on top of the quote: the network fee of the deposit. Every other fee is in the price.
+  const inbound = resolveInboundFee(quote)
 
   const limitBuyAmount = useMemo(() => {
     if (!limitSwapBuyAmount) return null
@@ -258,7 +247,11 @@ export const SwapConfirm = ({ quote, priceImpact }: SwapConfirmProps) => {
               <div className="text-txt-label-small flex justify-between text-sm">
                 <div className="flex items-center gap-1">
                   <span>{t('confirm.minimumPayout')}</span>
-                  <InfoTooltip>{t('confirm.minimumPayoutTooltip', { protection: isProtected ? `${protection}%` : '' })}</InfoTooltip>
+                  <InfoTooltip>
+                    {t('confirm.minimumPayoutTooltip', { protection: isProtected ? `${protection}%` : '' })}
+                    <br /> <br />
+                    {t('confirm.feesIncludedTooltip')}
+                  </InfoTooltip>
                 </div>
                 {minimumPayout ? (
                   <span className="text-txt-high-contrast font-semibold">
@@ -292,24 +285,6 @@ export const SwapConfirm = ({ quote, priceImpact }: SwapConfirmProps) => {
                   </InfoTooltip>
                 </div>
                 <PriceImpact priceImpact={slippageTolerance} className="font-semibold" />
-              </div>
-            )}
-
-            {included.gt(0) && (
-              <div
-                className="text-txt-label-small flex cursor-pointer justify-between text-sm"
-                onClick={() => openDialog(SwapFeeDialog, { outbound: outbound, liquidity: liquidity, platform: platform })}
-              >
-                <div className="flex items-center gap-1">
-                  <span>{t('confirm.includedFees')}</span>
-                  <InfoTooltip>{t('confirm.includedFeesTooltip')}</InfoTooltip>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-txt-high-contrast font-semibold">
-                    {toCurrencyFixed(included.toCurrency('$', { trimTrailingZeros: false }))}
-                  </span>
-                  <Icon name="eye" className="size-5" />
-                </div>
               </div>
             )}
 

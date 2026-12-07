@@ -107,14 +107,13 @@
       "targetAmountTooltip": "The exact amount you will receive when your limit order executes at your specified price.",
       "minimumPayout": "Minimum Payout",
       "minimumPayoutTooltip": "This is the minimum you're guaranteed to receive at your {protection} price protection setting. If the market moves enough that you'd receive less, the swap is cancelled and refunded.",
+      "feesIncludedTooltip": "All exchange fees, liquidity fees, and outbound fees are included in the quote.",
       "notProtected": "Not Protected",
       "priceImpact": "Price Impact",
       "priceImpactTooltip": "How much your swap moves the pool's price. The larger your swap relative to available liquidity, the higher the price impact.",
       "slippageTolerance": "Slippage Tolerance",
       "slippageToleranceTooltip1": "The difference between your {protection} price protection and the price impact.",
       "slippageToleranceTooltip2": "During the time between seeing a quote and your swap completing, prices can change. Slippage tolerance is the maximum price change you'll accept before the swap is cancelled.",
-      "includedFees": "Included Fees",
-      "includedFeesTooltip": "These fees are already included in the rate — you don't pay them separately.",
       "estimatedTime": "Estimated Time",
       "gasFee": "{chain} Gas Fee",
       "exchange": "Exchange",
@@ -129,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "I understand the price impact is in addition to the slippage tolerance. I accept the high price impact on this swap",
+      "otherExchange": "I acknowledge the swap is going through {exchange}, because the route is currently unavailable on THORChain.",
       "highPriceImpactPrivate": "I understand the amount received is well below the value of the amount sent, and I accept that cost for this private swap",
       "sendExact": "I understand that I must send exactly the specified amount from a self-custody wallet. I understand that sending from a smart contract wallet, exchange address, delegated address, or an EIP 7702 wallet, will result in",
       "depositTag": "I confirm that I will include the Memo / Tag / Comment shown below in my transaction. Sending without it will result in",
@@ -167,16 +167,6 @@
       "minAmountNoWallet": "Minimum swap amount without a connected wallet is {amount} {ticker}",
       "unknown": "Unknown Error",
       "memolessHalted": "Swapping in External Wallet Mode is paused right now. Connect a {chain} wallet to swap."
-    },
-    "feeDialog": {
-      "title": "Fees Included in the Rate",
-      "description": "These fees are already included in the rate — you don't pay them separately.",
-      "liquidityFee": "Liquidity Fee",
-      "liquidityFeeInfo": "Fee for liquidity providers on the route",
-      "outboundFee": "Outbound Fee",
-      "outboundFeeInfo": "Fee for sending outbound transaction",
-      "platformFee": "Platform Fee",
-      "platformFeeInfo": "Fee charged by {app}"
     },
     "expiry": {
       "title": "Set Up Expiration Time",

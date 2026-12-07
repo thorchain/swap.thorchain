@@ -1,0 +1,32 @@
+<svg id="bartertrade_icon_white_bg" xmlns="http://www.w3.org/2000/svg" viewBox="-5.5 -7 84 84" width="500" height="500">
+  <rect x="-5.5" y="-7" width="84" height="84" rx="5.88" ry="5.88" fill="#FFFFFF"/>
+  <defs>
+    <linearGradient id="bartertrade_icon_white_bg_gradient_1" x1="4" y1="0" x2="61" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7556A5"/>
+      <stop offset="0.45" stop-color="#5B76BF"/>
+      <stop offset="1" stop-color="#2BB3D2"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#6B6B6B" stroke-width="0.9" stroke-linecap="round">
+    <line x1="14" y1="2.6" x2="32.5" y2="5.5"/>
+    <line x1="14" y1="2.6" x2="4" y2="20.5"/>
+    <line x1="69.3" y1="33.5" x2="61" y2="20.5"/>
+    <line x1="69.3" y1="33.5" x2="61" y2="50.5"/>
+    <line x1="11" y1="67" x2="4.5" y2="50"/>
+    <line x1="11" y1="67" x2="32.5" y2="67.5"/>
+  </g>
+  <g fill="#27B0CC">
+    <polygon points="14.00,2.60 23.89,10.48 15.31,14.99"/>
+    <polygon points="69.30,33.50 60.61,29.40 60.60,37.39"/>
+    <polygon points="11.00,67.00 21.52,60.17 13.10,54.92"/>
+  </g>
+  <polygon points="32.5,5.5 61,20.5 61,50.5 32.5,67.5 4.5,50 4,20.5" fill="url(#bartertrade_icon_white_bg_gradient_1)" stroke="#434242" stroke-width="1.2" stroke-linejoin="round"/>
+  <path fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.3" stroke-linejoin="round" d="M20 18 L41 18 Q47.6 18 47.6 24.5 L47.6 28.3 Q47.6 31.2 43.6 34 Q48.6 36.2 48.6 40 L48.6 45 Q48.6 53 40.5 53 L19 53 L19.4 47 L20.9 37.6 L18 37.2 L18.9 32.1 L32.2 32.1 L32.2 37 L28 37 L27.1 47.8 L37 47.8 Q41.2 47.8 41.2 43.6 L41.2 40.6 Q41.2 36.7 37.2 36.4 L34.9 36.2 L34.9 32.4 Q40 31.4 40 27.6 L40 24.8 Q40 23 38.2 23 L20.4 23 Z"/>
+  <g fill="#434242">
+    <circle cx="61" cy="20.5" r="2.8"/><circle cx="4" cy="20.5" r="2.8"/><circle cx="32.5" cy="67.5" r="2.8"/>
+    <circle cx="14" cy="2.6" r="2.4"/><circle cx="69.3" cy="33.5" r="2.4"/><circle cx="11" cy="67" r="2.4"/>
+  </g>
+  <g fill="#7D5BB3" stroke="#434242" stroke-width="0.9">
+    <circle cx="32.5" cy="5.5" r="3"/><circle cx="61" cy="50.5" r="3"/><circle cx="4.5" cy="50" r="3"/>
+  </g>
+</svg>

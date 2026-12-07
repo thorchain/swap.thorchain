@@ -17,7 +17,7 @@ import { useSelectedAccount } from '@/hooks/use-wallets'
 import { commitRoute, QuoteChangedError, reportSigned } from '@/lib/aggregator'
 import { readableError } from '@/lib/errors'
 import { executeRoute } from '@/lib/execute-route'
-import { isHoudiniProvider, resolvePriceImpact } from '@/lib/swap-helpers'
+import { isHoudiniProvider, needsExchangeAcknowledgement, providerLabel, resolvePriceImpact } from '@/lib/swap-helpers'
 import { generateId } from '@/lib/utils'
 import { useIsLimitSwap, useLimitSwapBuyAmount } from '@/store/limit-swap-store'
 import { useReplacementOrderStore, useSetReplacementOrder } from '@/store/replacement-order-store'
@@ -53,10 +53,12 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
   const [quote, setQuote] = useState<QuoteResponseRoute | undefined>(undefined)
   const [refreshQuote, setRefreshQuote] = useState<(() => Promise<RecipientQuote>) | undefined>(undefined)
   const [highPriceImpactAccepted, setHighPriceImpactAccepted] = useState(false)
+  const [exchangeAcknowledged, setExchangeAcknowledged] = useState(false)
 
   const priceImpact = resolvePriceImpact(quote, rateFrom, rateTo)
   const requiresHighPriceImpactAcceptance = !isLimitSwap && !!priceImpact && priceImpact.gt(2)
-  const confirmBlocked = requiresHighPriceImpactAcceptance && !highPriceImpactAccepted
+  const requiresExchangeAcknowledgement = needsExchangeAcknowledgement(quote?.providers[0])
+  const confirmBlocked = (requiresHighPriceImpactAcceptance && !highPriceImpactAccepted) || (requiresExchangeAcknowledgement && !exchangeAcknowledged)
 
   const onConfirm = () => {
     if (!quote || !assetFrom || !assetTo || !selectedAccount) return
@@ -147,6 +149,15 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
             <SwapConfirm quote={quote} priceImpact={priceImpact} />
 
             <div className="space-y-3 p-4 pt-2 md:p-8 md:pt-2">
+              {requiresExchangeAcknowledgement && (
+                <SwapAddressWarning
+                  checked={exchangeAcknowledged}
+                  onCheckedChange={setExchangeAcknowledged}
+                  text={t('warning.otherExchange', { exchange: providerLabel(quote.providers[0]) })}
+                  className="bg-sub-container-modal border-border"
+                  classNameText="text-txt-high-contrast"
+                />
+              )}
               {requiresHighPriceImpactAcceptance && (
                 <SwapAddressWarning
                   checked={highPriceImpactAccepted}

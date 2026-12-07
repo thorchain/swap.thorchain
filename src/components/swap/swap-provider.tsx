@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { ProviderName } from '@tcswap/helpers'
 import { providerLabel } from '@/lib/swap-helpers'
 
-// Providers without an icon of their own under public/providers show their name alone.
+// Providers without an icon of their own under public/providers (LI.FI, Axelar) show their name alone.
 const PROVIDER_ICONS: Record<string, string> = {
   THORCHAIN: 'thorchain',
   THORCHAIN_STREAMING: 'thorchain',
@@ -11,7 +11,15 @@ const PROVIDER_ICONS: Record<string, string> = {
   NEAR: 'near',
   ONEINCH: 'oneinch',
   HOUDINI: 'houdini',
-  HOUDINI_PRIVATE: 'houdini'
+  HOUDINI_PRIVATE: 'houdini',
+  CIRCLE: 'circle',
+  JUPITER: 'jupiter',
+  UNISWAP: 'uniswap',
+  PANCAKESWAP_API: 'pancakeswap',
+  BARTER: 'barter',
+  STELLAR_DEX: 'stellar-dex',
+  CHAINFLIP: 'chainflip',
+  CHAINFLIP_STREAMING: 'chainflip'
 }
 
 export const SwapProvider = ({ provider }: { provider: ProviderName }) => {

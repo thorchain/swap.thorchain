@@ -4,13 +4,6 @@ import { QuoteResponseRoute } from '@tcswap/helpers/api'
 import { intervalToDuration } from 'date-fns'
 import { classicAddressToXAddress } from 'ripple-address-codec'
 import { Asset } from '@/components/swap/asset'
-import { AssetRateMap } from '@/hooks/use-rates'
-
-export type FeeData = {
-  amount: USwapNumber
-  usd: USwapNumber
-  ticker: string
-}
 
 const APPROVAL_POLL_INTERVAL_MS = 3000
 const APPROVAL_POLL_ATTEMPTS = 40
@@ -25,45 +18,14 @@ export const waitForAllowance = async (hasLanded: () => Promise<boolean>): Promi
   return false
 }
 
-export const resolveFees = (quote: QuoteResponseRoute, rates: AssetRateMap) => {
-  const feeData = (type: string): FeeData | undefined => {
-    const fee = quote.fees.find(f => f.type === type)
+// The network fee of the deposit, in the paying chain's gas asset: the only fee a route does not
+// already carry in its price.
+export const resolveInboundFee = (quote: QuoteResponseRoute) => {
+  const fee = quote.fees.find(f => f.type === 'inbound')
+  if (!fee) return undefined
 
-    if (!fee) return undefined
-
-    const amount = new USwapNumber(fee.amount)
-    const rate = rates[fee.asset]
-
-    const asset = assetFromString(fee.asset)
-
-    return {
-      amount: amount,
-      usd: rate ? amount.mul(new USwapNumber(rate)) : new USwapNumber(0),
-      ticker: asset.ticker || asset.symbol
-    }
-  }
-
-  const inbound = feeData('inbound')
-  const outbound = feeData('outbound')
-  const liquidity = feeData('liquidity')
-  const affiliate = feeData('affiliate')
-  const service = feeData('service')
-
-  const platform: FeeData | undefined = (affiliate || service) && {
-    amount: (affiliate?.amount || new USwapNumber(0)).add(service?.amount || new USwapNumber(0)),
-    usd: (affiliate?.usd || new USwapNumber(0)).add(service?.usd || new USwapNumber(0)),
-    ticker: affiliate?.ticker || service?.ticker || ''
-  }
-
-  const included = (outbound?.usd || new USwapNumber(0)).add(liquidity?.usd || new USwapNumber(0)).add(platform?.usd || new USwapNumber(0))
-
-  return {
-    inbound,
-    outbound,
-    liquidity,
-    platform,
-    included
-  }
+  const asset = assetFromString(fee.asset)
+  return { amount: new USwapNumber(fee.amount), ticker: asset.ticker || asset.symbol }
 }
 
 export const resolvePriceImpact = (quote?: QuoteResponseRoute, rateFrom?: USwapNumber, rateTo?: USwapNumber) => {
@@ -79,7 +41,7 @@ export const resolvePriceImpact = (quote?: QuoteResponseRoute, rateFrom?: USwapN
 }
 
 const PROVIDER_LABELS: Record<string, string> = {
-  NEAR: 'Near',
+  NEAR: 'NEAR Intents',
   ONEINCH: '1inch',
   HOUDINI: 'Houdini',
   HOUDINI_PRIVATE: 'Houdini',
@@ -176,6 +138,20 @@ export const isMayaProvider = (provider?: string) => provider === 'MAYACHAIN' ||
 // provider is HOUDINI_PRIVATE; HOUDINI is the name the same private routes had on /v1, kept for the
 // swaps stored back then.
 export const isHoudiniProvider = (provider?: string) => provider === ProviderName.HOUDINI || provider === ProviderName.HOUDINI_PRIVATE
+
+// THORChain and Maya are the app's own protocols, under any of their ids.
+const NATIVE_PROVIDERS: string[] = [
+  ProviderName.THORCHAIN,
+  ProviderName.THORCHAIN_STREAMING,
+  ProviderName.THORCHAIN_MEMOLESS,
+  ProviderName.MAYACHAIN,
+  ProviderName.MAYACHAIN_STREAMING
+]
+
+// A swap an aggregator exchange takes instead of THORChain is confirmed as such before it is placed.
+// The PRIVATE tab has asked already: its own disclaimer names Houdini and is ticked on the form.
+export const needsExchangeAcknowledgement = (provider?: string) =>
+  !!provider && !NATIVE_PROVIDERS.includes(provider) && provider !== ProviderName.HOUDINI_PRIVATE
 
 export const isPrivateSend = (isPrivateSwap: boolean, from?: { identifier: string }, to?: { identifier: string }) =>
   isPrivateSwap && !!from && from.identifier === to?.identifier
