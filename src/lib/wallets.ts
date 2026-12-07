@@ -170,6 +170,7 @@ export async function connectWallet(option: WalletOption, chains: Chain[], confi
     case WalletOption.KEYSTORE:
       return uSwap.connectKeystore(chains, config?.phrase, config?.derivationPath)
     case WalletOption.LEDGER:
+      if (chains.includes(Chain.Tron)) (await import('@/lib/ledger-tron')).installLedgerTronSigningFix()
       return connectEach(c => uSwap.connectLedger(c, config?.derivationPath))
     case WalletOption.TREZOR:
       return connectEach(c => uSwap.connectTrezor(c, config?.derivationPath))
