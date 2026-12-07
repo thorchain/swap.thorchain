@@ -132,6 +132,7 @@
       "sendExact": "I understand that I must send exactly the specified amount from a self-custody wallet. I understand that sending from a smart contract wallet, exchange address, delegated address, or an EIP 7702 wallet, will result in",
       "depositTag": "I confirm that I will include the Memo / Tag / Comment shown below in my transaction. Sending without it will result in",
       "lossOfFunds": "loss of funds.",
+      "linkAddress": "I checked the address from the link: it is mine, or the person's I am sending to.",
       "ltcMweb": "I understand that using an LTC MWEB address will result in",
       "selfCustody": "I understand that I must use a self-custody wallet. I understand that using a smart contract wallet, exchange address, delegated address, or an EIP 7702 wallet, will result in"
     },
@@ -165,7 +166,10 @@
       "preflightRequest": "Failed to preflight request",
       "minAmountNoWallet": "Minimum swap amount without a connected wallet is {amount} {ticker}",
       "unknown": "Unknown Error",
-      "memolessHalted": "Swapping in External Wallet Mode is paused right now. Connect a {chain} wallet to swap."
+      "memolessHalted": "Swapping in External Wallet Mode is paused right now. Connect a {chain} wallet to swap.",
+      "linkAssetUnknown": "This link names {asset}, which this site does not list. Check the pair before you swap.",
+      "linkAssetUnknownGeneric": "This link names an asset this site does not list. Check the pair before you swap.",
+      "linkPairUnavailable": "This link's pair can't be swapped together here, so a default asset was used. Check the pair before you swap."
     },
     "expiry": {
       "title": "Set Up Expiration Time",
@@ -245,6 +249,8 @@
       "taprootNotSupported": "Maya Protocol does not support Taproot addresses",
       "delegatedNotSupported": "This address uses EIP-7702 delegation and cannot receive the outbound. Revoke the delegation, or use a standard self-custody address",
       "contractNotSupported": "This is a smart contract address and cannot receive the outbound. Use a self-custody wallet address",
+      "destinationFromLink": "This address came from the link you opened, not from your wallet. Check that it is yours before you continue: funds sent to the wrong address cannot be recovered.",
+      "destinationNotConnected": "This address is not one of your connected wallets. Check that it is yours before you continue: funds sent to the wrong address cannot be recovered.",
       "memoPlaceholder": "Memo/Tag/Comment (optional)",
       "destinationTagInvalid": "XRP needs a numeric destination tag - a whole number up to 4294967295",
       "memoInvalid": "The memo can be at most 64 characters",
