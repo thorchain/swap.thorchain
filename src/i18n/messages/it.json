@@ -63,6 +63,8 @@
       "send": "Invia",
       "connectWallet": "Connetti il wallet {chain}",
       "insufficientBalance": "Saldo insufficiente",
+      "insufficientNetworkFee": "Servono {amount} {ticker} per la commissione di rete",
+      "networkFeeCheckFailed": "Impossibile verificare la commissione di rete {ticker}. Riprova",
       "approve": "Approva {ticker}"
     },
     "halted": {
@@ -77,7 +79,11 @@
       "success": "Operazione riuscita",
       "errorSubmitting": "Errore nell'invio della transazione",
       "submittingTransaction": "Invio della transazione",
-      "transactionSubmitted": "Transazione inviata"
+      "transactionSubmitted": "Transazione inviata",
+      "priceChanged": "Il prezzo è cambiato. Controlla lo swap aggiornato e conferma di nuovo",
+      "quoteExpired": "La quotazione è scaduta. Controlla lo swap aggiornato e conferma di nuovo",
+      "priceChangedRetry": "Il prezzo è cambiato prima che l'ordine venisse inserito. Riprova",
+      "quoteExpiredRetry": "La quotazione è scaduta prima che l'ordine venisse inserito. Riprova"
     },
     "confirm": {
       "titleLimit": "Conferma l'ordine limite",
@@ -101,14 +107,13 @@
       "targetAmountTooltip": "L'importo esatto che riceverai quando il tuo ordine limite verrà eseguito al prezzo specificato.",
       "minimumPayout": "Pagamento minimo",
       "minimumPayoutTooltip": "Questo è il minimo garantito che riceverai con la tua impostazione di protezione del prezzo {protection}. Se il mercato si muovesse al punto da farti ricevere meno, lo swap verrà annullato e rimborsato.",
+      "feesIncludedTooltip": "Tutte le commissioni dell'exchange, di liquidità e di uscita sono incluse nella quotazione.",
       "notProtected": "Non protetto",
       "priceImpact": "Impatto sul prezzo",
       "priceImpactTooltip": "Quanto il tuo swap sposta il prezzo della pool. Più grande è il tuo swap rispetto alla liquidità disponibile, maggiore è l'impatto sul prezzo.",
       "slippageTolerance": "Tolleranza di slippage",
       "slippageToleranceTooltip1": "La differenza tra la tua protezione del prezzo {protection} e l'impatto sul prezzo.",
       "slippageToleranceTooltip2": "Nel tempo che intercorre tra la visualizzazione di una quotazione e il completamento dello swap, i prezzi possono cambiare. La tolleranza di slippage è la variazione massima di prezzo che sei disposto ad accettare prima che lo swap venga annullato.",
-      "includedFees": "Commissioni incluse",
-      "includedFeesTooltip": "Queste commissioni sono già incluse nel prezzo: non le paghi separatamente.",
       "estimatedTime": "Tempo stimato",
       "gasFee": "Gas Fee",
       "exchange": "Scambia",
@@ -123,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "Comprendo che l'impatto sul prezzo si aggiunge alla tolleranza di slippage. Accetto l'elevato impatto sul prezzo di questo swap",
+      "otherExchange": "Prendo atto che lo swap passa attraverso {exchange}, perché la rotta non è al momento disponibile su THORChain.",
       "highPriceImpactPrivate": "Comprendo che l'importo ricevuto è molto inferiore al valore dell'importo inviato e accetto questo costo per questo swap privato",
       "sendExact": "Comprendo che devo inviare esattamente l'importo specificato da un portafoglio self-custody. Comprendo che l'invio da un portafoglio smart contract, un indirizzo di exchange, un indirizzo delegato o un portafoglio EIP 7702 comporterà la",
       "depositTag": "Confermo che includerò nella mia transazione il Memo / Tag / Comment mostrato qui sotto. L'invio senza di esso comporterà",
@@ -157,23 +163,10 @@
       }
     },
     "error": {
-      "memoMissing": "Memo mancante",
-      "calculateSuggestedAmount": "Calcolo dell'importo suggerito non riuscito",
       "preflightRequest": "Preflight della richiesta non riuscito",
-      "preflightMemoless": "Verifica preliminare della richiesta in modalità Wallet Esterno non riuscita",
       "minAmountNoWallet": "L'importo minimo di swap senza un wallet connesso è {amount} {ticker}",
       "unknown": "Errore sconosciuto",
       "memolessHalted": "Gli swap in modalità Wallet Esterno sono momentaneamente sospesi. Connetti un wallet {chain} per effettuare lo swap."
-    },
-    "feeDialog": {
-      "title": "Commissioni incluse nel prezzo.",
-      "description": "Queste commissioni sono già incluse nel prezzo: non le paghi separatamente.",
-      "liquidityFee": "Commissione di liquidità",
-      "liquidityFeeInfo": "Commissione per i fornitori di liquidità sul percorso",
-      "outboundFee": "Commissione in uscita",
-      "outboundFeeInfo": "Commissione per l'invio della transazione in uscita",
-      "platformFee": "Commissione della piattaforma",
-      "platformFeeInfo": "Commissione applicata da {app}"
     },
     "expiry": {
       "title": "Imposta il tempo di scadenza",
@@ -225,17 +218,12 @@
         "walletNotConnected": "Wallet non connesso"
       },
       "toast": {
-        "sendToCancel": "Invia {amount} {ticker} dal wallet originale per annullare",
-        "sendToModify": "Invia {amount} {ticker} dal wallet originale per modificare",
         "cancelSubmitted": "Transazione di annullamento inviata",
         "modifySubmitted": "Transazione di modifica inviata",
         "replaceSubmitted": "Ordine annullato - mantieni aperta questa finestra, l'ordine sostitutivo viene creato al rientro del deposito",
         "replacePlaced": "Ordine limite sostitutivo creato"
       },
       "warning": {
-        "memolessDeposit": "Per {mode} questo ordine, invia il deposito dal wallet {chain} originale che l'ha effettuato",
-        "connectOrMemoless": "Connetti un wallet {chain} o utilizza la Modalità Wallet Esterno per {mode} quest'ordine",
-        "memolessHalted": "La modalità Wallet Esterno è momentaneamente sospesa - connetti il wallet {chain} originale per {mode} questo ordine",
         "connect": "Connetti un wallet {chain} per {mode} questo ordine",
         "switch": "Passa a un wallet {chain} per {mode} quest'ordine",
         "addressMismatch": "Il wallet connesso non corrisponde all'indirizzo che ha effettuato quest'ordine",
@@ -252,6 +240,9 @@
       "addressPlaceholder": "Indirizzo {chain} o THORName",
       "paste": "Incolla",
       "invalidAddress": "Indirizzo {chain} non valido",
+      "invalidZcashUnified": "Questa rotta accetta un indirizzo Zcash unificato (u1…) o trasparente (t1…)",
+      "invalidZcashUnifiedOnly": "Questa rotta accetta un indirizzo Zcash unificato (u1…)",
+      "invalidZcashTransparent": "Questa rotta accetta un indirizzo Zcash trasparente (t1…)",
       "taprootNotSupported": "Maya Protocol non supporta gli indirizzi Taproot",
       "delegatedNotSupported": "Questo indirizzo utilizza la delega EIP-7702 e non può ricevere l'uscita. Revoca la delega oppure usa un indirizzo standard di self-custody",
       "contractNotSupported": "Questo è un indirizzo di smart contract e non può ricevere l'uscita. Usa l'indirizzo di un wallet self-custody",
@@ -662,10 +653,21 @@
     "destinationAddress": "Indirizzo di destinazione",
     "remaining": "{time} rimanenti",
     "sentTo": "A {address}",
+    "actionRequired": "I tuoi fondi sono arrivati a {provider}, ma lo swap non si completerà da solo. Contatta {provider} per farli sbloccare o rimborsare; lo stato qui si aggiornerà non appena lo avranno fatto.",
+    "pauseReason": {
+      "aml": "Il controllo di conformità del provider sta trattenendo questo deposito",
+      "kyc_required": "Il provider richiede la verifica dell'identità prima di pagare",
+      "frozen": "Il provider ha congelato questo ordine in attesa di revisione",
+      "overdue_with_funds": "Il deposito è arrivato dopo la chiusura della finestra dell'ordine",
+      "provider_error": "Il provider ha riscontrato un errore dopo aver ricevuto il deposito",
+      "manual_review": "Il provider sta esaminando manualmente questo swap",
+      "other": "Il provider sta trattenendo questo swap"
+    },
     "status": {
       "not_started": "Deposito in sospeso",
       "pending": "In sospeso",
       "swapping": "Swap in corso",
+      "action_required": "Azione richiesta",
       "open": "Aperto",
       "completed": "Completato",
       "failed": "Non riuscito",

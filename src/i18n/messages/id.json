@@ -63,6 +63,8 @@
       "send": "Kirim",
       "connectWallet": "Hubungkan dompet {chain}",
       "insufficientBalance": "Saldo tidak mencukupi",
+      "insufficientNetworkFee": "Perlu {amount} {ticker} untuk biaya jaringan",
+      "networkFeeCheckFailed": "Tidak dapat memeriksa biaya jaringan {ticker}. Coba lagi",
       "approve": "Setujui {ticker}"
     },
     "halted": {
@@ -77,7 +79,11 @@
       "success": "Berhasil",
       "errorSubmitting": "Gagal mengirim transaksi",
       "submittingTransaction": "Mengirim transaksi",
-      "transactionSubmitted": "Transaksi terkirim"
+      "transactionSubmitted": "Transaksi terkirim",
+      "priceChanged": "Harga berubah. Tinjau swap yang diperbarui dan konfirmasi lagi",
+      "quoteExpired": "Kuotasi kedaluwarsa. Tinjau swap yang diperbarui dan konfirmasi lagi",
+      "priceChangedRetry": "Harga berubah sebelum order dibuat. Coba lagi",
+      "quoteExpiredRetry": "Kuotasi kedaluwarsa sebelum order dibuat. Coba lagi"
     },
     "confirm": {
       "titleLimit": "Konfirmasi limit order",
@@ -101,14 +107,13 @@
       "targetAmountTooltip": "Jumlah pasti yang akan Anda terima ketika limit order Anda dieksekusi pada harga yang ditentukan.",
       "minimumPayout": "Pembayaran minimum",
       "minimumPayoutTooltip": "Ini adalah jumlah minimum yang dijamin Anda terima pada pengaturan price protection {protection}. Jika pasar bergerak cukup jauh sehingga Anda akan menerima lebih sedikit, swap akan dibatalkan dan dikembalikan.",
+      "feesIncludedTooltip": "Semua biaya exchange, biaya likuiditas, dan biaya outbound sudah termasuk dalam kuotasi.",
       "notProtected": "Tidak dilindungi",
       "priceImpact": "Price impact",
       "priceImpactTooltip": "Seberapa besar swap Anda menggeser harga pool. Semakin besar swap Anda dibandingkan likuiditas yang tersedia, semakin tinggi price impact.",
       "slippageTolerance": "Toleransi slippage",
       "slippageToleranceTooltip1": "Selisih antara price protection {protection} Anda dan price impact.",
       "slippageToleranceTooltip2": "Selama jeda antara melihat kuotasi dan swap Anda selesai, harga dapat berubah. Toleransi slippage adalah perubahan harga maksimum yang akan Anda terima sebelum swap dibatalkan.",
-      "includedFees": "Biaya termasuk",
-      "includedFeesTooltip": "Biaya ini sudah termasuk dalam kurs — Anda tidak membayarnya secara terpisah.",
       "estimatedTime": "Perkiraan waktu",
       "gasFee": "Biaya gas {chain}",
       "exchange": "Tukar",
@@ -123,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "Saya memahami bahwa price impact merupakan tambahan dari toleransi slippage. Saya menerima price impact tinggi pada swap ini",
+      "otherExchange": "Saya memahami bahwa swap ini diproses melalui {exchange}, karena rute tersebut saat ini tidak tersedia di THORChain.",
       "highPriceImpactPrivate": "Saya memahami jumlah yang diterima jauh di bawah nilai jumlah yang dikirim, dan saya menerima biaya tersebut untuk swap privat ini",
       "sendExact": "Saya memahami bahwa saya harus mengirim tepat sebesar jumlah yang ditentukan dari dompet self-custody. Saya memahami bahwa mengirim dari dompet smart contract, alamat bursa, alamat yang didelegasikan, atau dompet EIP 7702, akan mengakibatkan",
       "depositTag": "Saya mengonfirmasi bahwa saya akan menyertakan Memo / Tag / Comment yang ditampilkan di bawah ini dalam transaksi saya. Mengirim tanpa itu akan mengakibatkan",
@@ -157,23 +163,10 @@
       }
     },
     "error": {
-      "memoMissing": "Memo tidak ada",
-      "calculateSuggestedAmount": "Gagal menghitung jumlah yang disarankan",
       "preflightRequest": "Gagal melakukan preflight permintaan",
-      "preflightMemoless": "Gagal melakukan pemeriksaan awal permintaan Mode Dompet Eksternal",
       "minAmountNoWallet": "Jumlah swap minimum tanpa dompet yang terhubung adalah {amount} {ticker}",
       "unknown": "Kesalahan tidak diketahui",
       "memolessHalted": "Swap dalam Mode Dompet Eksternal sedang dijeda saat ini. Hubungkan dompet {chain} untuk melakukan swap."
-    },
-    "feeDialog": {
-      "title": "Biaya termasuk dalam kurs",
-      "description": "Biaya ini sudah termasuk dalam kurs — Anda tidak membayarnya secara terpisah.",
-      "liquidityFee": "Liquidity fee",
-      "liquidityFeeInfo": "Biaya untuk penyedia likuiditas pada rute",
-      "outboundFee": "Outbound fee",
-      "outboundFeeInfo": "Biaya untuk mengirim transaksi keluar",
-      "platformFee": "Biaya platform",
-      "platformFeeInfo": "Biaya yang dikenakan oleh {app}"
     },
     "expiry": {
       "title": "Atur waktu kedaluwarsa",
@@ -225,17 +218,12 @@
         "walletNotConnected": "Wallet tidak terhubung"
       },
       "toast": {
-        "sendToCancel": "Kirim {amount} {ticker} dari dompet asli untuk membatalkan",
-        "sendToModify": "Kirim {amount} {ticker} dari dompet asli untuk mengubah",
         "cancelSubmitted": "Transaksi pembatalan terkirim",
         "modifySubmitted": "Transaksi perubahan terkirim",
         "replaceSubmitted": "Order dibatalkan - biarkan jendela ini terbuka, order pengganti dibuat setelah deposit Anda kembali",
         "replacePlaced": "Limit order pengganti telah dibuat"
       },
       "warning": {
-        "memolessDeposit": "Untuk {mode} order ini, kirim deposit dari dompet {chain} asli yang membuatnya",
-        "connectOrMemoless": "Hubungkan dompet {chain} atau gunakan Mode Dompet Eksternal untuk {mode} order ini",
-        "memolessHalted": "Mode Dompet Eksternal sedang dijeda saat ini - hubungkan dompet {chain} asli untuk {mode} order ini",
         "connect": "Hubungkan dompet {chain} untuk {mode} order ini",
         "switch": "Beralih ke dompet {chain} untuk {mode} order ini",
         "addressMismatch": "Dompet yang terhubung tidak cocok dengan alamat yang membuat order ini",
@@ -252,6 +240,9 @@
       "addressPlaceholder": "Alamat {chain} atau THORName",
       "paste": "Tempel",
       "invalidAddress": "Alamat {chain} tidak valid",
+      "invalidZcashUnified": "Rute ini menerima alamat Zcash unified (u1…) atau transparan (t1…)",
+      "invalidZcashUnifiedOnly": "Rute ini menerima alamat Zcash unified (u1…)",
+      "invalidZcashTransparent": "Rute ini menerima alamat Zcash transparan (t1…)",
       "taprootNotSupported": "Maya Protocol tidak mendukung alamat Taproot",
       "delegatedNotSupported": "Alamat ini menggunakan delegasi EIP-7702 dan tidak dapat menerima dana keluar. Cabut delegasinya, atau gunakan alamat self-custody standar",
       "contractNotSupported": "Ini adalah alamat smart contract dan tidak dapat menerima dana keluar. Gunakan alamat wallet self-custody",
@@ -662,10 +653,21 @@
     "destinationAddress": "Alamat tujuan",
     "remaining": "{time} tersisa",
     "sentTo": "Ke {address}",
+    "actionRequired": "Dana Anda sudah sampai di {provider}, tetapi swap tidak akan selesai dengan sendirinya. Hubungi {provider} untuk melepaskan atau mengembalikan dana; status di sini akan diperbarui setelah mereka melakukannya.",
+    "pauseReason": {
+      "aml": "Pemeriksaan kepatuhan penyedia menahan deposit ini",
+      "kyc_required": "Penyedia meminta verifikasi identitas sebelum membayar",
+      "frozen": "Penyedia membekukan order ini sambil menunggu peninjauan",
+      "overdue_with_funds": "Deposit tiba setelah batas waktu order berakhir",
+      "provider_error": "Penyedia mengalami kesalahan setelah menerima deposit",
+      "manual_review": "Penyedia sedang meninjau swap ini secara manual",
+      "other": "Penyedia menahan swap ini"
+    },
     "status": {
       "not_started": "Deposit tertunda",
       "pending": "Tertunda",
       "swapping": "Menukar",
+      "action_required": "Perlu Tindakan",
       "open": "Terbuka",
       "completed": "Selesai",
       "failed": "Gagal",

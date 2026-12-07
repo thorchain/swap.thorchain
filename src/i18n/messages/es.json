@@ -63,6 +63,8 @@
       "send": "Enviar",
       "connectWallet": "Conectar monedero {chain}",
       "insufficientBalance": "Saldo insuficiente",
+      "insufficientNetworkFee": "Necesitas {amount} {ticker} para la comisión de red",
+      "networkFeeCheckFailed": "No se pudo comprobar la comisión de red de {ticker}. Reintentar",
       "approve": "Aprobar {ticker}"
     },
     "halted": {
@@ -77,7 +79,11 @@
       "success": "Éxito",
       "errorSubmitting": "Error al enviar la transacción",
       "submittingTransaction": "Enviando transacción",
-      "transactionSubmitted": "Transacción enviada"
+      "transactionSubmitted": "Transacción enviada",
+      "priceChanged": "El precio ha cambiado. Revisa el intercambio actualizado y confirma de nuevo",
+      "quoteExpired": "La cotización ha caducado. Revisa el intercambio actualizado y confirma de nuevo",
+      "priceChangedRetry": "El precio cambió antes de que se creara la orden. Inténtalo de nuevo",
+      "quoteExpiredRetry": "La cotización caducó antes de que se creara la orden. Inténtalo de nuevo"
     },
     "confirm": {
       "titleLimit": "Confirmar orden límite",
@@ -101,14 +107,13 @@
       "targetAmountTooltip": "El monto exacto que recibirás cuando tu orden límite se ejecute al precio que indicaste.",
       "minimumPayout": "Pago mínimo",
       "minimumPayoutTooltip": "Este es el mínimo que tienes garantizado recibir con tu configuración de protección de precio {protection}. Si el mercado se mueve lo suficiente como para que recibas menos, el intercambio se cancela y se reembolsa.",
+      "feesIncludedTooltip": "Todas las comisiones de la plataforma, de liquidez y de salida están incluidas en la cotización.",
       "notProtected": "Sin protección",
       "priceImpact": "Impacto en el precio",
       "priceImpactTooltip": "Cuánto mueve tu intercambio el precio del Pool. Cuanto mayor sea tu intercambio en relación con la Liquidity disponible, mayor será el impacto en el precio.",
       "slippageTolerance": "Tolerancia de Slippage",
       "slippageToleranceTooltip1": "La diferencia entre tu protección de precio {protection} y el impacto en el precio.",
       "slippageToleranceTooltip2": "Durante el tiempo entre ver una cotización y completarse tu intercambio, los precios pueden cambiar. La tolerancia de Slippage es el cambio máximo de precio que aceptarás antes de que se cancele el intercambio.",
-      "includedFees": "Comisiones incluidas",
-      "includedFeesTooltip": "Estas comisiones ya están incluidas en la tasa: no las pagas por separado.",
       "estimatedTime": "Tiempo estimado",
       "gasFee": "Comisión de Gas de {chain}",
       "exchange": "Plataforma",
@@ -123,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "Entiendo que el impacto en el precio es adicional a la tolerancia de Slippage. Acepto el alto impacto en el precio de este intercambio.",
+      "otherExchange": "Reconozco que el intercambio se realiza a través de {exchange}, porque la ruta no está disponible actualmente en THORChain.",
       "highPriceImpactPrivate": "Entiendo que el importe recibido es muy inferior al valor del importe enviado y acepto ese coste para este swap privado",
       "sendExact": "Entiendo que debo enviar exactamente el monto especificado desde una billetera de autocustodia. Entiendo que enviar desde una billetera de Smart Contract, una dirección de exchange, una dirección delegada o una billetera EIP 7702 resultará en",
       "depositTag": "Confirmo que incluiré el Memo / Tag / Comentario que se muestra a continuación en mi transacción. Enviar sin él provocará",
@@ -157,23 +163,10 @@
       }
     },
     "error": {
-      "memoMissing": "Falta el Memo",
-      "calculateSuggestedAmount": "No se pudo calcular el monto sugerido",
       "preflightRequest": "No se pudo verificar la solicitud",
-      "preflightMemoless": "Error al verificar la solicitud en Modo Billetera Externa",
       "minAmountNoWallet": "El monto mínimo de intercambio sin una billetera conectada es {amount} {ticker}",
       "unknown": "Error desconocido",
       "memolessHalted": "Los swaps en Modo Billetera Externa están pausados en este momento. Conecta una billetera de {chain} para hacer swap."
-    },
-    "feeDialog": {
-      "title": "Comisiones incluidas en la tasa",
-      "description": "Estas comisiones ya están incluidas en la tasa: no las pagas por separado.",
-      "liquidityFee": "Comisión de Liquidity",
-      "liquidityFeeInfo": "Comisión para los proveedores de Liquidity en la ruta",
-      "outboundFee": "Comisión de salida",
-      "outboundFeeInfo": "Comisión por enviar la transacción de salida",
-      "platformFee": "Comisión de la plataforma",
-      "platformFeeInfo": "Comisión cobrada por {app}"
     },
     "expiry": {
       "title": "Configurar tiempo de expiración",
@@ -225,17 +218,12 @@
         "walletNotConnected": "Wallet no conectada"
       },
       "toast": {
-        "sendToCancel": "Envía {amount} {ticker} desde la billetera original para cancelar",
-        "sendToModify": "Envía {amount} {ticker} desde la billetera original para modificar",
         "cancelSubmitted": "Transacción de cancelación enviada",
         "modifySubmitted": "Transacción de modificación enviada",
         "replaceSubmitted": "Orden cancelada: mantén esta ventana abierta, el reemplazo se colocará cuando regrese tu depósito",
         "replacePlaced": "Orden límite de reemplazo colocada"
       },
       "warning": {
-        "memolessDeposit": "Para {mode} esta orden, envía el depósito desde la billetera {chain} original que la creó",
-        "connectOrMemoless": "Conecta una billetera de {chain} o usa el Modo Billetera Externa para {mode} esta orden",
-        "memolessHalted": "El Modo Billetera Externa está pausado en este momento: conecta la billetera original de {chain} para {mode} esta orden",
         "connect": "Conecta una billetera {chain} para {mode} esta orden",
         "switch": "Cambia a una billetera {chain} para {mode} esta orden",
         "addressMismatch": "La billetera conectada no coincide con la dirección que creó esta orden",
@@ -252,6 +240,9 @@
       "addressPlaceholder": "Dirección de {chain} o THORName",
       "paste": "Pegar",
       "invalidAddress": "Dirección {chain} no válida",
+      "invalidZcashUnified": "Esta ruta admite una dirección de Zcash unificada (u1…) o transparente (t1…)",
+      "invalidZcashUnifiedOnly": "Esta ruta admite una dirección de Zcash unificada (u1…)",
+      "invalidZcashTransparent": "Esta ruta admite una dirección de Zcash transparente (t1…)",
       "taprootNotSupported": "Maya Protocol no admite direcciones Taproot",
       "delegatedNotSupported": "Esta dirección usa delegación EIP-7702 y no puede recibir la salida. Revoca la delegación o usa una dirección estándar de autocustodia",
       "contractNotSupported": "Esta es una dirección de contrato inteligente y no puede recibir la salida. Usa una dirección de billetera de autocustodia",
@@ -662,10 +653,21 @@
     "destinationAddress": "Dirección de destino",
     "remaining": "{time} restante",
     "sentTo": "A {address}",
+    "actionRequired": "Tus fondos llegaron a {provider}, pero el intercambio no se completará por sí solo. Contacta con {provider} para que los libere o los reembolse; el estado se actualizará aquí cuando lo haga.",
+    "pauseReason": {
+      "aml": "La verificación de cumplimiento del proveedor está reteniendo este depósito",
+      "kyc_required": "El proveedor solicita una verificación de identidad antes de pagar",
+      "frozen": "El proveedor ha congelado esta orden a la espera de una revisión",
+      "overdue_with_funds": "El depósito llegó después de que se cerrara el plazo de la orden",
+      "provider_error": "El proveedor tuvo un error tras recibir el depósito",
+      "manual_review": "El proveedor está revisando este intercambio manualmente",
+      "other": "El proveedor está reteniendo este intercambio"
+    },
     "status": {
       "not_started": "Depósito pendiente",
       "pending": "Pendiente",
       "swapping": "Intercambiando",
+      "action_required": "Acción requerida",
       "open": "Abierta",
       "completed": "Completado",
       "failed": "Fallido",

@@ -63,6 +63,8 @@
       "send": "发送",
       "connectWallet": "连接{chain}钱包",
       "insufficientBalance": "余额不足",
+      "insufficientNetworkFee": "需要 {amount} {ticker} 支付网络费",
+      "networkFeeCheckFailed": "无法检查 {ticker} 网络费。重试",
       "approve": "授权{ticker}"
     },
     "halted": {
@@ -77,7 +79,11 @@
       "success": "成功",
       "errorSubmitting": "提交交易出错",
       "submittingTransaction": "正在提交交易",
-      "transactionSubmitted": "交易已提交"
+      "transactionSubmitted": "交易已提交",
+      "priceChanged": "价格已变动。请查看更新后的兑换并再次确认",
+      "quoteExpired": "报价已过期。请查看更新后的兑换并再次确认",
+      "priceChangedRetry": "下单前价格已变动。请重试",
+      "quoteExpiredRetry": "下单前报价已过期。请重试"
     },
     "confirm": {
       "titleLimit": "确认限价订单",
@@ -101,14 +107,13 @@
       "targetAmountTooltip": "当您的限价订单以指定价格执行时，您将收到的确切金额。",
       "minimumPayout": "最低收款",
       "minimumPayoutTooltip": "这是在您的{protection}价格保护设置下保证收到的最低金额。如果市场波动导致您将收到更少，本次兑换将被取消并退款。",
+      "feesIncludedTooltip": "所有交易所费用、流动性费用和出站费用均已包含在报价中。",
       "notProtected": "未受保护",
       "priceImpact": "价格影响",
       "priceImpactTooltip": "您的兑换对Pool价格的影响程度。相对于可用Liquidity，您的兑换规模越大，价格影响越高。",
       "slippageTolerance": "Slippage容差",
       "slippageToleranceTooltip1": "您的{protection}价格保护与价格影响之间的差额。",
       "slippageToleranceTooltip2": "从看到报价到兑换完成期间，价格可能发生变化。Slippage容差是兑换被取消前您愿意接受的最大价格变动。",
-      "includedFees": "已含费用",
-      "includedFeesTooltip": "这些费用已包含在汇率中——您无需单独支付。",
       "estimatedTime": "预计时间",
       "gasFee": "{chain} Gas手续费",
       "exchange": "交易所",
@@ -123,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "我理解价格影响是在Slippage容差之外的额外部分。我接受本次兑换的高价格影响。",
+      "otherExchange": "我已知悉此兑换将通过 {exchange} 进行，因为该路径目前无法在 THORChain 上使用。",
       "highPriceImpactPrivate": "我明白收到的数量远低于发送数量的价值，并接受本次隐私兑换的这一成本",
       "sendExact": "我理解我必须从自托管钱包发送精确的指定金额。我理解从Smart Contract钱包、交易所地址、委托地址或EIP 7702钱包发送将导致",
       "depositTag": "我确认将在交易中附带下方显示的 Memo / Tag / Comment。未附带将导致",
@@ -157,23 +163,10 @@
       }
     },
     "error": {
-      "memoMissing": "缺少Memo",
-      "calculateSuggestedAmount": "无法计算建议金额",
       "preflightRequest": "预检请求失败",
-      "preflightMemoless": "外部钱包模式请求预检失败",
       "minAmountNoWallet": "未连接钱包时的最小兑换金额为{amount} {ticker}",
       "unknown": "未知错误",
       "memolessHalted": "外部钱包模式的交换当前已暂停。请连接 {chain} 钱包进行交换。"
-    },
-    "feeDialog": {
-      "title": "已含在汇率中的费用",
-      "description": "这些费用已包含在汇率中——您无需单独支付。",
-      "liquidityFee": "Liquidity手续费",
-      "liquidityFeeInfo": "支付给该路由上Liquidity提供者的费用",
-      "outboundFee": "出站手续费",
-      "outboundFeeInfo": "发送出站交易的费用",
-      "platformFee": "平台手续费",
-      "platformFeeInfo": "由{app}收取的费用"
     },
     "expiry": {
       "title": "设置到期时间",
@@ -225,17 +218,12 @@
         "walletNotConnected": "钱包未连接"
       },
       "toast": {
-        "sendToCancel": "请从原钱包发送{amount} {ticker}以取消",
-        "sendToModify": "请从原钱包发送{amount} {ticker}以修改",
         "cancelSubmitted": "取消交易已提交",
         "modifySubmitted": "修改交易已提交",
         "replaceSubmitted": "订单已取消——请保持此窗口打开，资金退回后将自动下替代订单",
         "replacePlaced": "替代限价单已下单"
       },
       "warning": {
-        "memolessDeposit": "要{mode}此订单，请从最初下单的{chain}钱包发送存款",
-        "connectOrMemoless": "请连接 {chain} 钱包或使用外部钱包模式来 {mode} 此订单",
-        "memolessHalted": "外部钱包模式当前已暂停 - 请连接原来的 {chain} 钱包来 {mode} 此订单",
         "connect": "连接{chain}钱包以{mode}此订单",
         "switch": "切换到{chain}钱包以{mode}此订单",
         "addressMismatch": "已连接的钱包与下此订单的地址不匹配",
@@ -252,6 +240,9 @@
       "addressPlaceholder": "{chain} 地址或 THORName",
       "paste": "粘贴",
       "invalidAddress": "无效的{chain}地址",
+      "invalidZcashUnified": "此路径需要统一 (u1…) 或透明 (t1…) 的 Zcash 地址",
+      "invalidZcashUnifiedOnly": "此路径需要统一 (u1…) 的 Zcash 地址",
+      "invalidZcashTransparent": "此路径需要透明 (t1…) 的 Zcash 地址",
       "taprootNotSupported": "Maya Protocol 不支持 Taproot 地址",
       "delegatedNotSupported": "该地址使用了 EIP-7702 委托，无法接收转出资金。请撤销委托，或使用标准的自托管地址",
       "contractNotSupported": "这是智能合约地址，无法接收转出资金。请使用自托管钱包地址",
@@ -662,10 +653,21 @@
     "destinationAddress": "目标地址",
     "remaining": "剩余{time}",
     "sentTo": "至 {address}",
+    "actionRequired": "您的资金已到达 {provider}，但兑换不会自动完成。请联系 {provider} 以放行或退还资金；对方处理后，此处的状态会随即更新。",
+    "pauseReason": {
+      "aml": "提供者的合规审查正在扣留这笔存入",
+      "kyc_required": "提供者要求在付款前完成身份验证",
+      "frozen": "提供者已冻结此订单以待审查",
+      "overdue_with_funds": "存入在订单时限结束后才到达",
+      "provider_error": "提供者在收到存入后发生错误",
+      "manual_review": "提供者正在人工审查此兑换",
+      "other": "提供者正在扣留此兑换"
+    },
     "status": {
       "not_started": "等待存款",
       "pending": "处理中",
       "swapping": "兑换中",
+      "action_required": "需要处理",
       "open": "挂单中",
       "completed": "已完成",
       "failed": "失败",

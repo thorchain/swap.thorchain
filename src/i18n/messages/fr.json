@@ -63,6 +63,8 @@
       "send": "Envoyer",
       "connectWallet": "Connecter le portefeuille {chain}",
       "insufficientBalance": "Solde insuffisant",
+      "insufficientNetworkFee": "Il faut {amount} {ticker} pour les frais de réseau",
+      "networkFeeCheckFailed": "Impossible de vérifier les frais de réseau {ticker}. Réessayer",
       "approve": "Approuver {ticker}"
     },
     "halted": {
@@ -77,7 +79,11 @@
       "success": "Réussi",
       "errorSubmitting": "Erreur lors de l'envoi de la transaction",
       "submittingTransaction": "Envoi de la transaction",
-      "transactionSubmitted": "Transaction envoyée"
+      "transactionSubmitted": "Transaction envoyée",
+      "priceChanged": "Le prix a changé. Vérifiez l'échange mis à jour et confirmez à nouveau",
+      "quoteExpired": "Le devis a expiré. Vérifiez l'échange mis à jour et confirmez à nouveau",
+      "priceChangedRetry": "Le prix a changé avant que l'ordre ne soit passé. Réessayez",
+      "quoteExpiredRetry": "Le devis a expiré avant que l'ordre ne soit passé. Réessayez"
     },
     "confirm": {
       "titleLimit": "Confirmer l'ordre limite",
@@ -101,14 +107,13 @@
       "targetAmountTooltip": "Le montant exact que vous recevrez lorsque votre ordre limite sera exécuté au prix que vous avez indiqué.",
       "minimumPayout": "Paiement minimum",
       "minimumPayoutTooltip": "Il s'agit du minimum que vous êtes garanti de recevoir avec votre réglage de protection de prix {protection}. Si le marché évolue suffisamment pour que vous receviez moins, l'échange est annulé et remboursé.",
+      "feesIncludedTooltip": "Tous les frais d'échange, de liquidité et de sortie sont inclus dans le devis.",
       "notProtected": "Non protégé",
       "priceImpact": "Impact sur le prix",
       "priceImpactTooltip": "Dans quelle mesure votre échange modifie le prix du pool. Plus votre échange est important par rapport à la liquidité disponible, plus l'impact sur le prix est élevé.",
       "slippageTolerance": "Tolérance au slippage",
       "slippageToleranceTooltip1": "La différence entre votre protection de prix {protection} et l'impact sur le prix.",
       "slippageToleranceTooltip2": "Entre le moment où vous voyez une cotation et celui où votre échange s'effectue, les prix peuvent évoluer. La tolérance au slippage est la variation de prix maximale que vous accepterez avant que l'échange ne soit annulé.",
-      "includedFees": "Frais inclus",
-      "includedFeesTooltip": "Ces frais sont déjà inclus dans le taux — vous ne les payez pas séparément.",
       "estimatedTime": "Durée estimée",
       "gasFee": "Frais de Gas {chain}",
       "exchange": "Échange",
@@ -123,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "Je comprends que l'impact sur le prix s'ajoute à la tolérance au slippage. J'accepte l'impact élevé sur le prix de cet échange",
+      "otherExchange": "Je reconnais que l'échange passe par {exchange}, car la route est actuellement indisponible sur THORChain.",
       "highPriceImpactPrivate": "Je comprends que le montant reçu est bien inférieur à la valeur du montant envoyé, et j'accepte ce coût pour ce swap privé",
       "sendExact": "Je comprends que je dois envoyer exactement le montant indiqué depuis un portefeuille auto-hébergé. Je comprends qu'un envoi depuis un portefeuille de smart contract, une adresse d'exchange, une adresse déléguée ou un portefeuille EIP 7702 entraînera une",
       "depositTag": "Je confirme que j'inclurai le Memo / Tag / Commentaire indiqué ci-dessous dans ma transaction. Un envoi sans celui-ci entraînera",
@@ -157,23 +163,10 @@
       }
     },
     "error": {
-      "memoMissing": "Le Memo est manquant",
-      "calculateSuggestedAmount": "Échec du calcul du montant suggéré",
       "preflightRequest": "Échec de la vérification préalable de la requête",
-      "preflightMemoless": "Échec de la pré-vérification de la demande en mode portefeuille externe",
       "minAmountNoWallet": "Le montant minimum d'échange sans portefeuille connecté est de {amount} {ticker}",
       "unknown": "Erreur inconnue",
       "memolessHalted": "Les swaps en mode portefeuille externe sont actuellement suspendus. Connectez un portefeuille {chain} pour échanger."
-    },
-    "feeDialog": {
-      "title": "Frais inclus dans le taux",
-      "description": "Ces frais sont déjà inclus dans le taux — vous ne les payez pas séparément.",
-      "liquidityFee": "Frais de liquidité",
-      "liquidityFeeInfo": "Frais pour les fournisseurs de liquidité sur la route",
-      "outboundFee": "Frais de sortie",
-      "outboundFeeInfo": "Frais pour l'envoi de la transaction sortante",
-      "platformFee": "Frais de plateforme",
-      "platformFeeInfo": "Frais facturés par {app}"
     },
     "expiry": {
       "title": "Configurer le délai d'expiration",
@@ -225,17 +218,12 @@
         "walletNotConnected": "Portefeuille non connecté"
       },
       "toast": {
-        "sendToCancel": "Envoyez {amount} {ticker} depuis le portefeuille d'origine pour annuler",
-        "sendToModify": "Envoyez {amount} {ticker} depuis le portefeuille d'origine pour modifier",
         "cancelSubmitted": "Transaction d'annulation envoyée",
         "modifySubmitted": "Transaction de modification envoyée",
         "replaceSubmitted": "Ordre annulé — gardez cette fenêtre ouverte, le remplacement sera placé dès le retour de votre dépôt",
         "replacePlaced": "Ordre limite de remplacement placé"
       },
       "warning": {
-        "memolessDeposit": "Pour {mode} cet ordre, envoyez le dépôt depuis le portefeuille {chain} d'origine qui l'a placé",
-        "connectOrMemoless": "Connectez un portefeuille {chain} ou utilisez le mode portefeuille externe pour {mode} cet ordre",
-        "memolessHalted": "Le mode portefeuille externe est actuellement suspendu - connectez le portefeuille {chain} d'origine pour {mode} cet ordre",
         "connect": "Connectez un portefeuille {chain} pour {mode} cet ordre",
         "switch": "Basculez vers un portefeuille {chain} pour {mode} cet ordre",
         "addressMismatch": "Le portefeuille connecté ne correspond pas à l'adresse qui a placé cet ordre",
@@ -252,6 +240,9 @@
       "addressPlaceholder": "Adresse {chain} ou THORName",
       "paste": "Coller",
       "invalidAddress": "Adresse {chain} invalide",
+      "invalidZcashUnified": "Cette route accepte une adresse Zcash unifiée (u1…) ou transparente (t1…)",
+      "invalidZcashUnifiedOnly": "Cette route accepte une adresse Zcash unifiée (u1…)",
+      "invalidZcashTransparent": "Cette route accepte une adresse Zcash transparente (t1…)",
       "taprootNotSupported": "Maya Protocol ne prend pas en charge les adresses Taproot",
       "delegatedNotSupported": "Cette adresse utilise la délégation EIP-7702 et ne peut pas recevoir le transfert sortant. Révoquez la délégation ou utilisez une adresse d'auto-conservation standard",
       "contractNotSupported": "Il s'agit d'une adresse de contrat intelligent qui ne peut pas recevoir le transfert sortant. Utilisez une adresse de portefeuille d'auto-conservation",
@@ -662,10 +653,21 @@
     "destinationAddress": "Adresse de destination",
     "remaining": "{time} restant",
     "sentTo": "Vers {address}",
+    "actionRequired": "Vos fonds sont arrivés chez {provider}, mais l'échange ne se terminera pas de lui-même. Contactez {provider} pour les débloquer ou les faire rembourser ; le statut sera mis à jour ici dès que ce sera fait.",
+    "pauseReason": {
+      "aml": "Le contrôle de conformité du fournisseur retient ce dépôt",
+      "kyc_required": "Le fournisseur demande une vérification d'identité avant de payer",
+      "frozen": "Le fournisseur a gelé cet ordre dans l'attente d'un examen",
+      "overdue_with_funds": "Le dépôt est arrivé après la fermeture de la fenêtre de l'ordre",
+      "provider_error": "Le fournisseur a rencontré une erreur après avoir reçu le dépôt",
+      "manual_review": "Le fournisseur examine cet échange manuellement",
+      "other": "Le fournisseur retient cet échange"
+    },
     "status": {
       "not_started": "Dépôt en attente",
       "pending": "En attente",
       "swapping": "Échange en cours",
+      "action_required": "Action requise",
       "open": "Ouvert",
       "completed": "Terminé",
       "failed": "Échoué",

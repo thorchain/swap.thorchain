@@ -63,6 +63,8 @@
       "send": "بھیجو",
       "connectWallet": "{chain} والٹ کنیکٹ کرو",
       "insufficientBalance": "بیلنس کافی نئیں",
+      "insufficientNetworkFee": "نیٹ ورک فیس لئی {amount} {ticker} چاہیدے نیں",
+      "networkFeeCheckFailed": "{ticker} نیٹ ورک فیس چیک نئیں ہو سکی۔ دوبارہ کوشش کرو",
       "approve": "{ticker} منظور کرو"
     },
     "halted": {
@@ -77,7 +79,11 @@
       "success": "کامیابی",
       "errorSubmitting": "Tx جمع کرݨ وچ خرابی",
       "submittingTransaction": "Tx جمع کیتی پئی جاندی اے",
-      "transactionSubmitted": "Tx جمع ہو گئی"
+      "transactionSubmitted": "Tx جمع ہو گئی",
+      "priceChanged": "قیمت بدل گئی اے۔ نواں تبادلہ ویکھو تے دوبارہ تصدیق کرو",
+      "quoteExpired": "قیمت دی پیشکش مُک گئی اے۔ نواں تبادلہ ویکھو تے دوبارہ تصدیق کرو",
+      "priceChangedRetry": "آرڈر لگݨ توں پہلاں قیمت بدل گئی۔ دوبارہ کوشش کرو",
+      "quoteExpiredRetry": "آرڈر لگݨ توں پہلاں قیمت دی پیشکش مُک گئی۔ دوبارہ کوشش کرو"
     },
     "confirm": {
       "titleLimit": "Limit آرڈر دی تصدیق کرو",
@@ -101,14 +107,13 @@
       "targetAmountTooltip": "اوہ ٹھیک رقم جیہڑی تُسی اپݨی مقرر قیمت تے limit آرڈر چلݨ ویلے وصول کرو گے۔",
       "minimumPayout": "کم از کم ادائیگی",
       "minimumPayoutTooltip": "ایہ اوہ کم از کم رقم اے جیہڑی تُہانوں تُہاݙی {protection} قیمت تحفظ سیٹنگ تے وصول ہوݨ دی ضمانت اے۔ جے مارکیٹ اینی بدل جائے کہ تُہانوں گھٹ ملے، تے تبادلہ منسوخ کر کے رقم واپس کر دِتی جاندی اے۔",
+      "feesIncludedTooltip": "ساری ایکسچینج فیساں، لِکویڈیٹی فیساں تے آؤٹ باؤنڈ فیساں قیمت دی پیشکش وچ شامل نیں۔",
       "notProtected": "محفوظ نئیں",
       "priceImpact": "قیمت تے اثر",
       "priceImpactTooltip": "تُہاݙا تبادلہ پول دی قیمت نوں کِنا ہلاؤندا اے۔ دستیاب liquidity دے مقابلے تُہاݙا تبادلہ جِنا وݙا ہوے گا، قیمت تے اثر اوݨا ای ودھ ہوے گا۔",
       "slippageTolerance": "Slippage برداشت",
       "slippageToleranceTooltip1": "تُہاݙی {protection} قیمت تحفظ تے قیمت تے اثر دے وچکار فرق۔",
       "slippageToleranceTooltip2": "قیمت ویکھݨ تے تبادلہ مکمل ہوݨ دے وچکار ویلے دوران قیمتاں بدل سکدیاں نیں۔ Slippage برداشت اوہ زیادہ سے زیادہ قیمت بدلاؤ اے جیہڑا تُسی تبادلہ منسوخ ہوݨ توں پہلاں قبول کرو گے۔",
-      "includedFees": "شامل فیساں",
-      "includedFeesTooltip": "ایہ فیساں ریٹ وچ پہلاں ای شامل نیں — تُسی ایہناں نوں ولکھ نئیں دیندے۔",
       "estimatedTime": "اندازاً ویلہ",
       "gasFee": "{chain} Gas فیس",
       "exchange": "ایکسچینج",
@@ -123,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "میں سمجھدا واں کہ قیمت تے اثر slippage برداشت توں علاوہ اے۔ میں ایس تبادلے تے ودھ قیمت اثر نوں قبول کردا واں",
+      "otherExchange": "میں مندا ہاں کہ تبادلہ {exchange} راہیں ہو رہیا اے، کیوں جے ایہہ روٹ ایس ویلے THORChain تے دستیاب نئیں۔",
       "highPriceImpactPrivate": "میں سمجھدا/سمجھدی ہاں کہ ملن والی رقم بھیجی گئی رقم دی قیمت توں کافی گھٹ اے، تے میں ایس پرائیویٹ سواپ لئی اے خرچہ منظور کردا/کردی ہاں",
       "sendExact": "میں سمجھدا واں کہ مینوں سیلف کسٹڈی والٹ توں ٹھیک اوہی مقرر رقم بھیجݨی ضروری اے۔ میں سمجھدا واں کہ smart contract والٹ، ایکسچینج پتے، delegated پتے، یا EIP 7702 والٹ توں بھیجݨ نال",
       "depositTag": "میں تصدیق کرنا واں کہ میں تھلے وکھایا گیا Memo / Tag / Comment اپنی ٹرانزیکشن وچ شامل کراں گا۔ ایہدے بغیر بھیجن دا نتیجہ ہووے گا",
@@ -157,23 +163,10 @@
       }
     },
     "error": {
-      "memoMissing": "Memo غائب اے",
-      "calculateSuggestedAmount": "تجویز کردہ رقم کڈھݨ وچ ناکامی",
       "preflightRequest": "preflight درخواست وچ ناکامی",
-      "preflightMemoless": "External Wallet Mode دی درخواست دی پری فلائٹ جانچ ناکام ہو گئی",
       "minAmountNoWallet": "بغیر کنیکٹ کیتے والٹ دے کم از کم تبادلہ رقم {amount} {ticker} اے",
       "unknown": "اݨ جاݨی خرابی",
       "memolessHalted": "External Wallet Mode وچ سواپ کرنا ہݨے روکیا گیا اے۔ سواپ کرن لئی {chain} والٹ کنیکٹ کرو۔"
-    },
-    "feeDialog": {
-      "title": "ریٹ وچ شامل فیساں",
-      "description": "ایہ فیساں ریٹ وچ پہلاں ای شامل نیں — تُسی ایہناں نوں ولکھ نئیں دیندے۔",
-      "liquidityFee": "Liquidity فیس",
-      "liquidityFeeInfo": "روٹ تے liquidity فراہم کرݨ والیاں لئی فیس",
-      "outboundFee": "آؤٹ باؤنڈ فیس",
-      "outboundFeeInfo": "آؤٹ باؤنڈ Tx بھیجݨ دی فیس",
-      "platformFee": "پلیٹ فارم فیس",
-      "platformFeeInfo": "{app} ولوں لئی جاݨ والی فیس"
     },
     "expiry": {
       "title": "ختم ہوݨ دا ویلہ سیٹ کرو",
@@ -225,17 +218,12 @@
         "walletNotConnected": "والٹ کنیکٹ نہیں ہوئی"
       },
       "toast": {
-        "sendToCancel": "منسوخ کرݨ لئی اصل والٹ توں {amount} {ticker} بھیجو",
-        "sendToModify": "بدلݨ لئی اصل والٹ توں {amount} {ticker} بھیجو",
         "cancelSubmitted": "منسوخی Tx جمع ہو گئی",
         "modifySubmitted": "تبدیلی Tx جمع ہو گئی",
         "replaceSubmitted": "آرڈر رد ہو گیا - ایہہ وِنڈو کھُلی رکھو، ڈپازٹ واپس آؤندے ای بدلاؤ آرڈر لگ جاسی",
         "replacePlaced": "بدلاؤ لمٹ آرڈر لگ گیا"
       },
       "warning": {
-        "memolessDeposit": "ایہ آرڈر {mode} کرݨ لئی، اوسے اصل {chain} والٹ توں ڈیپازٹ بھیجو جیہڑے ایہ رکھیا سی",
-        "connectOrMemoless": "ایس آرڈر نوں {mode} کرن لئی {chain} والٹ کنیکٹ کرو یا External Wallet Mode ورتو",
-        "memolessHalted": "External Wallet Mode ہݨے روکیا گیا اے - ایس آرڈر نوں {mode} کرن لئی اصلی {chain} والٹ کنیکٹ کرو",
         "connect": "ایہ آرڈر {mode} کرݨ لئی {chain} والٹ کنیکٹ کرو",
         "switch": "ایہ آرڈر {mode} کرݨ لئی {chain} والٹ تے سوئچ کرو",
         "addressMismatch": "کنیکٹ کیتا والٹ اوس پتے نال نئیں ملدا جیہڑے ایہ آرڈر رکھیا سی",
@@ -252,6 +240,9 @@
       "addressPlaceholder": "{chain} پتہ یا THORName",
       "paste": "پیسٹ کرو",
       "invalidAddress": "غلط {chain} پتہ",
+      "invalidZcashUnified": "ایہہ روٹ unified (u1…) یا transparent (t1…) Zcash پتہ لیندا اے",
+      "invalidZcashUnifiedOnly": "ایہہ روٹ unified (u1…) Zcash پتہ لیندا اے",
+      "invalidZcashTransparent": "ایہہ روٹ transparent (t1…) Zcash پتہ لیندا اے",
       "taprootNotSupported": "Maya Protocol Taproot ایڈریساں نوں سپورٹ نئیں کردا",
       "delegatedNotSupported": "ایہہ پتہ EIP-7702 ڈیلیگیشن ورتدا اے تے آؤٹ باؤنڈ نہیں لے سکدا۔ ڈیلیگیشن ہٹاؤ، یا کوئی عام سیلف-کسٹڈی پتہ ورتو",
       "contractNotSupported": "ایہہ اک سمارٹ کانٹریکٹ پتہ اے تے آؤٹ باؤنڈ نہیں لے سکدا۔ کوئی سیلف-کسٹڈی والٹ پتہ ورتو",
@@ -662,10 +653,21 @@
     "destinationAddress": "Destination پتہ",
     "remaining": "{time} باقی",
     "sentTo": "{address} نوں",
+    "actionRequired": "تواڈی رقم {provider} کول اپڑ گئی اے، پر تبادلہ آپے مکمل نئیں ہووے گا۔ رقم چھڈواݨ یا واپس لیݨ لئی {provider} نال رابطہ کرو؛ جدوں اوہ ایہہ کر لیݨ گے، ایتھے سٹیٹس اپڈیٹ ہو جاوے گا۔",
+    "pauseReason": {
+      "aml": "پرووائیڈر دی کمپلائنس جانچ نے ایہہ جمع روک رکھی اے",
+      "kyc_required": "پرووائیڈر ادائیگی توں پہلاں شناخت دی تصدیق منگدا اے",
+      "frozen": "پرووائیڈر نے جائزے تیکر ایہہ آرڈر منجمد کر دتا اے",
+      "overdue_with_funds": "جمع آرڈر دا ویلا مُکݨ توں بعد اپڑی",
+      "provider_error": "جمع وصول کرݨ توں بعد پرووائیڈر نوں خرابی آئی",
+      "manual_review": "پرووائیڈر ایس تبادلے دا ہتھیں جائزہ لے رہیا اے",
+      "other": "پرووائیڈر نے ایہہ تبادلہ روک رکھیا اے"
+    },
     "status": {
       "not_started": "ڈیپازٹ بقایا",
       "pending": "بقایا",
       "swapping": "تبادلہ پیا ہوندا اے",
+      "action_required": "کارروائی لوڑیندی اے",
       "open": "کھلا",
       "completed": "مکمل",
       "failed": "ناکام",

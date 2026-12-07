@@ -63,6 +63,8 @@
       "send": "إرسال",
       "connectWallet": "ربط محفظة {chain}",
       "insufficientBalance": "الرصيد غير كافٍ",
+      "insufficientNetworkFee": "محتاج {amount} {ticker} لرسوم الشبكة",
+      "networkFeeCheckFailed": "ماقدرناش نتحقق من رسوم شبكة {ticker}. حاول تاني",
       "approve": "الموافقة على {ticker}"
     },
     "halted": {
@@ -77,7 +79,11 @@
       "success": "تم بنجاح",
       "errorSubmitting": "خطأ في إرسال المعاملة",
       "submittingTransaction": "جاري إرسال المعاملة",
-      "transactionSubmitted": "تم إرسال المعاملة"
+      "transactionSubmitted": "تم إرسال المعاملة",
+      "priceChanged": "السعر اتغيّر. راجع التبديل المحدَّث وأكّد تاني",
+      "quoteExpired": "عرض السعر انتهى. راجع التبديل المحدَّث وأكّد تاني",
+      "priceChangedRetry": "السعر اتغيّر قبل ما الطلب يتسجّل. حاول تاني",
+      "quoteExpiredRetry": "عرض السعر انتهى قبل ما الطلب يتسجّل. حاول تاني"
     },
     "confirm": {
       "titleLimit": "تأكيد الأمر المحدد",
@@ -101,14 +107,13 @@
       "targetAmountTooltip": "المبلغ بالظبط اللي هتستلمه لما الأمر المحدد بتاعك ينفّذ بالسعر اللي حددته.",
       "minimumPayout": "الحد الأدنى للعائد",
       "minimumPayoutTooltip": "ده الحد الأدنى المضمون اللي هتستلمه عند إعداد حماية السعر {protection}. لو السوق اتحرك بقدر يخليك تستلم أقل، التبديل بيتلغي وبيترد.",
+      "feesIncludedTooltip": "كل رسوم المنصة ورسوم السيولة ورسوم الإرسال محسوبة جوّه عرض السعر.",
       "notProtected": "غير محمي",
       "priceImpact": "تأثير السعر",
       "priceImpactTooltip": "قد إيه التبديل بتاعك بيحرّك سعر الـ Pool. كل ما كان التبديل بتاعك أكبر بالنسبة للسيولة المتاحة، كل ما زاد تأثير السعر.",
       "slippageTolerance": "حد تحمّل الـ Slippage",
       "slippageToleranceTooltip1": "الفرق بين حماية السعر {protection} وتأثير السعر.",
       "slippageToleranceTooltip2": "في الوقت ما بين ظهور عرض السعر واكتمال التبديل بتاعك، الأسعار ممكن تتغير. حد تحمّل الـ Slippage هو أقصى تغيير في السعر هتقبله قبل ما التبديل يتلغي.",
-      "includedFees": "الرسوم المشمولة",
-      "includedFeesTooltip": "الرسوم دي متضمنة بالفعل في السعر — مش بتدفعها لوحدها.",
       "estimatedTime": "الوقت المقدّر",
       "gasFee": "رسوم الـ Gas لـ {chain}",
       "exchange": "سعر الصرف",
@@ -123,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "أنا فاهم إن تأثير السعر بيتضاف لحد تحمّل الـ Slippage. وقابل تأثير السعر العالي على التبديل ده",
+      "otherExchange": "أنا عارف إن التبديل هيتم عن طريق {exchange}، عشان المسار مش متاح دلوقتي على THORChain.",
       "highPriceImpactPrivate": "أنا فاهم إن المبلغ المستلم أقل بكتير من قيمة المبلغ المُرسَل، وموافق على التكلفة دي مقابل السواب الخاص",
       "sendExact": "أنا فاهم إني لازم أبعت المبلغ المحدد بالظبط من محفظة بحفظ ذاتي. وأنا فاهم إن البعت من محفظة Smart Contract أو عنوان منصة أو عنوان مفوّض أو محفظة EIP 7702 هيأدي لـ",
       "depositTag": "أنا بأكّد إني هحطّ الـ Memo / Tag / Comment الموضّح تحت في المعاملة بتاعتي. الإرسال من غيره هيأدي إلى",
@@ -157,23 +163,10 @@
       }
     },
     "error": {
-      "memoMissing": "الـ Memo ناقص",
-      "calculateSuggestedAmount": "فشل حساب المبلغ المقترح",
       "preflightRequest": "فشل التحقق المبدئي من الطلب",
-      "preflightMemoless": "فشل التحقق المبدئي من طلب وضع المحفظة الخارجية",
       "minAmountNoWallet": "الحد الأدنى لمبلغ التبديل من غير محفظة مربوطة هو {amount} {ticker}",
       "unknown": "خطأ غير معروف",
       "memolessHalted": "التبديل بوضع المحفظة الخارجية متوقف دلوقتي. وصّل محفظة {chain} علشان تبدّل."
-    },
-    "feeDialog": {
-      "title": "الرسوم المشمولة في السعر",
-      "description": "الرسوم دي متضمنة بالفعل في السعر — مش بتدفعها لوحدها.",
-      "liquidityFee": "رسوم السيولة",
-      "liquidityFeeInfo": "رسوم مقدّمي السيولة على المسار",
-      "outboundFee": "رسوم الإرسال الصادر",
-      "outboundFeeInfo": "رسوم إرسال المعاملة الصادرة",
-      "platformFee": "رسوم المنصة",
-      "platformFeeInfo": "رسوم بيفرضها {app}"
     },
     "expiry": {
       "title": "إعداد وقت انتهاء الصلاحية",
@@ -225,17 +218,12 @@
         "walletNotConnected": "المحفظة مش متوصلة"
       },
       "toast": {
-        "sendToCancel": "ابعت {amount} {ticker} من المحفظة الأصلية عشان تلغي",
-        "sendToModify": "ابعت {amount} {ticker} من المحفظة الأصلية عشان تعدّل",
         "cancelSubmitted": "تم إرسال معاملة الإلغاء",
         "modifySubmitted": "تم إرسال معاملة التعديل",
         "replaceSubmitted": "الأوردر اتلغى - سيب الشباك ده مفتوح، الأوردر البديل هيتحط أول ما الإيداع بتاعك يرجع",
         "replacePlaced": "اتحط أوردر الليميت البديل"
       },
       "warning": {
-        "memolessDeposit": "عشان {mode} الأمر ده، ابعت الإيداع من محفظة {chain} الأصلية اللي عملته",
-        "connectOrMemoless": "وصّل محفظة {chain} أو استخدم وضع المحفظة الخارجية علشان {mode} الطلب ده",
-        "memolessHalted": "وضع المحفظة الخارجية متوقف دلوقتي - وصّل محفظة {chain} الأصلية علشان {mode} الطلب ده",
         "connect": "اربط محفظة {chain} عشان {mode} الأمر ده",
         "switch": "بدّل لمحفظة {chain} عشان {mode} الأمر ده",
         "addressMismatch": "المحفظة المربوطة مش مطابقة للعنوان اللي عمل الأمر ده",
@@ -252,6 +240,9 @@
       "addressPlaceholder": "عنوان {chain} أو THORName",
       "paste": "لصق",
       "invalidAddress": "عنوان {chain} غير صالح",
+      "invalidZcashUnified": "المسار ده بياخد عنوان Zcash موحّد (u1…) أو شفاف (t1…)",
+      "invalidZcashUnifiedOnly": "المسار ده بياخد عنوان Zcash موحّد (u1…)",
+      "invalidZcashTransparent": "المسار ده بياخد عنوان Zcash شفاف (t1…)",
       "taprootNotSupported": "بروتوكول Maya مش بيدعم عناوين Taproot",
       "delegatedNotSupported": "العنوان ده بيستخدم تفويض EIP-7702 ومش هيقدر يستقبل التحويل الصادر. الغي التفويض، أو استخدم عنوان محفظة عادية بتتحكم فيها بنفسك",
       "contractNotSupported": "ده عنوان عقد ذكي ومش هيقدر يستقبل التحويل الصادر. استخدم عنوان محفظة بتتحكم فيها بنفسك",
@@ -662,10 +653,21 @@
     "destinationAddress": "عنوان الوجهة",
     "remaining": "باقي {time}",
     "sentTo": "لـ {address}",
+    "actionRequired": "فلوسك وصلت {provider}، بس التبديل مش هيكمل لوحده. كلّم {provider} عشان يفرجوا عنها أو يرجّعوها؛ والحالة هنا هتتحدّث أول ما يعملوا كده.",
+    "pauseReason": {
+      "aml": "فحص الامتثال عند المزوّد حاجز الإيداع ده",
+      "kyc_required": "المزوّد طالب التحقق من الهوية قبل ما يدفع",
+      "frozen": "المزوّد جمّد الطلب ده لحد ما يتراجع",
+      "overdue_with_funds": "الإيداع وصل بعد ما مهلة الطلب خلصت",
+      "provider_error": "المزوّد قابله خطأ بعد ما استلم الإيداع",
+      "manual_review": "المزوّد بيراجع التبديل ده يدوي",
+      "other": "المزوّد حاجز التبديل ده"
+    },
     "status": {
       "not_started": "الإيداع معلّق",
       "pending": "قيد الانتظار",
       "swapping": "جاري التبديل",
+      "action_required": "مطلوب إجراء",
       "open": "مفتوح",
       "completed": "مكتمل",
       "failed": "فشل",

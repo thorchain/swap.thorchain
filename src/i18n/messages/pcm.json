@@ -63,6 +63,8 @@
       "send": "Send",
       "connectWallet": "Connect {chain} Wallet",
       "insufficientBalance": "Balance No Reach",
+      "insufficientNetworkFee": "You need {amount} {ticker} for Network Fee",
+      "networkFeeCheckFailed": "We no fit check {ticker} Network Fee. Try again",
       "approve": "Approve {ticker}"
     },
     "halted": {
@@ -77,7 +79,11 @@
       "success": "E work",
       "errorSubmitting": "Error Dey Submit Transaction",
       "submittingTransaction": "Dey Submit Transaction",
-      "transactionSubmitted": "We don submit transaction"
+      "transactionSubmitted": "We don submit transaction",
+      "priceChanged": "Di price don change. Check di updated swap and confam again",
+      "quoteExpired": "Di quote don expire. Check di updated swap and confam again",
+      "priceChangedRetry": "Di price change before dem place di order. Try again",
+      "quoteExpiredRetry": "Di quote expire before dem place di order. Try again"
     },
     "confirm": {
       "titleLimit": "Confam Limit Order",
@@ -101,14 +107,13 @@
       "targetAmountTooltip": "Di exact amount wey you go receive when your limit order execute for di price wey you set.",
       "minimumPayout": "Minimum Payout",
       "minimumPayoutTooltip": "Na di minimum wey we guarantee say you go receive for your {protection} price protection setting. If market move reach where you go receive less, dem go cancel di swap and refund you.",
+      "feesIncludedTooltip": "All exchange fees, liquidity fees, and outbound fees dey inside di quote.",
       "notProtected": "No Protection",
       "priceImpact": "Price Impact",
       "priceImpactTooltip": "How much your swap dey move di Pool price. Di bigger your swap compare to di liquidity wey dey, di higher di price impact.",
       "slippageTolerance": "Slippage Tolerance",
       "slippageToleranceTooltip1": "Di difference between your {protection} price protection and di price impact.",
       "slippageToleranceTooltip2": "For di time between when you see quote and when your swap complete, price fit change. Slippage tolerance na di maximum price change wey you go accept before dem cancel di swap.",
-      "includedFees": "Fees Wey Dey Inside",
-      "includedFeesTooltip": "Dis fees dey inside di rate already — you no dey pay dem separately.",
       "estimatedTime": "Estimated Time",
       "gasFee": "{chain} Gas Fee",
       "exchange": "Exchange",
@@ -123,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "I understand say di price impact dey on top di slippage tolerance. I accept di high price impact on dis swap",
+      "otherExchange": "I gree say di swap dey pass through {exchange}, because di route no dey available for THORChain for now.",
       "highPriceImpactPrivate": "I understand say di amount wey I go collect dey well below di value of wetin I send, and I accept dat cost for dis private swap",
       "sendExact": "I understand say I must send exactly di amount wey dem talk from a self-custody wallet. I understand say if I send from a smart contract wallet, exchange address, delegated address, or EIP 7702 wallet, e go cause",
       "depositTag": "I confirm say I go put di Memo / Tag / Comment wey dey show below inside my transaction. If I send am without am, e go cause",
@@ -157,23 +163,10 @@
       }
     },
     "error": {
-      "memoMissing": "Memo no dey",
-      "calculateSuggestedAmount": "E no fit calculate di suggested amount",
       "preflightRequest": "E no fit preflight di request",
-      "preflightMemoless": "E no fit do preflight for di External Wallet Mode request",
       "minAmountNoWallet": "Minimum swap amount without wallet wey connect na {amount} {ticker}",
       "unknown": "Error wey we no sabi",
       "memolessHalted": "Swap for External Wallet Mode don pause now now. Connect {chain} wallet make you fit swap."
-    },
-    "feeDialog": {
-      "title": "Fees Wey Dey Inside di Rate",
-      "description": "Dis fees dey inside di rate already — you no dey pay dem separately.",
-      "liquidityFee": "Liquidity Fee",
-      "liquidityFeeInfo": "Fee for liquidity providers on di route",
-      "outboundFee": "Outbound Fee",
-      "outboundFeeInfo": "Fee for sending outbound transaction",
-      "platformFee": "Platform Fee",
-      "platformFeeInfo": "Fee wey {app} dey charge"
     },
     "expiry": {
       "title": "Set Up Expiration Time",
@@ -225,17 +218,12 @@
         "walletNotConnected": "Wallet no connect"
       },
       "toast": {
-        "sendToCancel": "Send {amount} {ticker} from di original wallet to cancel",
-        "sendToModify": "Send {amount} {ticker} from di original wallet to change am",
         "cancelSubmitted": "We don submit cancel transaction",
         "modifySubmitted": "We don submit change transaction",
         "replaceSubmitted": "Order don cancel - no close dis window, di new order go place once your deposit come back",
         "replacePlaced": "New limit order don place"
       },
       "warning": {
-        "memolessDeposit": "To {mode} dis order, send di deposit from di original {chain} wallet wey place am",
-        "connectOrMemoless": "Connect {chain} wallet abi use External Wallet Mode take {mode} dis order",
-        "memolessHalted": "External Wallet Mode don pause now now - connect di original {chain} wallet take {mode} dis order",
         "connect": "Connect a {chain} wallet to {mode} dis order",
         "switch": "Switch to a {chain} wallet to {mode} dis order",
         "addressMismatch": "Di wallet wey connect no match di address wey place dis order",
@@ -252,6 +240,9 @@
       "addressPlaceholder": "{chain} address abi THORName",
       "paste": "Paste",
       "invalidAddress": "{chain} address no correct",
+      "invalidZcashUnified": "Dis route dey take unified (u1…) or transparent (t1…) Zcash address",
+      "invalidZcashUnifiedOnly": "Dis route dey take unified (u1…) Zcash address",
+      "invalidZcashTransparent": "Dis route dey take transparent (t1…) Zcash address",
       "taprootNotSupported": "Maya Protocol no dey support Taproot address",
       "delegatedNotSupported": "Dis address dey use EIP-7702 delegation so e no fit collect di outbound. Cancel di delegation, abi use normal self-custody address",
       "contractNotSupported": "Dis one na smart contract address so e no fit collect di outbound. Use self-custody wallet address",
@@ -662,10 +653,21 @@
     "destinationAddress": "Destination Address",
     "remaining": "{time} remain",
     "sentTo": "To {address}",
+    "actionRequired": "Your money don reach {provider}, but di swap no go complete by itself. Contact {provider} make dem release am or refund am; di status for here go update once dem do am.",
+    "pauseReason": {
+      "aml": "Di provider's compliance check dey hold dis deposit",
+      "kyc_required": "Di provider dey ask for identity verification before dem pay",
+      "frozen": "Di provider don freeze dis order till dem review am",
+      "overdue_with_funds": "Di deposit land after di time for di order don close",
+      "provider_error": "Di provider get error after dem receive di deposit",
+      "manual_review": "Di provider dey review dis swap by hand",
+      "other": "Di provider dey hold dis swap"
+    },
     "status": {
       "not_started": "Deposit Dey Pending",
       "pending": "Pending",
       "swapping": "Dey Swap",
+      "action_required": "Action Dey Required",
       "open": "Open",
       "completed": "Completed",
       "failed": "E Fail",

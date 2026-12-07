@@ -63,6 +63,8 @@
       "send": "보내기",
       "connectWallet": "{chain} 지갑 연결",
       "insufficientBalance": "잔액 부족",
+      "insufficientNetworkFee": "네트워크 수수료로 {amount} {ticker} 필요",
+      "networkFeeCheckFailed": "{ticker} 네트워크 수수료를 확인하지 못했습니다. 다시 시도",
       "approve": "{ticker} 승인"
     },
     "halted": {
@@ -77,7 +79,11 @@
       "success": "성공",
       "errorSubmitting": "트랜잭션 제출 오류",
       "submittingTransaction": "트랜잭션 제출 중",
-      "transactionSubmitted": "트랜잭션이 제출되었습니다"
+      "transactionSubmitted": "트랜잭션이 제출되었습니다",
+      "priceChanged": "가격이 변경되었습니다. 업데이트된 스왑을 검토하고 다시 확인하세요",
+      "quoteExpired": "견적이 만료되었습니다. 업데이트된 스왑을 검토하고 다시 확인하세요",
+      "priceChangedRetry": "주문이 접수되기 전에 가격이 변경되었습니다. 다시 시도하세요",
+      "quoteExpiredRetry": "주문이 접수되기 전에 견적이 만료되었습니다. 다시 시도하세요"
     },
     "confirm": {
       "titleLimit": "지정가 주문 확인",
@@ -101,14 +107,13 @@
       "targetAmountTooltip": "지정한 가격으로 지정가 주문이 실행될 때 받게 될 정확한 금액입니다.",
       "minimumPayout": "최소 수령액",
       "minimumPayoutTooltip": "{protection} 가격 보호 설정에서 받을 수 있도록 보장되는 최소 금액입니다. 시장이 변동하여 더 적게 받게 되는 경우, 스왑은 취소되고 환불됩니다.",
+      "feesIncludedTooltip": "모든 거래소 수수료, 유동성 수수료, 아웃바운드 수수료가 견적에 포함되어 있습니다.",
       "notProtected": "보호되지 않음",
       "priceImpact": "가격 영향",
       "priceImpactTooltip": "스왑이 Pool 가격을 얼마나 움직이는지를 나타냅니다. 사용 가능한 Liquidity 대비 스왑 규모가 클수록 가격 영향이 커집니다.",
       "slippageTolerance": "슬리피지 허용 오차",
       "slippageToleranceTooltip1": "{protection} 가격 보호와 가격 영향 간의 차이입니다.",
       "slippageToleranceTooltip2": "견적을 확인한 시점부터 스왑이 완료되기까지의 시간 동안 가격이 변할 수 있습니다. 슬리피지 허용 오차는 스왑이 취소되기 전 허용할 수 있는 최대 가격 변동폭입니다.",
-      "includedFees": "포함된 수수료",
-      "includedFeesTooltip": "이 수수료는 이미 환율에 포함되어 있어 별도로 지불하지 않습니다.",
       "estimatedTime": "예상 소요 시간",
       "gasFee": "{chain} Gas 수수료",
       "exchange": "거래소",
@@ -123,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "가격 영향이 슬리피지 허용 오차에 더해진다는 것을 이해합니다. 이 스왑의 높은 가격 영향을 수용합니다.",
+      "otherExchange": "이 경로를 현재 THORChain에서 이용할 수 없어 스왑이 {exchange}을(를) 통해 진행된다는 점을 확인합니다.",
       "highPriceImpactPrivate": "수령 금액이 송금 금액의 가치보다 훨씬 적다는 점을 이해하며, 이 프라이빗 스왑에 대한 해당 비용을 수용합니다",
       "sendExact": "자기 수탁 지갑에서 지정된 금액을 정확히 보내야 함을 이해합니다. Smart Contract 지갑, 거래소 주소, 위임 주소 또는 EIP 7702 지갑에서 보내면",
       "depositTag": "아래에 표시된 Memo / Tag / Comment를 트랜잭션에 반드시 포함하겠습니다. 포함하지 않고 전송하면 다음과 같은 결과가 발생합니다:",
@@ -157,23 +163,10 @@
       }
     },
     "error": {
-      "memoMissing": "Memo가 없습니다",
-      "calculateSuggestedAmount": "권장 금액 계산에 실패했습니다",
       "preflightRequest": "사전 확인 요청에 실패했습니다",
-      "preflightMemoless": "외부 지갑 모드 요청의 사전 확인에 실패했습니다",
       "minAmountNoWallet": "지갑을 연결하지 않은 경우 최소 스왑 금액은 {amount} {ticker}입니다",
       "unknown": "알 수 없는 오류",
       "memolessHalted": "현재 외부 지갑 모드 스왑이 일시 중지되었습니다. 스왑하려면 {chain} 지갑을 연결하세요."
-    },
-    "feeDialog": {
-      "title": "환율에 포함된 수수료",
-      "description": "이 수수료는 이미 환율에 포함되어 있어 별도로 지불하지 않습니다.",
-      "liquidityFee": "Liquidity 수수료",
-      "liquidityFeeInfo": "경로상 Liquidity 공급자에게 지급되는 수수료",
-      "outboundFee": "출금 수수료",
-      "outboundFeeInfo": "출금 트랜잭션 전송 수수료",
-      "platformFee": "플랫폼 수수료",
-      "platformFeeInfo": "{app}에서 부과하는 수수료"
     },
     "expiry": {
       "title": "만료 시간 설정",
@@ -225,17 +218,12 @@
         "walletNotConnected": "지갑이 연결되지 않았습니다"
       },
       "toast": {
-        "sendToCancel": "취소하려면 원래 지갑에서 {amount} {ticker}를 보내세요",
-        "sendToModify": "수정하려면 원래 지갑에서 {amount} {ticker}를 보내세요",
         "cancelSubmitted": "취소 트랜잭션이 제출되었습니다",
         "modifySubmitted": "수정 트랜잭션이 제출되었습니다",
         "replaceSubmitted": "주문이 취소되었습니다 - 이 창을 열어 두세요. 입금액이 돌아오면 대체 주문이 등록됩니다",
         "replacePlaced": "대체 지정가 주문이 등록되었습니다"
       },
       "warning": {
-        "memolessDeposit": "이 주문을 {mode}하려면 주문을 생성한 원래 {chain} 지갑에서 입금을 보내세요",
-        "connectOrMemoless": "이 주문을 {mode}하려면 {chain} 지갑을 연결하거나 외부 지갑 모드를 사용하세요",
-        "memolessHalted": "현재 외부 지갑 모드가 일시 중지되었습니다 - 이 주문을 {mode}하려면 원래 사용한 {chain} 지갑을 연결하세요",
         "connect": "이 주문을 {mode}하려면 {chain} 지갑을 연결하세요",
         "switch": "이 주문을 {mode}하려면 {chain} 지갑으로 전환하세요",
         "addressMismatch": "연결된 지갑이 이 주문을 생성한 주소와 일치하지 않습니다",
@@ -252,6 +240,9 @@
       "addressPlaceholder": "{chain} 주소 또는 THORName",
       "paste": "붙여넣기",
       "invalidAddress": "유효하지 않은 {chain} 주소",
+      "invalidZcashUnified": "이 경로에는 통합(u1…) 또는 투명(t1…) Zcash 주소가 필요합니다",
+      "invalidZcashUnifiedOnly": "이 경로에는 통합(u1…) Zcash 주소가 필요합니다",
+      "invalidZcashTransparent": "이 경로에는 투명(t1…) Zcash 주소가 필요합니다",
       "taprootNotSupported": "Maya Protocol은 Taproot 주소를 지원하지 않습니다",
       "delegatedNotSupported": "이 주소는 EIP-7702 위임을 사용하고 있어 출금을 수신할 수 없습니다. 위임을 해제하거나 일반 자가수탁 주소를 사용하세요",
       "contractNotSupported": "스마트 컨트랙트 주소이므로 출금을 수신할 수 없습니다. 자가수탁 지갑 주소를 사용하세요",
@@ -662,10 +653,21 @@
     "destinationAddress": "받는 주소",
     "remaining": "{time} 남음",
     "sentTo": "받는 주소: {address}",
+    "actionRequired": "자금이 {provider}에 도착했지만 스왑이 자동으로 완료되지는 않습니다. 자금 지급 또는 환불을 위해 {provider}에 문의하세요. 처리가 끝나면 여기 상태가 업데이트됩니다.",
+    "pauseReason": {
+      "aml": "공급자의 컴플라이언스 심사로 이 입금이 보류 중입니다",
+      "kyc_required": "공급자가 지급 전에 본인 인증을 요구합니다",
+      "frozen": "공급자가 검토를 위해 이 주문을 동결했습니다",
+      "overdue_with_funds": "주문 유효 기간이 끝난 뒤 입금이 도착했습니다",
+      "provider_error": "입금을 받은 뒤 공급자 측에서 오류가 발생했습니다",
+      "manual_review": "공급자가 이 스왑을 수동으로 검토하고 있습니다",
+      "other": "공급자가 이 스왑을 보류하고 있습니다"
+    },
     "status": {
       "not_started": "입금 대기 중",
       "pending": "대기 중",
       "swapping": "스왑 중",
+      "action_required": "조치 필요",
       "open": "미체결",
       "completed": "완료됨",
       "failed": "실패",

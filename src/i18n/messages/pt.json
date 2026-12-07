@@ -63,6 +63,8 @@
       "send": "Enviar",
       "connectWallet": "Conectar carteira {chain}",
       "insufficientBalance": "Saldo insuficiente",
+      "insufficientNetworkFee": "Precisa de {amount} {ticker} para a taxa de rede",
+      "networkFeeCheckFailed": "Não foi possível verificar a taxa de rede de {ticker}. Tentar novamente",
       "approve": "Aprovar {ticker}"
     },
     "halted": {
@@ -77,7 +79,11 @@
       "success": "Sucesso",
       "errorSubmitting": "Erro ao enviar a transação",
       "submittingTransaction": "Enviando transação",
-      "transactionSubmitted": "Transação enviada"
+      "transactionSubmitted": "Transação enviada",
+      "priceChanged": "O preço mudou. Reveja a troca atualizada e confirme novamente",
+      "quoteExpired": "A cotação expirou. Reveja a troca atualizada e confirme novamente",
+      "priceChangedRetry": "O preço mudou antes de a ordem ser colocada. Tente novamente",
+      "quoteExpiredRetry": "A cotação expirou antes de a ordem ser colocada. Tente novamente"
     },
     "confirm": {
       "titleLimit": "Confirmar ordem limite",
@@ -101,14 +107,13 @@
       "targetAmountTooltip": "A quantia exata que você receberá quando sua ordem limite for executada ao preço especificado.",
       "minimumPayout": "Pagamento mínimo",
       "minimumPayoutTooltip": "Este é o mínimo que você tem garantido receber na sua configuração de proteção de preço de {protection}. Se o mercado se mover o suficiente para que você receba menos, a troca é cancelada e reembolsada.",
+      "feesIncludedTooltip": "Todas as taxas de câmbio, de liquidez e de saída estão incluídas na cotação.",
       "notProtected": "Sem proteção",
       "priceImpact": "Impacto no preço",
       "priceImpactTooltip": "O quanto sua troca move o preço do pool. Quanto maior sua troca em relação à liquidez disponível, maior o impacto no preço.",
       "slippageTolerance": "Tolerância de slippage",
       "slippageToleranceTooltip1": "A diferença entre sua proteção de preço de {protection} e o impacto no preço.",
       "slippageToleranceTooltip2": "Durante o tempo entre ver uma cotação e a conclusão da sua troca, os preços podem mudar. A tolerância de slippage é a variação máxima de preço que você aceitará antes que a troca seja cancelada.",
-      "includedFees": "Taxas incluídas",
-      "includedFeesTooltip": "Essas taxas já estão incluídas na cotação — você não as paga separadamente.",
       "estimatedTime": "Tempo estimado",
       "gasFee": "Taxa de Gas {chain}",
       "exchange": "Câmbio",
@@ -123,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "Eu entendo que o impacto no preço é adicional à tolerância de slippage. Aceito o alto impacto no preço desta troca",
+      "otherExchange": "Reconheço que a troca é feita através de {exchange}, porque a rota está atualmente indisponível na THORChain.",
       "highPriceImpactPrivate": "Compreendo que o montante recebido é bastante inferior ao valor do montante enviado e aceito esse custo nesta troca privada",
       "sendExact": "Eu entendo que devo enviar exatamente a quantia especificada de uma carteira de autocustódia. Entendo que enviar de uma carteira de smart contract, endereço de exchange, endereço delegado ou uma carteira EIP 7702 resultará em",
       "depositTag": "Confirmo que irei incluir o Memo / Tag / Comentário apresentado abaixo na minha transação. Enviar sem ele resultará em",
@@ -157,23 +163,10 @@
       }
     },
     "error": {
-      "memoMissing": "Memo ausente",
-      "calculateSuggestedAmount": "Falha ao calcular a quantia sugerida",
       "preflightRequest": "Falha ao validar a solicitação",
-      "preflightMemoless": "Falha na verificação prévia da solicitação do Modo de Carteira Externa",
       "minAmountNoWallet": "A quantia mínima de troca sem uma carteira conectada é {amount} {ticker}",
       "unknown": "Erro desconhecido",
       "memolessHalted": "A troca no Modo de Carteira Externa está pausada no momento. Conecte uma carteira {chain} para trocar."
-    },
-    "feeDialog": {
-      "title": "Taxas incluídas na cotação",
-      "description": "Essas taxas já estão incluídas na cotação — você não as paga separadamente.",
-      "liquidityFee": "Taxa de liquidez",
-      "liquidityFeeInfo": "Taxa para os provedores de liquidez na rota",
-      "outboundFee": "Taxa de saída",
-      "outboundFeeInfo": "Taxa pelo envio da transação de saída",
-      "platformFee": "Taxa da plataforma",
-      "platformFeeInfo": "Taxa cobrada pelo {app}"
     },
     "expiry": {
       "title": "Configurar tempo de expiração",
@@ -225,17 +218,12 @@
         "walletNotConnected": "Carteira não conectada"
       },
       "toast": {
-        "sendToCancel": "Envie {amount} {ticker} da carteira original para cancelar",
-        "sendToModify": "Envie {amount} {ticker} da carteira original para modificar",
         "cancelSubmitted": "Transação de cancelamento enviada",
         "modifySubmitted": "Transação de modificação enviada",
         "replaceSubmitted": "Ordem cancelada - mantenha esta janela aberta, a substituição é colocada assim que o seu depósito regressar",
         "replacePlaced": "Ordem limite de substituição colocada"
       },
       "warning": {
-        "memolessDeposit": "Para {mode} esta ordem, envie o depósito da carteira {chain} original que a criou",
-        "connectOrMemoless": "Conecte uma carteira {chain} ou use o Modo de Carteira Externa para {mode} esta ordem",
-        "memolessHalted": "O Modo de Carteira Externa está pausado no momento - conecte a carteira {chain} original para {mode} esta ordem",
         "connect": "Conecte uma carteira {chain} para {mode} esta ordem",
         "switch": "Mude para uma carteira {chain} para {mode} esta ordem",
         "addressMismatch": "A carteira conectada não corresponde ao endereço que criou esta ordem",
@@ -252,6 +240,9 @@
       "addressPlaceholder": "Endereço {chain} ou THORName",
       "paste": "Colar",
       "invalidAddress": "Endereço {chain} inválido",
+      "invalidZcashUnified": "Esta rota aceita um endereço Zcash unificado (u1…) ou transparente (t1…)",
+      "invalidZcashUnifiedOnly": "Esta rota aceita um endereço Zcash unificado (u1…)",
+      "invalidZcashTransparent": "Esta rota aceita um endereço Zcash transparente (t1…)",
       "taprootNotSupported": "O Maya Protocol não suporta endereços Taproot",
       "delegatedNotSupported": "Este endereço utiliza delegação EIP-7702 e não pode receber a transação de saída. Revogue a delegação ou utilize um endereço padrão de autocustódia",
       "contractNotSupported": "Este é um endereço de contrato inteligente e não pode receber a transação de saída. Utilize um endereço de carteira de autocustódia",
@@ -662,10 +653,21 @@
     "destinationAddress": "Endereço de destino",
     "remaining": "{time} restante",
     "sentTo": "Para {address}",
+    "actionRequired": "Os seus fundos chegaram a {provider}, mas a troca não será concluída por si só. Contacte {provider} para os libertar ou reembolsar; o estado aqui é atualizado assim que o fizerem.",
+    "pauseReason": {
+      "aml": "A verificação de conformidade do provedor está a reter este depósito",
+      "kyc_required": "O provedor pede verificação de identidade antes de pagar",
+      "frozen": "O provedor congelou esta ordem enquanto aguarda revisão",
+      "overdue_with_funds": "O depósito chegou depois de o prazo da ordem ter terminado",
+      "provider_error": "O provedor teve um erro depois de receber o depósito",
+      "manual_review": "O provedor está a rever esta troca manualmente",
+      "other": "O provedor está a reter esta troca"
+    },
     "status": {
       "not_started": "Depósito pendente",
       "pending": "Pendente",
       "swapping": "Trocando",
+      "action_required": "Ação necessária",
       "open": "Aberta",
       "completed": "Concluído",
       "failed": "Falhou",

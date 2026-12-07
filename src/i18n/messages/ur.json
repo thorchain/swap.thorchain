@@ -63,6 +63,8 @@
       "send": "بھیجیں",
       "connectWallet": "{chain} والٹ کنیکٹ کریں",
       "insufficientBalance": "ناکافی بیلنس",
+      "insufficientNetworkFee": "نیٹ ورک فیس کے لیے {amount} {ticker} درکار ہیں",
+      "networkFeeCheckFailed": "{ticker} نیٹ ورک فیس چیک نہیں ہو سکی۔ دوبارہ کوشش کریں",
       "approve": "{ticker} منظور کریں"
     },
     "halted": {
@@ -77,7 +79,11 @@
       "success": "کامیاب",
       "errorSubmitting": "Tx جمع کرانے میں خرابی",
       "submittingTransaction": "Tx جمع کرائی جا رہی ہے",
-      "transactionSubmitted": "Tx جمع کرا دی گئی"
+      "transactionSubmitted": "Tx جمع کرا دی گئی",
+      "priceChanged": "قیمت بدل گئی ہے۔ تازہ ترین تبادلے کا جائزہ لیں اور دوبارہ تصدیق کریں",
+      "quoteExpired": "قیمت کی پیشکش کی میعاد ختم ہو گئی ہے۔ تازہ ترین تبادلے کا جائزہ لیں اور دوبارہ تصدیق کریں",
+      "priceChangedRetry": "آرڈر دیے جانے سے پہلے قیمت بدل گئی۔ دوبارہ کوشش کریں",
+      "quoteExpiredRetry": "آرڈر دیے جانے سے پہلے قیمت کی پیشکش کی میعاد ختم ہو گئی۔ دوبارہ کوشش کریں"
     },
     "confirm": {
       "titleLimit": "Limit Order کی تصدیق کریں",
@@ -101,14 +107,13 @@
       "targetAmountTooltip": "وہ درست رقم جو آپ کو اس وقت موصول ہوگی جب آپ کا limit order آپ کی مقررہ قیمت پر عمل میں آئے گا۔",
       "minimumPayout": "کم از کم ادائیگی",
       "minimumPayoutTooltip": "یہ وہ کم از کم رقم ہے جس کی آپ کو آپ کی {protection} قیمت تحفظ ترتیب پر ضمانت دی جاتی ہے۔ اگر مارکیٹ اتنی تبدیل ہو جائے کہ آپ کو کم موصول ہو، تو تبادلہ منسوخ کر کے رقم واپس کر دی جاتی ہے۔",
+      "feesIncludedTooltip": "تمام ایکسچینج فیس، لیکویڈیٹی فیس اور آؤٹ باؤنڈ فیس قیمت کی پیشکش میں شامل ہیں۔",
       "notProtected": "محفوظ نہیں",
       "priceImpact": "قیمت پر اثر",
       "priceImpactTooltip": "آپ کا تبادلہ Pool کی قیمت کو کتنا تبدیل کرتا ہے۔ دستیاب Liquidity کے مقابلے میں آپ کا تبادلہ جتنا بڑا ہوگا، قیمت پر اثر اتنا ہی زیادہ ہوگا۔",
       "slippageTolerance": "Slippage برداشت",
       "slippageToleranceTooltip1": "آپ کے {protection} قیمت تحفظ اور قیمت پر اثر کے درمیان فرق۔",
       "slippageToleranceTooltip2": "قیمت دیکھنے اور آپ کا تبادلہ مکمل ہونے کے درمیانی وقت میں قیمتیں تبدیل ہو سکتی ہیں۔ Slippage برداشت وہ زیادہ سے زیادہ قیمت تبدیلی ہے جسے آپ تبادلہ منسوخ ہونے سے پہلے قبول کریں گے۔",
-      "includedFees": "شامل فیس",
-      "includedFeesTooltip": "یہ فیس پہلے ہی ریٹ میں شامل ہے — آپ انہیں الگ سے ادا نہیں کرتے۔",
       "estimatedTime": "تخمینی وقت",
       "gasFee": "{chain} Gas فیس",
       "exchange": "ایکسچینج",
@@ -123,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "میں سمجھتا ہوں کہ قیمت پر اثر slippage برداشت کے علاوہ ہے۔ میں اس تبادلے پر زیادہ قیمت اثر قبول کرتا ہوں",
+      "otherExchange": "میں تسلیم کرتا/کرتی ہوں کہ یہ تبادلہ {exchange} کے ذریعے ہو رہا ہے، کیونکہ یہ روٹ فی الحال THORChain پر دستیاب نہیں ہے۔",
       "highPriceImpactPrivate": "میں سمجھتا ہوں کہ موصول ہونے والی رقم بھیجی گئی رقم کی قیمت سے خاصی کم ہے، اور میں اس پرائیویٹ سواپ کے لیے یہ لاگت قبول کرتا ہوں",
       "sendExact": "میں سمجھتا ہوں کہ مجھے سیلف کسٹڈی والٹ سے بالکل مخصوص رقم بھیجنی ہوگی۔ میں سمجھتا ہوں کہ اسمارٹ کنٹریکٹ والٹ، ایکسچینج پتہ، تفویض شدہ پتہ، یا EIP 7702 والٹ سے بھیجنے کا نتیجہ ہوگا",
       "depositTag": "میں تصدیق کرتا ہوں کہ میں نیچے دکھایا گیا Memo / Tag / Comment اپنی ٹرانزیکشن میں شامل کروں گا۔ اس کے بغیر بھیجنے کا نتیجہ ہوگا",
@@ -157,23 +163,10 @@
       }
     },
     "error": {
-      "memoMissing": "Memo موجود نہیں ہے",
-      "calculateSuggestedAmount": "تجویز کردہ رقم کا حساب لگانے میں ناکامی",
       "preflightRequest": "preflight درخواست میں ناکامی",
-      "preflightMemoless": "بیرونی والیٹ موڈ کی درخواست کی پری فلائٹ جانچ ناکام رہی",
       "minAmountNoWallet": "کنیکٹ شدہ والٹ کے بغیر کم از کم تبادلہ رقم {amount} {ticker} ہے",
       "unknown": "نامعلوم خرابی",
       "memolessHalted": "بیرونی والیٹ موڈ میں سواپ فی الحال معطل ہے۔ سواپ کرنے کے لیے {chain} والیٹ منسلک کریں۔"
-    },
-    "feeDialog": {
-      "title": "ریٹ میں شامل فیس",
-      "description": "یہ فیس پہلے ہی ریٹ میں شامل ہے — آپ انہیں الگ سے ادا نہیں کرتے۔",
-      "liquidityFee": "Liquidity فیس",
-      "liquidityFeeInfo": "روٹ پر Liquidity فراہم کنندگان کے لیے فیس",
-      "outboundFee": "Outbound فیس",
-      "outboundFeeInfo": "outbound Tx بھیجنے کی فیس",
-      "platformFee": "پلیٹ فارم فیس",
-      "platformFeeInfo": "{app} کی جانب سے وصول کی گئی فیس"
     },
     "expiry": {
       "title": "میعاد ختم ہونے کا وقت ترتیب دیں",
@@ -225,17 +218,12 @@
         "walletNotConnected": "والیٹ منسلک نہیں ہے"
       },
       "toast": {
-        "sendToCancel": "منسوخ کرنے کے لیے اصل والٹ سے {amount} {ticker} بھیجیں",
-        "sendToModify": "ترمیم کرنے کے لیے اصل والٹ سے {amount} {ticker} بھیجیں",
         "cancelSubmitted": "منسوخی کی Tx جمع کرا دی گئی",
         "modifySubmitted": "ترمیم کی Tx جمع کرا دی گئی",
         "replaceSubmitted": "آرڈر منسوخ ہو گیا - یہ ونڈو کھلی رکھیں، آپ کی ڈپازٹ واپس آتے ہی متبادل آرڈر لگ جائے گا",
         "replacePlaced": "متبادل لمٹ آرڈر لگا دیا گیا"
       },
       "warning": {
-        "memolessDeposit": "اس آرڈر کو {mode} کرنے کے لیے، وہی اصل {chain} والٹ سے ڈپازٹ بھیجیں جس نے یہ رکھا تھا",
-        "connectOrMemoless": "اس آرڈر کو {mode} کرنے کے لیے {chain} والیٹ منسلک کریں یا بیرونی والیٹ موڈ استعمال کریں",
-        "memolessHalted": "بیرونی والیٹ موڈ فی الحال معطل ہے - اس آرڈر کو {mode} کرنے کے لیے اصل {chain} والیٹ منسلک کریں",
         "connect": "اس آرڈر کو {mode} کرنے کے لیے ایک {chain} والٹ کنیکٹ کریں",
         "switch": "اس آرڈر کو {mode} کرنے کے لیے ایک {chain} والٹ پر سوئچ کریں",
         "addressMismatch": "کنیکٹ شدہ والٹ اس پتے سے مطابقت نہیں رکھتا جس نے یہ آرڈر رکھا تھا",
@@ -252,6 +240,9 @@
       "addressPlaceholder": "{chain} ایڈریس یا THORName",
       "paste": "پیسٹ کریں",
       "invalidAddress": "غلط {chain} پتہ",
+      "invalidZcashUnified": "یہ روٹ unified (u1…) یا transparent (t1…) Zcash پتہ قبول کرتا ہے",
+      "invalidZcashUnifiedOnly": "یہ روٹ unified (u1…) Zcash پتہ قبول کرتا ہے",
+      "invalidZcashTransparent": "یہ روٹ transparent (t1…) Zcash پتہ قبول کرتا ہے",
       "taprootNotSupported": "Maya Protocol Taproot ایڈریسز کو سپورٹ نہیں کرتا",
       "delegatedNotSupported": "یہ ایڈریس EIP-7702 ڈیلیگیشن استعمال کرتا ہے اور آؤٹ باؤنڈ وصول نہیں کر سکتا۔ ڈیلیگیشن منسوخ کریں، یا کوئی معیاری سیلف کسٹڈی ایڈریس استعمال کریں",
       "contractNotSupported": "یہ ایک اسمارٹ کنٹریکٹ ایڈریس ہے اور آؤٹ باؤنڈ وصول نہیں کر سکتا۔ سیلف کسٹڈی والیٹ ایڈریس استعمال کریں",
@@ -662,10 +653,21 @@
     "destinationAddress": "منزل پتہ",
     "remaining": "{time} باقی",
     "sentTo": "بنام {address}",
+    "actionRequired": "آپ کے فنڈز {provider} تک پہنچ گئے ہیں، لیکن تبادلہ خود بخود مکمل نہیں ہوگا۔ فنڈز جاری کروانے یا واپس لینے کے لیے {provider} سے رابطہ کریں؛ جیسے ہی وہ ایسا کریں گے یہاں اسٹیٹس اپ ڈیٹ ہو جائے گا۔",
+    "pauseReason": {
+      "aml": "فراہم کنندہ کی کمپلائنس جانچ نے یہ ڈپازٹ روک رکھا ہے",
+      "kyc_required": "فراہم کنندہ ادائیگی سے پہلے شناخت کی تصدیق مانگتا ہے",
+      "frozen": "فراہم کنندہ نے جائزے تک یہ آرڈر منجمد کر دیا ہے",
+      "overdue_with_funds": "ڈپازٹ آرڈر کی مدت ختم ہونے کے بعد پہنچا",
+      "provider_error": "ڈپازٹ وصول کرنے کے بعد فراہم کنندہ کو خرابی پیش آئی",
+      "manual_review": "فراہم کنندہ اس تبادلے کا دستی جائزہ لے رہا ہے",
+      "other": "فراہم کنندہ نے یہ تبادلہ روک رکھا ہے"
+    },
     "status": {
       "not_started": "ڈپازٹ زیرِ التواء",
       "pending": "زیرِ التواء",
       "swapping": "تبادلہ ہو رہا ہے",
+      "action_required": "کارروائی درکار ہے",
       "open": "کھلا",
       "completed": "مکمل",
       "failed": "ناکام",

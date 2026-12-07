@@ -63,6 +63,8 @@
       "send": "Senden",
       "connectWallet": "{chain}-Wallet verbinden",
       "insufficientBalance": "Unzureichendes Guthaben",
+      "insufficientNetworkFee": "{amount} {ticker} für die Netzwerkgebühr benötigt",
+      "networkFeeCheckFailed": "{ticker}-Netzwerkgebühr konnte nicht geprüft werden. Erneut versuchen",
       "approve": "{ticker} genehmigen"
     },
     "halted": {
@@ -77,7 +79,11 @@
       "success": "Erfolgreich",
       "errorSubmitting": "Fehler beim Senden der Transaktion",
       "submittingTransaction": "Transaktion wird gesendet",
-      "transactionSubmitted": "Transaktion gesendet"
+      "transactionSubmitted": "Transaktion gesendet",
+      "priceChanged": "Der Preis hat sich geändert. Prüfe den aktualisierten Swap und bestätige erneut",
+      "quoteExpired": "Das Angebot ist abgelaufen. Prüfe den aktualisierten Swap und bestätige erneut",
+      "priceChangedRetry": "Der Preis hat sich geändert, bevor die Order platziert wurde. Versuche es erneut",
+      "quoteExpiredRetry": "Das Angebot ist abgelaufen, bevor die Order platziert wurde. Versuche es erneut"
     },
     "confirm": {
       "titleLimit": "Limit-Order bestätigen",
@@ -101,14 +107,13 @@
       "targetAmountTooltip": "Der genaue Betrag, den Sie erhalten, wenn Ihre Limit-Order zu Ihrem angegebenen Preis ausgeführt wird.",
       "minimumPayout": "Mindestauszahlung",
       "minimumPayoutTooltip": "Dies ist der Mindestbetrag, den Sie bei Ihrer {protection}-Preisschutzeinstellung garantiert erhalten. Falls sich der Markt so stark bewegt, dass Sie weniger erhalten würden, wird der Swap abgebrochen und erstattet.",
+      "feesIncludedTooltip": "Alle Börsengebühren, Liquiditätsgebühren und Outbound-Gebühren sind im Angebot enthalten.",
       "notProtected": "Nicht geschützt",
       "priceImpact": "Preisauswirkung",
       "priceImpactTooltip": "Wie stark Ihr Swap den Preis des Pools bewegt. Je größer Ihr Swap im Verhältnis zur verfügbaren Liquidity, desto höher die Preisauswirkung.",
       "slippageTolerance": "Slippage-Toleranz",
       "slippageToleranceTooltip1": "Die Differenz zwischen Ihrem {protection}-Preisschutz und der Preisauswirkung.",
       "slippageToleranceTooltip2": "In der Zeit zwischen dem Anzeigen eines Angebots und dem Abschluss Ihres Swaps können sich die Preise ändern. Die Slippage-Toleranz ist die maximale Preisänderung, die Sie akzeptieren, bevor der Swap abgebrochen wird.",
-      "includedFees": "Enthaltene Gebühren",
-      "includedFeesTooltip": "Diese Gebühren sind bereits im Kurs enthalten – Sie zahlen sie nicht separat.",
       "estimatedTime": "Geschätzte Zeit",
       "gasFee": "{chain}-Gas-Gebühr",
       "exchange": "Tausch",
@@ -123,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "Ich verstehe, dass die Preisauswirkung zusätzlich zur Slippage-Toleranz hinzukommt. Ich akzeptiere die hohe Preisauswirkung bei diesem Swap",
+      "otherExchange": "Ich bestätige, dass der Swap über {exchange} läuft, weil die Route derzeit auf THORChain nicht verfügbar ist.",
       "highPriceImpactPrivate": "Mir ist bewusst, dass der erhaltene Betrag deutlich unter dem Wert des gesendeten Betrags liegt, und ich akzeptiere diese Kosten für diesen privaten Swap",
       "sendExact": "Ich verstehe, dass ich genau den angegebenen Betrag aus einer Self-Custody-Wallet senden muss. Ich verstehe, dass das Senden von einer Smart-Contract-Wallet, einer Exchange-Adresse, einer delegierten Adresse oder einer EIP-7702-Wallet zum",
       "depositTag": "Ich bestätige, dass ich das unten angezeigte Memo / Tag / Kommentar in meiner Transaktion angebe. Ein Senden ohne dieses führt zum",
@@ -157,23 +163,10 @@
       }
     },
     "error": {
-      "memoMissing": "Memo fehlt",
-      "calculateSuggestedAmount": "Vorgeschlagener Betrag konnte nicht berechnet werden",
       "preflightRequest": "Preflight-Anfrage fehlgeschlagen",
-      "preflightMemoless": "Vorabprüfung der Anfrage im External Wallet Mode fehlgeschlagen",
       "minAmountNoWallet": "Der Mindest-Swap-Betrag ohne verbundene Wallet beträgt {amount} {ticker}",
       "unknown": "Unbekannter Fehler",
       "memolessHalted": "Swaps im External Wallet Mode sind derzeit pausiert. Verbinde eine {chain}-Wallet, um zu swappen."
-    },
-    "feeDialog": {
-      "title": "Im Kurs enthaltene Gebühren",
-      "description": "Diese Gebühren sind bereits im Kurs enthalten – Sie zahlen sie nicht separat.",
-      "liquidityFee": "Liquidity-Gebühr",
-      "liquidityFeeInfo": "Gebühr für Liquidity-Provider auf der Route",
-      "outboundFee": "Outbound-Gebühr",
-      "outboundFeeInfo": "Gebühr für das Senden der Outbound-Transaktion",
-      "platformFee": "Plattformgebühr",
-      "platformFeeInfo": "Gebühr erhoben von {app}"
     },
     "expiry": {
       "title": "Ablaufzeit festlegen",
@@ -225,17 +218,12 @@
         "walletNotConnected": "Wallet nicht verbunden"
       },
       "toast": {
-        "sendToCancel": "Senden Sie {amount} {ticker} von der ursprünglichen Wallet, um zu stornieren",
-        "sendToModify": "Senden Sie {amount} {ticker} von der ursprünglichen Wallet, um zu ändern",
         "cancelSubmitted": "Stornierungstransaktion gesendet",
         "modifySubmitted": "Änderungstransaktion gesendet",
         "replaceSubmitted": "Order storniert – lass dieses Fenster geöffnet, die Ersatz-Order wird platziert, sobald deine Einzahlung zurück ist",
         "replacePlaced": "Ersatz-Limit-Order platziert"
       },
       "warning": {
-        "memolessDeposit": "Um diese Order zu {mode}, senden Sie die Einzahlung von der ursprünglichen {chain}-Wallet, die sie platziert hat",
-        "connectOrMemoless": "Verbinde eine {chain}-Wallet oder nutze den External Wallet Mode, um diese Order zu {mode}",
-        "memolessHalted": "Der External Wallet Mode ist derzeit pausiert – verbinde die ursprüngliche {chain}-Wallet, um diese Order zu {mode}",
         "connect": "Verbinden Sie eine {chain}-Wallet, um diese Order zu {mode}",
         "switch": "Wechseln Sie zu einer {chain}-Wallet, um diese Order zu {mode}",
         "addressMismatch": "Die verbundene Wallet stimmt nicht mit der Adresse überein, die diese Order platziert hat",
@@ -252,6 +240,9 @@
       "addressPlaceholder": "{chain}-Adresse oder THORName",
       "paste": "Einfügen",
       "invalidAddress": "Ungültige {chain}-Adresse",
+      "invalidZcashUnified": "Diese Route erfordert eine Unified- (u1…) oder transparente (t1…) Zcash-Adresse",
+      "invalidZcashUnifiedOnly": "Diese Route erfordert eine Unified-Zcash-Adresse (u1…)",
+      "invalidZcashTransparent": "Diese Route erfordert eine transparente Zcash-Adresse (t1…)",
       "taprootNotSupported": "Maya Protocol unterstützt keine Taproot-Adressen",
       "delegatedNotSupported": "Diese Adresse nutzt EIP-7702-Delegation und kann den Auszahlungsbetrag nicht empfangen. Widerrufe die Delegation oder verwende eine reguläre Self-Custody-Adresse",
       "contractNotSupported": "Dies ist eine Smart-Contract-Adresse und kann den Auszahlungsbetrag nicht empfangen. Verwende eine Self-Custody-Wallet-Adresse",
@@ -662,10 +653,21 @@
     "destinationAddress": "Zieladresse",
     "remaining": "{time} verbleibend",
     "sentTo": "An {address}",
+    "actionRequired": "Deine Gelder sind bei {provider} angekommen, aber der Swap wird nicht von selbst abgeschlossen. Kontaktiere {provider}, um sie freizugeben oder erstatten zu lassen; der Status hier wird aktualisiert, sobald das geschehen ist.",
+    "pauseReason": {
+      "aml": "Die Compliance-Prüfung des Anbieters hält diese Einzahlung zurück",
+      "kyc_required": "Der Anbieter verlangt vor der Auszahlung eine Identitätsprüfung",
+      "frozen": "Der Anbieter hat diese Order bis zur Prüfung eingefroren",
+      "overdue_with_funds": "Die Einzahlung ging ein, nachdem das Zeitfenster der Order abgelaufen war",
+      "provider_error": "Beim Anbieter ist nach Eingang der Einzahlung ein Fehler aufgetreten",
+      "manual_review": "Der Anbieter prüft diesen Swap manuell",
+      "other": "Der Anbieter hält diesen Swap zurück"
+    },
     "status": {
       "not_started": "Einzahlung ausstehend",
       "pending": "Ausstehend",
       "swapping": "Swap läuft",
+      "action_required": "Handlung erforderlich",
       "open": "Offen",
       "completed": "Abgeschlossen",
       "failed": "Fehlgeschlagen",

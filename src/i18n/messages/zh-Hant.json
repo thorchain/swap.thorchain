@@ -63,6 +63,8 @@
       "send": "發送",
       "connectWallet": "連接{chain}錢包",
       "insufficientBalance": "餘額不足",
+      "insufficientNetworkFee": "需要 {amount} {ticker} 支付網路手續費",
+      "networkFeeCheckFailed": "無法檢查 {ticker} 網路手續費。重試",
       "approve": "授權{ticker}"
     },
     "halted": {
@@ -77,7 +79,11 @@
       "success": "成功",
       "errorSubmitting": "提交交易出錯",
       "submittingTransaction": "正在提交交易",
-      "transactionSubmitted": "交易已提交"
+      "transactionSubmitted": "交易已提交",
+      "priceChanged": "價格已變動。請檢視更新後的兌換並再次確認",
+      "quoteExpired": "報價已過期。請檢視更新後的兌換並再次確認",
+      "priceChangedRetry": "下單前價格已變動。請再試一次",
+      "quoteExpiredRetry": "下單前報價已過期。請再試一次"
     },
     "confirm": {
       "titleLimit": "確認限價訂單",
@@ -101,14 +107,13 @@
       "targetAmountTooltip": "當您的限價訂單以指定價格執行時，您將收到的確切金額。",
       "minimumPayout": "最低收款",
       "minimumPayoutTooltip": "這是在您的{protection}價格保護設置下保證收到的最低金額。如果市場波動導致您將收到更少，本次兌換將被取消並退款。",
+      "feesIncludedTooltip": "所有交易所手續費、流動性手續費與出站手續費均已包含在報價中。",
       "notProtected": "未受保護",
       "priceImpact": "價格影響",
       "priceImpactTooltip": "您的兌換對Pool價格的影響程度。相對於可用Liquidity，您的兌換規模越大，價格影響越高。",
       "slippageTolerance": "Slippage容差",
       "slippageToleranceTooltip1": "您的{protection}價格保護與價格影響之間的差額。",
       "slippageToleranceTooltip2": "從看到報價到兌換完成期間，價格可能發生變化。Slippage容差是兌換被取消前您願意接受的最大價格變動。",
-      "includedFees": "已含費用",
-      "includedFeesTooltip": "這些費用已包含在匯率中——您無需單獨支付。",
       "estimatedTime": "預計時間",
       "gasFee": "{chain} Gas手續費",
       "exchange": "交易所",
@@ -123,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "我理解價格影響是在Slippage容差之外的額外部分。我接受本次兌換的高價格影響。",
+      "otherExchange": "我了解此兌換將透過 {exchange} 進行，因為該路徑目前無法在 THORChain 上使用。",
       "highPriceImpactPrivate": "我了解收到的金額遠低於送出的金額價值，並接受此隱私交換所產生的成本",
       "sendExact": "我理解我必須從自託管錢包發送精確的指定金額。我理解從Smart Contract錢包、交易所地址、委託地址或EIP 7702錢包發送將導致",
       "depositTag": "我確認將在交易中附上下方顯示的 Memo / Tag / Comment。若未附上即發送，將導致",
@@ -157,23 +163,10 @@
       }
     },
     "error": {
-      "memoMissing": "缺少Memo",
-      "calculateSuggestedAmount": "無法計算建議金額",
       "preflightRequest": "預檢請求失敗",
-      "preflightMemoless": "外部錢包模式請求預檢失敗",
       "minAmountNoWallet": "未連接錢包時的最小兌換金額為{amount} {ticker}",
       "unknown": "未知錯誤",
       "memolessHalted": "外部錢包模式目前暫停交換。請連接 {chain} 錢包以進行交換。"
-    },
-    "feeDialog": {
-      "title": "已含在匯率中的費用",
-      "description": "這些費用已包含在匯率中——您無需單獨支付。",
-      "liquidityFee": "Liquidity手續費",
-      "liquidityFeeInfo": "支付給該路由上Liquidity提供者的費用",
-      "outboundFee": "出站手續費",
-      "outboundFeeInfo": "發送出站交易的費用",
-      "platformFee": "平台手續費",
-      "platformFeeInfo": "由{app}收取的費用"
     },
     "expiry": {
       "title": "設置到期時間",
@@ -225,17 +218,12 @@
         "walletNotConnected": "錢包未連接"
       },
       "toast": {
-        "sendToCancel": "請從原錢包發送{amount} {ticker}以取消",
-        "sendToModify": "請從原錢包發送{amount} {ticker}以修改",
         "cancelSubmitted": "取消交易已提交",
         "modifySubmitted": "修改交易已提交",
         "replaceSubmitted": "訂單已取消 — 請保持此視窗開啟，資金退回後即會掛出替代訂單",
         "replacePlaced": "替代限價訂單已掛出"
       },
       "warning": {
-        "memolessDeposit": "要{mode}此訂單，請從最初下單的{chain}錢包發送存款",
-        "connectOrMemoless": "請連接 {chain} 錢包或使用外部錢包模式來 {mode} 此訂單",
-        "memolessHalted": "外部錢包模式目前暫停 - 請連接原本的 {chain} 錢包來 {mode} 此訂單",
         "connect": "連接{chain}錢包以{mode}此訂單",
         "switch": "切換到{chain}錢包以{mode}此訂單",
         "addressMismatch": "已連接的錢包與下此訂單的地址不匹配",
@@ -252,6 +240,9 @@
       "addressPlaceholder": "{chain} 地址或 THORName",
       "paste": "貼上",
       "invalidAddress": "無效的{chain}地址",
+      "invalidZcashUnified": "此路徑需要統一 (u1…) 或透明 (t1…) 的 Zcash 地址",
+      "invalidZcashUnifiedOnly": "此路徑需要統一 (u1…) 的 Zcash 地址",
+      "invalidZcashTransparent": "此路徑需要透明 (t1…) 的 Zcash 地址",
       "taprootNotSupported": "Maya Protocol 不支援 Taproot 地址",
       "delegatedNotSupported": "此地址使用 EIP-7702 委派，無法接收出金。請撤銷委派，或改用一般自我保管地址",
       "contractNotSupported": "此為智能合約地址，無法接收出金。請使用自我保管錢包地址",
@@ -662,10 +653,21 @@
     "destinationAddress": "目標地址",
     "remaining": "剩餘{time}",
     "sentTo": "至 {address}",
+    "actionRequired": "您的資金已到達 {provider}，但兌換不會自動完成。請聯絡 {provider} 以放行或退還資金；對方處理後，此處的狀態會隨即更新。",
+    "pauseReason": {
+      "aml": "提供者的合規審查正在扣留這筆存入款項",
+      "kyc_required": "提供者要求在付款前完成身分驗證",
+      "frozen": "提供者已凍結此訂單以待審查",
+      "overdue_with_funds": "存入款項在訂單時限結束後才到達",
+      "provider_error": "提供者在收到存入款項後發生錯誤",
+      "manual_review": "提供者正在人工審查此兌換",
+      "other": "提供者正在扣留此兌換"
+    },
     "status": {
       "not_started": "等待存款",
       "pending": "處理中",
       "swapping": "兌換中",
+      "action_required": "需要處理",
       "open": "掛單中",
       "completed": "已完成",
       "failed": "失敗",

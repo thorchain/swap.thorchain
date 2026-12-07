@@ -63,6 +63,8 @@
       "send": "Gönder",
       "connectWallet": "{chain} Cüzdanı Bağla",
       "insufficientBalance": "Yetersiz Bakiye",
+      "insufficientNetworkFee": "Ağ Ücreti için {amount} {ticker} gerekli",
+      "networkFeeCheckFailed": "{ticker} Ağ Ücreti kontrol edilemedi. Tekrar dene",
       "approve": "{ticker} Onayla"
     },
     "halted": {
@@ -77,7 +79,11 @@
       "success": "Başarılı",
       "errorSubmitting": "İşlem Gönderilirken Hata Oluştu",
       "submittingTransaction": "İşlem Gönderiliyor",
-      "transactionSubmitted": "İşlem gönderildi"
+      "transactionSubmitted": "İşlem gönderildi",
+      "priceChanged": "Fiyat değişti. Güncellenen takası inceleyip yeniden onaylayın",
+      "quoteExpired": "Teklifin süresi doldu. Güncellenen takası inceleyip yeniden onaylayın",
+      "priceChangedRetry": "Emir verilmeden önce fiyat değişti. Tekrar deneyin",
+      "quoteExpiredRetry": "Emir verilmeden önce teklifin süresi doldu. Tekrar deneyin"
     },
     "confirm": {
       "titleLimit": "Limit Emrini Onayla",
@@ -101,14 +107,13 @@
       "targetAmountTooltip": "Limit emrin belirlediğin fiyattan gerçekleştiğinde alacağın tam tutar.",
       "minimumPayout": "Minimum Ödeme",
       "minimumPayoutTooltip": "Bu, {protection} fiyat koruma ayarınla almanın garanti edildiği minimum tutardır. Piyasa, daha azını alacağın kadar hareket ederse takas iptal edilir ve iade yapılır.",
+      "feesIncludedTooltip": "Tüm borsa ücretleri, likidite ücretleri ve giden işlem ücretleri teklife dahildir.",
       "notProtected": "Korumasız",
       "priceImpact": "Fiyat Etkisi",
       "priceImpactTooltip": "Takasının Pool fiyatını ne kadar hareket ettirdiği. Takasın, mevcut Liquidity'ye kıyasla ne kadar büyükse fiyat etkisi o kadar yüksektir.",
       "slippageTolerance": "Slippage Toleransı",
       "slippageToleranceTooltip1": "{protection} fiyat koruman ile fiyat etkisi arasındaki fark.",
       "slippageToleranceTooltip2": "Bir teklif görmen ile takasının tamamlanması arasındaki sürede fiyatlar değişebilir. Slippage toleransı, takas iptal edilmeden önce kabul edeceğin maksimum fiyat değişimidir.",
-      "includedFees": "Dahil Edilen Ücretler",
-      "includedFeesTooltip": "Bu ücretler kura zaten dahildir — bunları ayrıca ödemezsin.",
       "estimatedTime": "Tahmini Süre",
       "gasFee": "{chain} Gas Ücreti",
       "exchange": "Borsa",
@@ -123,6 +128,7 @@
     },
     "warning": {
       "highPriceImpact": "Fiyat etkisinin Slippage toleransına ek olduğunu anlıyorum. Bu takastaki yüksek fiyat etkisini kabul ediyorum.",
+      "otherExchange": "Rota şu anda THORChain üzerinde kullanılamadığı için takasın {exchange} üzerinden gerçekleştiğini kabul ediyorum.",
       "highPriceImpactPrivate": "Alınan miktarın, gönderilen miktarın değerinin çok altında olduğunu anlıyorum ve bu özel takas için söz konusu maliyeti kabul ediyorum",
       "sendExact": "Belirtilen tutarı bir öz saklamalı cüzdandan tam olarak göndermem gerektiğini anlıyorum. Bir Smart Contract cüzdanından, borsa adresinden, yetkilendirilmiş adresten veya EIP 7702 cüzdanından göndermek",
       "depositTag": "İşlemime aşağıda gösterilen Memo / Tag / Comment bilgisini ekleyeceğimi onaylıyorum. Bu bilgi olmadan gönderim yapmak şu sonuca yol açar:",
@@ -157,23 +163,10 @@
       }
     },
     "error": {
-      "memoMissing": "Memo eksik",
-      "calculateSuggestedAmount": "Önerilen tutar hesaplanamadı",
       "preflightRequest": "Ön kontrol isteği başarısız oldu",
-      "preflightMemoless": "Harici Cüzdan Modu isteğinin ön kontrolü başarısız oldu",
       "minAmountNoWallet": "Bağlı cüzdan olmadan minimum takas tutarı {amount} {ticker}'dir",
       "unknown": "Bilinmeyen Hata",
       "memolessHalted": "Harici Cüzdan Modu ile takas şu anda duraklatıldı. Takas yapmak için bir {chain} cüzdanı bağlayın."
-    },
-    "feeDialog": {
-      "title": "Kura Dahil Ücretler",
-      "description": "Bu ücretler kura zaten dahildir — bunları ayrıca ödemezsin.",
-      "liquidityFee": "Liquidity Ücreti",
-      "liquidityFeeInfo": "Rotadaki Liquidity sağlayıcıları için ücret",
-      "outboundFee": "Giden İşlem Ücreti",
-      "outboundFeeInfo": "Giden işlemi gönderme ücreti",
-      "platformFee": "Platform Ücreti",
-      "platformFeeInfo": "{app} tarafından alınan ücret"
     },
     "expiry": {
       "title": "Sona Erme Süresini Ayarla",
@@ -225,17 +218,12 @@
         "walletNotConnected": "Cüzdan bağlı değil"
       },
       "toast": {
-        "sendToCancel": "İptal etmek için orijinal cüzdandan {amount} {ticker} gönder",
-        "sendToModify": "Değiştirmek için orijinal cüzdandan {amount} {ticker} gönder",
         "cancelSubmitted": "İptal işlemi gönderildi",
         "modifySubmitted": "Değişiklik işlemi gönderildi",
         "replaceSubmitted": "Emir iptal edildi - bu pencereyi açık tutun, yatırdığınız tutar geri geldiğinde yeni emir oluşturulacak",
         "replacePlaced": "Yeni limit emri oluşturuldu"
       },
       "warning": {
-        "memolessDeposit": "Bu emri {mode} için, emri oluşturan orijinal {chain} cüzdanından yatırma gönder",
-        "connectOrMemoless": "Bu emri {mode} etmek için bir {chain} cüzdanı bağlayın veya Harici Cüzdan Modu'nu kullanın",
-        "memolessHalted": "Harici Cüzdan Modu şu anda duraklatıldı - bu emri {mode} etmek için orijinal {chain} cüzdanını bağlayın",
         "connect": "Bu emri {mode} için bir {chain} cüzdanı bağla",
         "switch": "Bu emri {mode} için bir {chain} cüzdanına geç",
         "addressMismatch": "Bağlı cüzdan, bu emri oluşturan adresle eşleşmiyor",
@@ -252,6 +240,9 @@
       "addressPlaceholder": "{chain} adresi veya THORName",
       "paste": "Yapıştır",
       "invalidAddress": "Geçersiz {chain} adresi",
+      "invalidZcashUnified": "Bu rota birleşik (u1…) veya şeffaf (t1…) bir Zcash adresi kabul eder",
+      "invalidZcashUnifiedOnly": "Bu rota birleşik (u1…) bir Zcash adresi kabul eder",
+      "invalidZcashTransparent": "Bu rota şeffaf (t1…) bir Zcash adresi kabul eder",
       "taprootNotSupported": "Maya Protocol, Taproot adreslerini desteklemiyor",
       "delegatedNotSupported": "Bu adres EIP-7702 yetki devri kullanıyor ve giden transferi alamaz. Yetki devrini iptal edin veya standart bir kendi kendine saklama adresi kullanın",
       "contractNotSupported": "Bu bir akıllı sözleşme adresidir ve giden transferi alamaz. Kendi kendine saklama cüzdan adresi kullanın",
@@ -662,10 +653,21 @@
     "destinationAddress": "Hedef Adres",
     "remaining": "{time} kaldı",
     "sentTo": "Alıcı: {address}",
+    "actionRequired": "Fonlarınız {provider} tarafına ulaştı, ancak takas kendiliğinden tamamlanmayacak. Fonların serbest bırakılması veya iade edilmesi için {provider} ile iletişime geçin; bunu yaptıklarında buradaki durum güncellenir.",
+    "pauseReason": {
+      "aml": "Sağlayıcının uyumluluk kontrolü bu yatırmayı bekletiyor",
+      "kyc_required": "Sağlayıcı ödeme yapmadan önce kimlik doğrulaması istiyor",
+      "frozen": "Sağlayıcı bu emri inceleme tamamlanana kadar dondurdu",
+      "overdue_with_funds": "Yatırma, emrin süresi dolduktan sonra ulaştı",
+      "provider_error": "Sağlayıcı yatırmayı aldıktan sonra bir hatayla karşılaştı",
+      "manual_review": "Sağlayıcı bu takası manuel olarak inceliyor",
+      "other": "Sağlayıcı bu takası bekletiyor"
+    },
     "status": {
       "not_started": "Yatırma Bekleniyor",
       "pending": "Beklemede",
       "swapping": "Takas ediliyor",
+      "action_required": "İşlem Gerekli",
       "open": "Açık",
       "completed": "Tamamlandı",
       "failed": "Başarısız",
