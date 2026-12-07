@@ -165,7 +165,10 @@
       "preflightRequest": "Failed to preflight request",
       "minAmountNoWallet": "Minimum swap amount without a connected wallet is {amount} {ticker}",
       "unknown": "Unknown Error",
-      "memolessHalted": "Swapping in External Wallet Mode is paused right now. Connect a {chain} wallet to swap."
+      "memolessHalted": "Swapping in External Wallet Mode is paused right now. Connect a {chain} wallet to swap.",
+      "linkAssetUnknown": "This link names {asset}, which this site does not list. Check the pair before you swap.",
+      "linkAssetUnknownGeneric": "This link names an asset this site could not find, so a default asset was used. Check the pair before you swap.",
+      "linkPairUnavailable": "This link's pair can't be swapped together here, so a default asset was used. Check the pair before you swap."
     },
     "expiry": {
       "title": "Set Up Expiration Time",

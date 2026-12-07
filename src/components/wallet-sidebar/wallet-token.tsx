@@ -46,9 +46,12 @@ function swapToken(asset: Asset, side: 'sell' | 'buy', assets: Asset[], pathname
 
   // A first visit has no pair yet: the other side is the swap page's default (or BTC, when the token is that default)
   const fallback = assets.find(a => a.identifier === (asset.identifier === DEFAULT_BUY ? DEFAULT_SELL : DEFAULT_BUY))
+  // The other side carries over only when the tab it lands on lists it: a pair saved on the other tab
+  // would reach the page as a link it cannot swap.
+  const keep = (other?: Asset) => (other && other.identifier !== asset.identifier && isAssetInMode(other, isPrivate) ? other : undefined)
   const { assetFrom, assetTo } = useSwapStore.getState()
-  const sell = (side === 'sell' ? asset : assetFrom?.identifier !== asset.identifier ? assetFrom : undefined) ?? fallback
-  const buy = (side === 'buy' ? asset : assetTo?.identifier !== asset.identifier ? assetTo : undefined) ?? fallback
+  const sell = (side === 'sell' ? asset : keep(assetFrom)) ?? fallback
+  const buy = (side === 'buy' ? asset : keep(assetTo)) ?? fallback
   router.push(sell && buy ? `${swapPath(sell, buy)}${isPrivate ? '?private=true' : ''}` : '/')
 }
 

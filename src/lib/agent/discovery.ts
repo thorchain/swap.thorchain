@@ -264,9 +264,14 @@ Hand users a prefilled swap URL:
 \`\`\`
 ${AppConfig.baseUrl}/sell-BTC-buy-ETH
 ${AppConfig.baseUrl}/sell-BTC.BTC-buy-ETH.USDC
+${AppConfig.baseUrl}/sell-BTC-buy-ETH?amount=0.5
 \`\`\`
 
-The path pattern is \`/sell-<asset>-buy-<asset>\`. Native gas assets may use just the ticker; tokens use \`CHAIN.TICKER\` (the full identifier with the contract-address suffix is also accepted).
+The path pattern is \`/sell-<asset>-buy-<asset>\`. A gas asset whose ticker is its chain's name may use just the ticker (\`BTC\`, \`ETH\`, \`DOGE\`); every other asset uses \`CHAIN.TICKER\` (\`THOR.RUNE\`, \`BSC.BNB\`, \`BASE.ETH\`, \`ETH.USDC\`), and the full identifier with the contract-address suffix is also accepted.
+
+Optional query parameter \`amount\`: the sell amount in human units of the sell asset (\`0.5\` = 0.5 BTC), NOT 1e8 base units. It fills the sell field and is quoted like a typed amount. A plain positive decimal with no exponent and no more decimal places than the asset has; anything else is ignored. It applies only when the link names two different assets that the site can swap together; a link naming an asset the site does not list, or a pair it cannot swap, shows an error instead. It is removed from the address bar once read. The widget page accepts it too, in its URL: \`${AppConfig.baseUrl}/widget?from=<asset>&to=<asset>&amount=<amount>\` (the \`widget.js\` embed script has no amount option).
+
+Links never carry the receiving address: tell the user to enter it on the site and check it before signing.
 
 ## Asset Notation and Amounts
 
