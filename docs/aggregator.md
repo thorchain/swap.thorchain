@@ -1,0 +1,78 @@
+# The swap aggregator (`/v3`)
+
+The aggregator's `/v3` API is the app's only swap backend (`NEXT_PUBLIC_USWAP_API_URL`, `x-api-key` gated; source in
+[thorchain/client/aggregator](https://gitlab.com/thorchain/client/aggregator/-/tree/master), contract in
+[`API_V3.md`](https://gitlab.com/thorchain/client/aggregator/-/blob/master/API_V3.md)). `/v1` is gone, and the app no longer calls the public memoless
+API.
+
+## The client
+
+`src/lib/aggregator.ts` is the `/v3` client, and the only place that knows the wire contract. A route and its `execution` block are the SDK's types,
+and so are the request bodies (`QuoteResponseRoute`, `SwapExecution`, `RateRequest`, `PreviewRequest` in `@tcswap/helpers/api`); `src/types.ts` holds
+only what the SDK does not model (`/providers` and `/tokens/all`).
+
+A swap is three calls:
+
+1. `rate`: compare routes, read-only.
+2. `preview`: the one provider the user picked, with addresses: deposit details and a `previewToken`.
+3. `commit`: Swap pressed: creates the order and the tracking `uuid`.
+
+Callers use `getRate` and `getPreview` directly.
+
+## Rules
+
+- **No `providers` list is ever sent.** The server picks the providers (for this client's key, THORChain first). A comparison only says which rails it
+  wants through `privacy`: `none` on SWAP/LIMIT, `basic` on PRIVATE. A preview names its single `provider`, which the contract requires. Do not
+  reintroduce a provider list in app config.
+- Slippage goes through `resolveSlippage`: 1% when a request names none, and the "No protection" setting (99%) only on a comparison or a
+  THORChain/Maya preview. Every other provider enforces the number on-chain as it is, so it is previewed at 1% instead. The confirm screen's minimum
+  payout is the route's own `minBuyAmount`, never a figure computed from the setting.
+- How a provider is paid comes from `GET /providers`, not from a table in the app. `useAssets` fetches the list together with the token catalog, into
+  the query cache `useProviders` reads, so it is in before the form has assets to quote. `useQuote` reads it from that cache to stamp each compared
+  route with its provider's `executionType` (`withExecutionType`); a preview is told its provider's type by the caller (`getPreview`'s second
+  argument). The same list carries each provider's support `contacts` and `supportedChainIds`.
+- Provider ids are the server's, typed as the SDK's older `ProviderName`. The one exception is `THORCHAIN_MEMOLESS`, which reads as `THORCHAIN`
+  downstream and is told apart by `isMemolessRoute`.
+- A v3 route says how to pay in one `execution` block. It is folded into the flat fields the SDK plugins and the components read (`memo`,
+  `inboundAddress`, `targetAddress`, `expiration`) by the SDK's `flattenSwapRoute`, in `toRoute` and once more at commit for a deposit order. The
+  SDK's `swap()` does not fold: a limit order rewrites the flat `memo` after the preview, and folding again would undo it.
+- A THORChain/Maya preview is sent without `sourceAddress`: with one the server also builds the transaction and fails when it cannot (an empty UTXO
+  read), and the SDK builds the deposit from the memo anyway. The sender still reaches the server as `refundAddress`, which is what lets it screen the
+  paying wallet - keep sending it for both protocols. The exception is a ZEC sell on Maya, where the server would write it into the memo.
+- A commit refused as stale (`QuoteChangedError`: the token lapsed or the price moved) is answered by previewing the same swap again and showing it
+  for a second confirmation - `SwapRecipient` hands its dialogs the `refresh` to do that with.
+- A route with ZEC on either side carries `addressRules`; the recipient step validates Zcash addresses against them (`src/lib/zcash.ts`,
+  `useValidAddress`) instead of the SDK validator alone.
+
+## Paying a route
+
+`src/lib/execute-route.ts` pays a committed route from a connected wallet, by `execution.method`:
+
+- `thorchain_deposit` through the SDK's protocol plugin;
+- `transfer` as a plain transfer to the order's deposit address;
+- `signed_transaction` by signing the server's transaction (EVM and Solana through the SDK's `evm`/`solana` plugins, Tron by sign + broadcast, Stellar
+  by the toolbox's `signAndBroadcastTransaction`).
+
+A TRC-20 sell that needs an allowance is not supported; `pickRoute` in `src/hooks/use-quote.ts` leaves such routes out, and with no wallet connected
+picks a deposit-address route when one exists, falling back to a wallet route so the form shows a price and asks for the wallet.
+
+## Memoless (External Wallet Mode)
+
+The aggregator's `THORCHAIN_MEMOLESS` provider, nothing else: native coins only, at least 0.002 of the asset, the exact amount and deposit address
+come from `commit`. Limit orders, and cancelling or modifying one, need a connected wallet — their memo is the app's own, which the memoless rail has
+no room for.
+
+## Assets, prices and tracking
+
+- Assets come from `/v3/tokens/all` (`useAssets`, which loads the provider list and the Robinhood token list alongside it); each token names the
+  providers that list it.
+- Robinhood Chain (`src/lib/robinhood/`) is quoted by the aggregator but absent from its catalog: `useAssets` appends CoinGecko's token list for it
+  and attaches the providers that serve chain id 4663. Its gas asset goes to the aggregator as the EIP-7528 sentinel address
+  (`toAggregatorIdentifier`), its balances come from the chain's own RPC, and its tokens are priced by DexScreener. The chain itself
+  (`Chain.Robinhood`) comes from the SDK: core 4.1.39, helpers 4.5.30 and toolboxes 4.3.35 onwards.
+- USD prices (`useRates`): a THORChain or Maya route is priced by that protocol's pools; another provider's route by the market first, through the
+  asset's CoinGecko id (`getBlocksDecodedPrices`, the ids come with the catalog as `useAssets().geckoMap`), then the pools; with no route the pools
+  come first and the market price fills the assets no pool has. DexScreener fills what is still missing.
+- Swaps are tracked by the commit's `uuid` (`Transaction.uuid`, `useSyncTransactions`); `action_required` is a status of its own that keeps polling,
+  shown in the history with the pause reason and the provider's contacts. A swap stored before `uuid` tracking has none and is followed on
+  THORNode/Mayanode by its hash.

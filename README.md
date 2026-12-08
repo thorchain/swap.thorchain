@@ -42,10 +42,31 @@ not translate the former swap-only contract. Python and Go helpers call core MCP
 
 ```bash
 npm install
-npm run dev
+cp .env.example .env
+npm run dev            # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Copy `.env.example` to `.env` and fill in the API keys. Typecheck with
-`npx tsc --noEmit -p tsconfig.json`.
+The wallet connectors and chain toolboxes come from the [`@tcswap/*`](https://www.npmjs.com/package/@tcswap/sdk) SDK packages; their source is the
+[TCSwap monorepo](https://github.com/thorchain/TCSwap).
 
-See [`AGENTS.md`](./AGENTS.md) for architecture notes, key paths, and conventions.
+### Checks
+
+```bash
+npx tsc --noEmit -p tsconfig.json   # typecheck
+npm run test:agent-contracts        # agent discovery, MCP and OpenAPI contracts
+npm run test:i18n                   # localization protocol
+npm run build                       # production build (standalone output)
+```
+
+Only `src/i18n/messages/en.json` is edited by hand; the other locales are generated — see [`docs/localization.md`](./docs/localization.md).
+
+### More documentation
+
+- [`AGENTS.md`](./AGENTS.md) — architecture, key paths and conventions (written for AI coding agents, useful for humans too)
+- [`docs/aggregator.md`](./docs/aggregator.md) — the swap backend contract: rate, preview, commit, and paying a route
+- [`docs/wallets.md`](./docs/wallets.md) — wallet connectors and their quirks
+- [`docs/private-swaps.md`](./docs/private-swaps.md), [`docs/banner.md`](./docs/banner.md), [`docs/agent-readiness/`](./docs/agent-readiness)
+
+## License
+
+[MIT](./LICENSE)
