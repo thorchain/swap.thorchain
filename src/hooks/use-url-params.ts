@@ -23,6 +23,12 @@ const toSlug = (asset: Asset) => {
   return identifier.toLowerCase().endsWith(suffix) ? identifier.slice(0, identifier.length - suffix.length) : identifier
 }
 
+// The swap page path for a pair, as the address bar shows it
+export const swapPath = (from: Asset, to: Asset) => `/${SELL}${toSlug(from)}${BUY}${toSlug(to)}`
+
+// Whether a pathname is the swap page (`/` or a `/sell-…-buy-…` pair)
+export const isSwapPath = (pathname: string) => pathname === '/' || parsePath(pathname).sell !== null
+
 function parsePath(pathname: string): { sell: string | null; buy: string | null } {
   if (!pathname.startsWith(`/${SELL}`)) return { sell: null, buy: null }
   const rest = pathname.slice(1 + SELL.length)
@@ -108,7 +114,7 @@ export const useUrlParams = () => {
     // A same-asset pair exists only in the PRIVATE tab's Send mode, which the URL does not carry: opened
     // as a link it would land on Swap mode as an invalid pair, so the address keeps the last real pair.
     if (assetFrom.identifier === assetTo.identifier) return
-    const newPath = `/${SELL}${toSlug(assetFrom)}${BUY}${toSlug(assetTo)}`
+    const newPath = swapPath(assetFrom, assetTo)
     const params = new URLSearchParams(window.location.search)
     if (isPrivateSwap) params.set('private', 'true')
     else params.delete('private')
