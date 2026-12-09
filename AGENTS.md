@@ -23,6 +23,8 @@ Houdini).
   ignore them.
 - `npm run test:agent-contracts` — discovery/MCP/OpenAPI contract tests. Run after touching anything in `src/lib/agent/`, `src/proxy.ts` or
   `public/robots.txt`.
+- `npm run test:colors` — fails if a retired green (`#31FD9D`, `#00FFA3`, `#00A76B`, `#009C52`) reappears; the brand green is `#33FF99`
+  (`--green-100`). Run it manually after touching colors.
 - `npm run test:i18n` — localization protocol tests; `npm run i18n:check` — report translation drift without calling a translation API.
 - `npm run build` — production build (standalone output, single instance — in-memory rate limiting and idempotency stores rely on this).
 - There is no working lint: Next 16 removed `next lint` (the `lint` script), and `eslint.config.mjs` does not load with the current
@@ -84,3 +86,13 @@ Read `docs/agent-readiness/` before changing any of these.
 - `libsodium-wrappers-sumo` is pinned via `overrides` in package.json; do not bump it without checking Turbopack compatibility.
 - Amounts use 1e8 base units. THORChain response amounts are generally strings; canonical core MCP quote inputs are integers.
 - The `nextjs-agent-rules` block below is managed by `next dev`; leave it as is and commit it when it changes.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

@@ -37,7 +37,6 @@
   --color-leah: var(--leah);
   --color-jacob: var(--jacob);
   --color-lucian: var(--lucian);
-  --color-liquidity-green: var(--green-100);
   --color-brand-first: var(--brand-first);
   --color-brand-second: var(--brand-second);
   --color-brand-third: var(--brand-third);
@@ -171,8 +170,6 @@
     --red-d: #ff1539;
     --red-l: #ff1500;
 
-    --lg-d: #00ffa3;
-    --lg-l: #00a76b;
     --rb-d: #00e8ff;
     --rb-l: #0195a4;
     --sp-d: #8257fd;
@@ -206,9 +203,8 @@
     --neutral-950: #0d0d0d;
     --neutral-1000: #000000;
 
-    --green-0: #009c52;
     --green-50: #00cb95;
-    --green-100: #31fd9d;
+    --green-100: #33ff99;
     --green-200: #ddfef1;
     --blue-100: #03cffa;
     --blue-200: #cdf6fe;
@@ -306,7 +302,6 @@
     --leah: var(--dark);
     --jacob: var(--yellow-l);
     --lucian: var(--red-l);
-    --liquidity-green: var(--green-100);
 
     --brand-first: var(--yellow-l);
     --brand-second: var(--yellow-l);
@@ -356,7 +351,6 @@
     --leah: var(--bright);
     --jacob: var(--yellow-d);
     --lucian: var(--red-d);
-    --liquidity-green: var(--lg-d);
 
     --brand-first: var(--yellow-d);
     --brand-second: var(--yellow-d);
@@ -477,13 +471,11 @@
   }
 
   [data-brand='thorchain'] {
-    --brand-first: var(--lg-l);
     --brand-second: var(--rb-l);
     --brand-third: var(--sp-l);
   }
 
   [data-brand='thorchain'].dark {
-    --brand-first: var(--lg-d);
     --brand-second: var(--rb-d);
     --brand-third: var(--sp-d);
   }
