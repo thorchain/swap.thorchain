@@ -95,11 +95,12 @@ export const readableError = (error: unknown, fallback: string, sourceChain?: st
 // transaction data). The SDK's message is the bare error key; the device status is on `cause.error`.
 const LEDGER_TRON_SETTINGS: Record<number, string> = {
   0x6a8b: 'Enable "Transactions data" or "Blind signing" in the Ledger TRON app settings, then try again',
-  0x6a8d: 'Enable "Custom contracts" in the Ledger TRON app settings, then try again'
+  0x6a8d: 'Enable "Custom contracts" or "Blind signing" in the Ledger TRON app settings, then try again'
 }
 
 const ledgerTronSettingError = (error: unknown) => {
-  const statusCode = (error as { cause?: { error?: { statusCode?: number } } })?.cause?.error?.statusCode
+  const wrapped = error as { statusCode?: number; cause?: { error?: { statusCode?: number } } }
+  const statusCode = wrapped?.statusCode ?? wrapped?.cause?.error?.statusCode
   return statusCode ? LEDGER_TRON_SETTINGS[statusCode] : undefined
 }
 

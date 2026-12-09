@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { AssetValue, EVMChains } from '@tcswap/core'
+import { AssetValue, Chain, EVMChains } from '@tcswap/core'
 import { type EVMChain } from '@tcswap/helpers'
 import { useBalance } from '@/hooks/use-balance'
 import { useQuote } from '@/hooks/use-quote'
@@ -37,7 +37,8 @@ export const useSimulation = (): UseSimulation => {
         return null
       }
 
-      if (!EVMChains.includes(assetFrom.chain as EVMChain)) {
+      // Token sells that need an allowance: EVM chains, and TRC-20s on Tron (same toolbox calls).
+      if (!EVMChains.includes(assetFrom.chain as EVMChain) && assetFrom.chain !== Chain.Tron) {
         return null
       }
 
@@ -52,12 +53,15 @@ export const useSimulation = (): UseSimulation => {
       const isNative = assetValue.isGasAsset || isNativeSentinel(assetValue.address)
       if (!isNative && assetValue.address && quote.meta?.approvalAddress) {
         const wallet = uSwap.getWallet<EVMChain>(selected.provider, selected.network as EVMChain)
-        const approved = await wallet?.isApproved({
-          assetAddress: assetValue.address,
-          spenderAddress: quote.meta.approvalAddress,
-          from: selected.address,
-          amount: assetValue.getValue('bigint')
-        })
+        // An allowance that cannot be read is taken as missing: an extra approval costs a fee, a swap without one reverts.
+        const approved = await wallet
+          ?.isApproved({
+            assetAddress: assetValue.address,
+            spenderAddress: quote.meta.approvalAddress,
+            from: selected.address,
+            amount: assetValue.getValue('bigint')
+          })
+          .catch(() => false)
 
         if (!approved) {
           return {

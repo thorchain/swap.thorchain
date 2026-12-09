@@ -1,5 +1,5 @@
 import axios, { AxiosError } from 'axios'
-import { ProviderName, USwapConfig } from '@tcswap/helpers'
+import { Chain, ProviderName, USwapConfig } from '@tcswap/helpers'
 import { flattenSwapRoute, PreviewRequest, QuoteResponseRoute, RateRequest, SwapExecutionMethod } from '@tcswap/helpers/api'
 import { bestProviderError, unwrapProviderError } from '@/lib/errors'
 import { referralHeaders } from '@/lib/referral'
@@ -195,11 +195,18 @@ export const resolveSlippage = (slippage: number | 'none' | undefined, provider?
   return !provider || isNativeProtocol(provider) ? NO_PROTECTION_SLIPPAGE : DEFAULT_SLIPPAGE
 }
 
-// Only Robinhood Chain's gas asset is respelled; every other identifier passes through.
+// A Tron token goes out in the catalog's own spelling, contract upper-cased: the server resolves a
+// mixed-case `TRON.USDT-TR7NHqje...` to no catalog token and hands LI.FI `USDT-TR7NHqje...` as the
+// token address ("Invalid address, Unknown token symbol"). The case it destroys is put back on the
+// returned route by `requestCase`, so the SDK and TronWeb still build from the real base58 address.
+const wireIdentifier = (identifier: string) =>
+  identifier.startsWith(`${Chain.Tron}.`) ? identifier.toUpperCase() : toAggregatorIdentifier(identifier)
+
+// Tron tokens and Robinhood Chain's gas asset are respelled; every other identifier passes through.
 const wireAssets = <T extends { sellAsset: string; buyAsset: string }>(request: T): T => ({
   ...request,
-  sellAsset: toAggregatorIdentifier(request.sellAsset),
-  buyAsset: toAggregatorIdentifier(request.buyAsset)
+  sellAsset: wireIdentifier(request.sellAsset),
+  buyAsset: wireIdentifier(request.buyAsset)
 })
 
 // The comparison names no providers: the server picks the ones that can serve the pair and applies

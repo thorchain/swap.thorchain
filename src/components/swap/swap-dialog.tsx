@@ -13,6 +13,7 @@ import { GenericButton } from '@/components/generic-button'
 import { useBalance } from '@/hooks/use-balance'
 import { houdiniTxRates, useSwapRates } from '@/hooks/use-rates'
 import { useAssetFrom, useAssetTo, useSwap } from '@/hooks/use-swap'
+import { useTronGasShortfall } from '@/hooks/use-tron-gas'
 import { useSelectedAccount } from '@/hooks/use-wallets'
 import { commitRoute, QuoteChangedError, reportSigned } from '@/lib/aggregator'
 import { readableError } from '@/lib/errors'
@@ -58,7 +59,10 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
   const priceImpact = resolvePriceImpact(quote, rateFrom, rateTo)
   const requiresHighPriceImpactAcceptance = !isLimitSwap && !!priceImpact && priceImpact.gt(2)
   const requiresExchangeAcknowledgement = needsExchangeAcknowledgement(quote?.providers[0])
-  const confirmBlocked = (requiresHighPriceImpactAcceptance && !highPriceImpactAccepted) || (requiresExchangeAcknowledgement && !exchangeAcknowledged)
+  // Sent short of its network fee, a Tron contract call reverts and still burns what it could pay.
+  const tronGasShortfall = useTronGasShortfall(quote)
+  const confirmBlocked =
+    (requiresHighPriceImpactAcceptance && !highPriceImpactAccepted) || (requiresExchangeAcknowledgement && !exchangeAcknowledged) || !!tronGasShortfall
 
   const onConfirm = () => {
     if (!quote || !assetFrom || !assetTo || !selectedAccount) return
@@ -154,8 +158,6 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
                   checked={exchangeAcknowledged}
                   onCheckedChange={setExchangeAcknowledged}
                   text={t('warning.otherExchange', { exchange: providerLabel(quote.providers[0]) })}
-                  className="bg-sub-container-modal border-border"
-                  classNameText="text-txt-high-contrast"
                 />
               )}
               {requiresHighPriceImpactAcceptance && (
@@ -166,7 +168,17 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
                 />
               )}
               <GenericButton colorType="3" size="large" className="w-full" onClick={() => onConfirm()} disabled={!quote || submitting || confirmBlocked}>
-                {submitting ? <LoaderCircle size={20} className="animate-spin" /> : <span>{isLimitSwap ? t('confirm.buttonLimit') : t('confirm.button')}</span>}
+                {submitting ? (
+                  <LoaderCircle size={20} className="animate-spin" />
+                ) : (
+                  <span>
+                    {tronGasShortfall
+                      ? t('confirm.insufficientGas', { amount: tronGasShortfall.toSignificant(6), ticker: 'TRX' })
+                      : isLimitSwap
+                        ? t('confirm.buttonLimit')
+                        : t('confirm.button')}
+                  </span>
+                )}
               </GenericButton>
             </div>
           </>

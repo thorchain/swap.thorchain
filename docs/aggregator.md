@@ -53,8 +53,10 @@ Callers use `getRate` and `getPreview` directly.
 - `signed_transaction` by signing the server's transaction (EVM and Solana through the SDK's `evm`/`solana` plugins, Tron by sign + broadcast, Stellar
   by the toolbox's `signAndBroadcastTransaction`).
 
-A TRC-20 sell that needs an allowance is not supported; `pickRoute` in `src/hooks/use-quote.ts` leaves such routes out, and with no wallet connected
-picks a deposit-address route when one exists, falling back to a wallet route so the form shows a price and asks for the wallet.
+A token sell that names an `approvalSpender` (ERC-20, or TRC-20 on Tron) is approved first: `useSimulation` reads the allowance and the swap
+button signs the approval through the wallet's toolbox (`approve`/`isApproved` on both; the allowance read is `approvedAmount` on EVM,
+`getApprovedAmount` on Tron). With no wallet connected, `pickRoute` in `src/hooks/use-quote.ts` picks a deposit-address route when one exists,
+falling back to a wallet route so the form shows a price and asks for the wallet.
 
 ## Memoless (External Wallet Mode)
 
@@ -70,6 +72,8 @@ no room for.
   and attaches the providers that serve chain id 4663. Its gas asset goes to the aggregator as the EIP-7528 sentinel address
   (`toAggregatorIdentifier`), its balances come from the chain's own RPC, and its tokens are priced by DexScreener. The chain itself
   (`Chain.Robinhood`) comes from the SDK: core 4.1.39, helpers 4.5.30 and toolboxes 4.3.35 onwards.
+- Tron tokens go to `/rate` and `/preview` in the catalog's upper-cased spelling (`wireAssets`): the server resolves a mixed-case base58 contract
+  to no token and LI.FI then refuses it. `requestCase` puts the real case back on the returned route, which the SDK and TronWeb build from.
 - USD prices (`useRates`): a THORChain or Maya route is priced by that protocol's pools; another provider's route by the market first, through the
   asset's CoinGecko id (`getBlocksDecodedPrices`, the ids come with the catalog as `useAssets().geckoMap`), then the pools; with no route the pools
   come first and the market price fills the assets no pool has. DexScreener fills what is still missing.

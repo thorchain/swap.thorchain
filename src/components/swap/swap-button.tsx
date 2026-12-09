@@ -17,6 +17,7 @@ import { useAssetFrom, useAssetTo, useSwap } from '@/hooks/use-swap'
 import { useExternalWalletMode, useSelectedAccount, useSetExternalWalletMode } from '@/hooks/use-wallets'
 import { readableError } from '@/lib/errors'
 import { isDepositOnlyPrivateSell, isMayaProvider, isPrivateSend, isTaprootAddress, waitForAllowance } from '@/lib/swap-helpers'
+import { approveTrc20, TronFeeShortfallError, TronWallet } from '@/lib/tron'
 import { getUSwap } from '@/lib/wallets'
 import { useIsLimitSwap, useLimitSwapBuyAmount } from '@/store/limit-swap-store'
 import { useIsPrivateSwap, usePrivateSwapAcknowledged } from '@/store/private-swap-store'
@@ -76,12 +77,21 @@ export const SwapButton = ({ instantSwapSupported, instantSwapAvailable }: SwapB
   const onApprove = async () => {
     if (!approveData || !selectedAccount) return
 
-    const wallet = uSwap.getWallet<EVMChain>(selectedAccount.provider, selectedAccount.network as EVMChain)
+    // EVM wallets and the Tron toolbox take the same approve/isApproved calls; only the allowance read is named apart.
+    const wallet = uSwap.getWallet<EVMChain>(selectedAccount.provider, selectedAccount.network as EVMChain) as
+      | (ReturnType<typeof uSwap.getWallet<EVMChain>> & { getApprovedAmount?: (params: { assetAddress: string; spenderAddress: string; from: string }) => Promise<bigint> })
+      | undefined
     if (!wallet) return
 
     const { contract, spender, amount } = approveData
     const from = selectedAccount.address
     const target = { assetAddress: contract, spenderAddress: spender }
+    const isTron = selectedAccount.network === Chain.Tron
+    const approvedAmount = (params: typeof target & { from: string }) =>
+      isTron && wallet.getApprovedAmount ? wallet.getApprovedAmount(params) : wallet.approvedAmount(params)
+    // On Tron the approval is priced against the wallet's TRX and checked for the node's acceptance (approveTrc20).
+    const approve = (value: bigint | string) =>
+      isTron ? approveTrc20(wallet as unknown as TronWallet, { ...target, amount: value }) : wallet.approve({ ...target, amount: value })
 
     setIsApproving(true)
 
@@ -90,24 +100,28 @@ export const SwapButton = ({ instantSwapSupported, instantSwapAvailable }: SwapB
     try {
       // USDT and other non-standard ERC-20s revert on approve() while a leftover non-zero allowance
       // is still set, so it has to be cleared - and mined - before the new allowance can be signed.
-      const allowance = await wallet.approvedAmount({ ...target, from }).catch(() => 0n)
+      const allowance = await approvedAmount({ ...target, from }).catch(() => 0n)
 
       if (allowance > 0n) {
         toast.loading(t('toast.resettingApproval'), { id: toastId })
         // '0' as a string on purpose: the SDK falls back to an unlimited approval for a falsy amount.
-        await wallet.approve({ ...target, amount: '0' })
-        const cleared = await waitForAllowance(async () => (await wallet.approvedAmount({ ...target, from })) === 0n)
+        await approve('0')
+        const cleared = await waitForAllowance(async () => (await approvedAmount({ ...target, from })) === 0n)
         if (!cleared) throw new Error(t('toast.approvalNotConfirmed'))
         toast.loading(t('toast.approvalTransaction'), { id: toastId })
       }
 
-      await wallet.approve({ ...target, amount })
+      await approve(amount)
       const approved = await waitForAllowance(() => wallet.isApproved({ ...target, from, amount }))
       if (!approved) throw new Error(t('toast.approvalNotConfirmed'))
 
       toast.success(t('toast.success'), { id: toastId })
     } catch (err) {
-      toast.error(readableError(err, t('toast.errorSubmitting')), { id: toastId })
+      const message =
+        err instanceof TronFeeShortfallError
+          ? t('confirm.insufficientGas', { amount: err.missing.toSignificant(6), ticker: 'TRX' })
+          : readableError(err, t('toast.errorSubmitting'))
+      toast.error(message, { id: toastId })
     } finally {
       setIsApproving(false)
       refetchQuote()
@@ -176,7 +190,7 @@ export const SwapButton = ({ instantSwapSupported, instantSwapAvailable }: SwapB
       return {
         text: t('button.approve', { ticker: assetFrom.ticker }),
         spinner: isApproving,
-        accent: false,
+        accent: true,
         onClick: isApproving ? undefined : onApprove
       }
     }

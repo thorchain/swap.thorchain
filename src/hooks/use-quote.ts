@@ -115,13 +115,13 @@ const pickRoute = (
   routes: QuoteResponseRoute[],
   { hasWallet, isLimitSwap, sellChain }: { hasWallet: boolean; isLimitSwap: boolean; sellChain: Chain }
 ) => {
-  const signable = (route: QuoteResponseRoute) => canSignOn(sellChain, EVMChains.includes(sellChain as EVMChain), !!route.meta?.approvalAddress)
+  const signable = canSignOn(sellChain, EVMChains.includes(sellChain as EVMChain))
 
   const withWallet = routes.filter(route => {
     const type = executionTypeOf(route)
     if (!type || isMemolessRoute(route)) return false
     if (isLimitSwap) return type === 'thorchain_deposit'
-    return type !== 'signed_transaction' || signable(route)
+    return type !== 'signed_transaction' || signable
   })
   const withoutWallet = isLimitSwap ? [] : routes.filter(route => executionTypeOf(route) === 'transfer')
 
