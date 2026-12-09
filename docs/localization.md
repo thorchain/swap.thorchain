@@ -114,5 +114,5 @@ can clear them, so blocking on them would just be a permanently red check.
 
 ## CI
 
-`.github/workflows/i18n.yml` runs on any push to `main` that touches `src/i18n/messages/**`, and commits the result back with `[skip ci]`. Pushing a
+`.github/workflows/i18n.yml` runs on any push to `develop` that touches `src/i18n/messages/**`, and commits the result back with `[skip ci]`. Pushing a
 locale-only change is what records a reviewer's edits in the state files; that run makes no API calls unless something is actually untranslated.

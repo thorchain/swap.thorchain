@@ -1,6 +1,6 @@
 name: Translate UI strings
 
-# Whenever the English source (en.json) changes on main, translate the new or
+# Whenever the English source (en.json) changes on develop, translate the new or
 # modified strings into every other locale and commit the result back.
 # Requires an I18N_API_KEY repository secret (or the provider's own key secret,
 # e.g. ANTHROPIC_API_KEY, which the script accepts as a fallback).
@@ -12,7 +12,7 @@ name: Translate UI strings
 
 on:
   push:
-    branches: [main]
+    branches: [develop]
     paths:
       - 'src/i18n/messages/**'
   workflow_dispatch: {}
