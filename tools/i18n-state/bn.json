@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "{chain} Gas ফি"],
   "swap.confirm.exchange": ["Exchange", "এক্সচেঞ্জ"],
   "swap.confirm.button": ["Confirm", "নিশ্চিত করুন"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "নেটওয়ার্ক ফি-র জন্য আরও {amount} {ticker} প্রয়োজন"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "লিমিট অর্ডার নিশ্চিত করুন"],
   "swap.confirm.confirming": ["Confirming", "নিশ্চিত করা হচ্ছে"],
   "swap.confirm.rate": ["Rate", "রেট"],
@@ -527,6 +528,10 @@
   "wallet.close": ["Close", "বন্ধ করুন"],
   "wallet.send": ["Send", "পাঠান"],
   "wallet.sendToken": ["Send {ticker}", "{ticker} পাঠান"],
+  "wallet.sell": ["Sell", "বিক্রি"],
+  "wallet.sellToken": ["Sell {ticker}", "{ticker} বিক্রি করুন"],
+  "wallet.buy": ["Buy", "ক্রয়"],
+  "wallet.buyToken": ["Buy {ticker}", "{ticker} কিনুন"],
   "common.close": ["Close", "বন্ধ করুন"],
   "tx.title": ["History", "ইতিহাস"],
   "tx.today": ["Today", "আজ"],
@@ -565,10 +570,5 @@
   "tx.leg.deposit": ["Deposit {ticker}", "{ticker} ডিপোজিট করুন"],
   "tx.leg.send": ["Send {ticker}", "{ticker} পাঠান"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "{ticker} গোপনে রুট করুন"],
-  "tx.leg.swap": ["Swap {from} to {to}", "{from} থেকে {to} সোয়াপ করুন"],
-  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "নেটওয়ার্ক ফি-র জন্য আরও {amount} {ticker} প্রয়োজন"],
-  "wallet.sell": ["Sell", "বিক্রি"],
-  "wallet.sellToken": ["Sell {ticker}", "{ticker} বিক্রি করুন"],
-  "wallet.buy": ["Buy", "ক্রয়"],
-  "wallet.buyToken": ["Buy {ticker}", "{ticker} কিনুন"]
+  "tx.leg.swap": ["Swap {from} to {to}", "{from} থেকে {to} সোয়াপ করুন"]
 }

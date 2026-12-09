@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "Комиссия Gas в сети {chain}"],
   "swap.confirm.exchange": ["Exchange", "Биржа", "Обмен"],
   "swap.confirm.button": ["Confirm", "Подтвердить"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Нужно ещё {amount} {ticker} для оплаты сетевой комиссии"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "Подтвердить лимитный ордер"],
   "swap.confirm.confirming": ["Confirming", "Подтверждение"],
   "swap.confirm.rate": ["Rate", "Курс"],
@@ -527,6 +528,10 @@
   "wallet.close": ["Close", "Закрыть"],
   "wallet.send": ["Send", "Отправить"],
   "wallet.sendToken": ["Send {ticker}", "Отправить {ticker}"],
+  "wallet.sell": ["Sell", "Продать"],
+  "wallet.sellToken": ["Sell {ticker}", "Продать {ticker}"],
+  "wallet.buy": ["Buy", "Купить"],
+  "wallet.buyToken": ["Buy {ticker}", "Купить {ticker}"],
   "common.close": ["Close", "Закрыть"],
   "tx.title": ["History", "История"],
   "tx.today": ["Today", "Сегодня"],
@@ -565,10 +570,5 @@
   "tx.leg.deposit": ["Deposit {ticker}", "Внести {ticker}"],
   "tx.leg.send": ["Send {ticker}", "Отправить {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "Приватный маршрут для {ticker}"],
-  "tx.leg.swap": ["Swap {from} to {to}", "Обменять {from} на {to}"],
-  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Нужно ещё {amount} {ticker} для оплаты сетевой комиссии"],
-  "wallet.sell": ["Sell", "Продать"],
-  "wallet.sellToken": ["Sell {ticker}", "Продать {ticker}"],
-  "wallet.buy": ["Buy", "Купить"],
-  "wallet.buyToken": ["Buy {ticker}", "Купить {ticker}"]
+  "tx.leg.swap": ["Swap {from} to {to}", "Обменять {from} на {to}"]
 }

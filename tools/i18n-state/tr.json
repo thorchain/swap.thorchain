@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "{chain} Gas Ücreti"],
   "swap.confirm.exchange": ["Exchange", "Borsa"],
   "swap.confirm.button": ["Confirm", "Onayla"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Ağ ücreti için {amount} {ticker} daha gerekli"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "Limit Emrini Onayla"],
   "swap.confirm.confirming": ["Confirming", "Onaylanıyor"],
   "swap.confirm.rate": ["Rate", "Kur"],
@@ -527,6 +528,10 @@
   "wallet.close": ["Close", "Kapat"],
   "wallet.send": ["Send", "Gönder"],
   "wallet.sendToken": ["Send {ticker}", "{ticker} Gönder"],
+  "wallet.sell": ["Sell", "Sat"],
+  "wallet.sellToken": ["Sell {ticker}", "{ticker} Sat"],
+  "wallet.buy": ["Buy", "Al"],
+  "wallet.buyToken": ["Buy {ticker}", "{ticker} Al"],
   "common.close": ["Close", "Kapat"],
   "tx.title": ["History", "Geçmiş"],
   "tx.today": ["Today", "Bugün"],
@@ -565,10 +570,5 @@
   "tx.leg.deposit": ["Deposit {ticker}", "{ticker} Yatır"],
   "tx.leg.send": ["Send {ticker}", "{ticker} Gönder"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "{ticker} gizli olarak yönlendir"],
-  "tx.leg.swap": ["Swap {from} to {to}", "{from} → {to} Takas"],
-  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Ağ ücreti için {amount} {ticker} daha gerekli"],
-  "wallet.sell": ["Sell", "Sat"],
-  "wallet.sellToken": ["Sell {ticker}", "{ticker} Sat"],
-  "wallet.buy": ["Buy", "Al"],
-  "wallet.buyToken": ["Buy {ticker}", "{ticker} Al"]
+  "tx.leg.swap": ["Swap {from} to {to}", "{from} → {to} Takas"]
 }

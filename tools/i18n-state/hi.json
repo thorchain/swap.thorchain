@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "{chain} Gas शुल्क"],
   "swap.confirm.exchange": ["Exchange", "विनिमय"],
   "swap.confirm.button": ["Confirm", "पुष्टि करें"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "नेटवर्क शुल्क के लिए {amount} {ticker} और चाहिए"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "लिमिट ऑर्डर की पुष्टि करें"],
   "swap.confirm.confirming": ["Confirming", "पुष्टि की जा रही है"],
   "swap.confirm.rate": ["Rate", "दर"],
@@ -527,6 +528,10 @@
   "wallet.close": ["Close", "बंद करें"],
   "wallet.send": ["Send", "भेजें"],
   "wallet.sendToken": ["Send {ticker}", "{ticker} भेजें"],
+  "wallet.sell": ["Sell", "बेचें"],
+  "wallet.sellToken": ["Sell {ticker}", "{ticker} बेचें"],
+  "wallet.buy": ["Buy", "खरीदें"],
+  "wallet.buyToken": ["Buy {ticker}", "{ticker} खरीदें"],
   "common.close": ["Close", "बंद करें"],
   "tx.title": ["History", "इतिहास"],
   "tx.today": ["Today", "आज"],
@@ -565,10 +570,5 @@
   "tx.leg.deposit": ["Deposit {ticker}", "{ticker} जमा करें"],
   "tx.leg.send": ["Send {ticker}", "{ticker} भेजें"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "{ticker} को निजी तौर पर रूट करें"],
-  "tx.leg.swap": ["Swap {from} to {to}", "{from} को {to} में स्वैप करें"],
-  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "नेटवर्क शुल्क के लिए {amount} {ticker} और चाहिए"],
-  "wallet.sell": ["Sell", "बेचें"],
-  "wallet.sellToken": ["Sell {ticker}", "{ticker} बेचें"],
-  "wallet.buy": ["Buy", "खरीदें"],
-  "wallet.buyToken": ["Buy {ticker}", "{ticker} खरीदें"]
+  "tx.leg.swap": ["Swap {from} to {to}", "{from} को {to} में स्वैप करें"]
 }

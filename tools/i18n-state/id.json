@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "Biaya gas {chain}"],
   "swap.confirm.exchange": ["Exchange", "Tukar"],
   "swap.confirm.button": ["Confirm", "Konfirmasi"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Butuh {amount} {ticker} lagi untuk biaya jaringan"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "Konfirmasi limit order"],
   "swap.confirm.confirming": ["Confirming", "Mengonfirmasi"],
   "swap.confirm.rate": ["Rate", "Kurs"],
@@ -527,6 +528,10 @@
   "wallet.close": ["Close", "Tutup"],
   "wallet.send": ["Send", "Kirim"],
   "wallet.sendToken": ["Send {ticker}", "Kirim {ticker}"],
+  "wallet.sell": ["Sell", "Jual"],
+  "wallet.sellToken": ["Sell {ticker}", "Jual {ticker}"],
+  "wallet.buy": ["Buy", "Beli"],
+  "wallet.buyToken": ["Buy {ticker}", "Beli {ticker}"],
   "common.close": ["Close", "Tutup"],
   "tx.title": ["History", "Riwayat"],
   "tx.today": ["Today", "Hari ini"],
@@ -565,10 +570,5 @@
   "tx.leg.deposit": ["Deposit {ticker}", "Deposit {ticker}"],
   "tx.leg.send": ["Send {ticker}", "Kirim {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "Rutekan {ticker} secara privat"],
-  "tx.leg.swap": ["Swap {from} to {to}", "Tukar {from} ke {to}"],
-  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Butuh {amount} {ticker} lagi untuk biaya jaringan"],
-  "wallet.sell": ["Sell", "Jual"],
-  "wallet.sellToken": ["Sell {ticker}", "Jual {ticker}"],
-  "wallet.buy": ["Buy", "Beli"],
-  "wallet.buyToken": ["Buy {ticker}", "Beli {ticker}"]
+  "tx.leg.swap": ["Swap {from} to {to}", "Tukar {from} ke {to}"]
 }

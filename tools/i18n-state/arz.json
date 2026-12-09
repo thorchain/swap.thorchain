@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "رسوم الـ Gas لـ {chain}"],
   "swap.confirm.exchange": ["Exchange", "سعر الصرف"],
   "swap.confirm.button": ["Confirm", "تأكيد"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "محتاج {amount} {ticker} زيادة لرسوم الشبكة"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "تأكيد الأمر المحدد"],
   "swap.confirm.confirming": ["Confirming", "جاري التأكيد"],
   "swap.confirm.rate": ["Rate", "السعر"],
@@ -527,6 +528,10 @@
   "wallet.close": ["Close", "إغلاق"],
   "wallet.send": ["Send", "إرسال"],
   "wallet.sendToken": ["Send {ticker}", "إرسال {ticker}"],
+  "wallet.sell": ["Sell", "بيع"],
+  "wallet.sellToken": ["Sell {ticker}", "بيع {ticker}"],
+  "wallet.buy": ["Buy", "شراء"],
+  "wallet.buyToken": ["Buy {ticker}", "شراء {ticker}"],
   "common.close": ["Close", "إغلاق"],
   "tx.title": ["History", "السجل"],
   "tx.today": ["Today", "النهارده"],
@@ -565,10 +570,5 @@
   "tx.leg.deposit": ["Deposit {ticker}", "إيداع {ticker}"],
   "tx.leg.send": ["Send {ticker}", "إرسال {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "وجّه {ticker} بشكل خاص"],
-  "tx.leg.swap": ["Swap {from} to {to}", "تبديل {from} إلى {to}"],
-  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "محتاج {amount} {ticker} زيادة لرسوم الشبكة"],
-  "wallet.sell": ["Sell", "بيع"],
-  "wallet.sellToken": ["Sell {ticker}", "بيع {ticker}"],
-  "wallet.buy": ["Buy", "شراء"],
-  "wallet.buyToken": ["Buy {ticker}", "شراء {ticker}"]
+  "tx.leg.swap": ["Swap {from} to {to}", "تبديل {from} إلى {to}"]
 }

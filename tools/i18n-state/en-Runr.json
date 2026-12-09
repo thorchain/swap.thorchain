@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "{chain} ᚷᚨᛊ ᚠᛖᛖ"],
   "swap.confirm.exchange": ["Exchange", "ᛖᚲᛊᚲᚺᚨᛜᛖ"],
   "swap.confirm.button": ["Confirm", "ᚲᛟᚾᚠᛁᚱᛗ"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "ᚾᛖᛖᛞ {amount} ᛗᛟᚱᛖ {ticker} ᚠᛟᚱ ᚦᛖ ᚾᛖᛏᚹᛟᚱᚲ ᚠᛖᛖ"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "ᚲᛟᚾᚠᛁᚱᛗ ᛚᛁᛗᛁᛏ ᛟᚱᛞᛖᚱ"],
   "swap.confirm.confirming": ["Confirming", "ᚲᛟᚾᚠᛁᚱᛗᛁᛜ"],
   "swap.confirm.rate": ["Rate", "ᚱᚨᛏᛖ"],
@@ -527,6 +528,10 @@
   "wallet.close": ["Close", "ᚲᛚᛟᛊᛖ"],
   "wallet.send": ["Send", "ᛊᛖᚾᛞ"],
   "wallet.sendToken": ["Send {ticker}", "ᛊᛖᚾᛞ {ticker}"],
+  "wallet.sell": ["Sell", "ᛊᛖᛚᛚ"],
+  "wallet.sellToken": ["Sell {ticker}", "ᛊᛖᛚᛚ {ticker}"],
+  "wallet.buy": ["Buy", "ᛒᚢᛁ"],
+  "wallet.buyToken": ["Buy {ticker}", "ᛒᚢᛁ {ticker}"],
   "common.close": ["Close", "ᚲᛚᛟᛊᛖ"],
   "tx.title": ["History", "ᚺᛁᛊᛏᛟᚱᛁ"],
   "tx.today": ["Today", "ᛏᛟᛞᚨᛁ"],
@@ -565,10 +570,5 @@
   "tx.leg.deposit": ["Deposit {ticker}", "ᛞᛖᛈᛟᛊᛁᛏ {ticker}"],
   "tx.leg.send": ["Send {ticker}", "ᛊᛖᚾᛞ {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "ᚱᛟᚢᛏᛖ {ticker} ᛈᚱᛁᚹᚨᛏᛖᛚᛁ"],
-  "tx.leg.swap": ["Swap {from} to {to}", "ᛊᚹᚨᛈ {from} ᛏᛟ {to}"],
-  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "ᚾᛖᛖᛞ {amount} ᛗᛟᚱᛖ {ticker} ᚠᛟᚱ ᚦᛖ ᚾᛖᛏᚹᛟᚱᚲ ᚠᛖᛖ"],
-  "wallet.sell": ["Sell", "ᛊᛖᛚᛚ"],
-  "wallet.sellToken": ["Sell {ticker}", "ᛊᛖᛚᛚ {ticker}"],
-  "wallet.buy": ["Buy", "ᛒᚢᛁ"],
-  "wallet.buyToken": ["Buy {ticker}", "ᛒᚢᛁ {ticker}"]
+  "tx.leg.swap": ["Swap {from} to {to}", "ᛊᚹᚨᛈ {from} ᛏᛟ {to}"]
 }

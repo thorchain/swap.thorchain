@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "Phí Gas {chain}"],
   "swap.confirm.exchange": ["Exchange", "Sàn"],
   "swap.confirm.button": ["Confirm", "Xác nhận"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Cần thêm {amount} {ticker} để trả phí mạng"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "Xác nhận lệnh giới hạn"],
   "swap.confirm.confirming": ["Confirming", "Đang xác nhận"],
   "swap.confirm.rate": ["Rate", "Tỷ giá"],
@@ -527,6 +528,10 @@
   "wallet.close": ["Close", "Đóng"],
   "wallet.send": ["Send", "Gửi"],
   "wallet.sendToken": ["Send {ticker}", "Gửi {ticker}"],
+  "wallet.sell": ["Sell", "Bán"],
+  "wallet.sellToken": ["Sell {ticker}", "Bán {ticker}"],
+  "wallet.buy": ["Buy", "Mua"],
+  "wallet.buyToken": ["Buy {ticker}", "Mua {ticker}"],
   "common.close": ["Close", "Đóng"],
   "tx.title": ["History", "Lịch sử"],
   "tx.today": ["Today", "Hôm nay"],
@@ -565,10 +570,5 @@
   "tx.leg.deposit": ["Deposit {ticker}", "Nạp {ticker}"],
   "tx.leg.send": ["Send {ticker}", "Gửi {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "Định tuyến {ticker} riêng tư"],
-  "tx.leg.swap": ["Swap {from} to {to}", "Hoán đổi {from} sang {to}"],
-  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Cần thêm {amount} {ticker} để trả phí mạng"],
-  "wallet.sell": ["Sell", "Bán"],
-  "wallet.sellToken": ["Sell {ticker}", "Bán {ticker}"],
-  "wallet.buy": ["Buy", "Mua"],
-  "wallet.buyToken": ["Buy {ticker}", "Mua {ticker}"]
+  "tx.leg.swap": ["Swap {from} to {to}", "Hoán đổi {from} sang {to}"]
 }

@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "{chain} Gas手续费"],
   "swap.confirm.exchange": ["Exchange", "交易所"],
   "swap.confirm.button": ["Confirm", "确认"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "还需要 {amount} {ticker} 支付网络费用"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "确认限价订单"],
   "swap.confirm.confirming": ["Confirming", "确认中"],
   "swap.confirm.rate": ["Rate", "汇率"],
@@ -527,6 +528,10 @@
   "wallet.close": ["Close", "关闭"],
   "wallet.send": ["Send", "发送"],
   "wallet.sendToken": ["Send {ticker}", "发送{ticker}"],
+  "wallet.sell": ["Sell", "卖出"],
+  "wallet.sellToken": ["Sell {ticker}", "卖出{ticker}"],
+  "wallet.buy": ["Buy", "买入"],
+  "wallet.buyToken": ["Buy {ticker}", "买入{ticker}"],
   "common.close": ["Close", "关闭"],
   "tx.title": ["History", "历史记录"],
   "tx.today": ["Today", "今天"],
@@ -565,10 +570,5 @@
   "tx.leg.deposit": ["Deposit {ticker}", "存入{ticker}"],
   "tx.leg.send": ["Send {ticker}", "发送{ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "私密路由 {ticker}"],
-  "tx.leg.swap": ["Swap {from} to {to}", "将{from}兑换为{to}"],
-  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "还需要 {amount} {ticker} 支付网络费用"],
-  "wallet.sell": ["Sell", "卖出"],
-  "wallet.sellToken": ["Sell {ticker}", "卖出{ticker}"],
-  "wallet.buy": ["Buy", "买入"],
-  "wallet.buyToken": ["Buy {ticker}", "买入{ticker}"]
+  "tx.leg.swap": ["Swap {from} to {to}", "将{from}兑换为{to}"]
 }
