@@ -565,5 +565,10 @@
   "tx.leg.deposit": ["Deposit {ticker}", "{ticker} ڈیپازٹ کرو"],
   "tx.leg.send": ["Send {ticker}", "{ticker} بھیجو"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "{ticker} نوں نجی طور تے روٹ کرو"],
-  "tx.leg.swap": ["Swap {from} to {to}", "{from} نوں {to} وچ تبادلہ کرو"]
+  "tx.leg.swap": ["Swap {from} to {to}", "{from} نوں {to} وچ تبادلہ کرو"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "نیٹ ورک فیس لئی {amount} {ticker} ہور چاہیدا اے"],
+  "wallet.sell": ["Sell", "ویچو"],
+  "wallet.sellToken": ["Sell {ticker}", "{ticker} ویچو"],
+  "wallet.buy": ["Buy", "خریدو"],
+  "wallet.buyToken": ["Buy {ticker}", "{ticker} خریدو"]
 }

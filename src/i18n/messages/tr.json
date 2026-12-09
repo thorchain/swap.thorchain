@@ -116,6 +116,7 @@
       "gasFee": "{chain} Gas Ücreti",
       "exchange": "Borsa",
       "button": "Onayla",
+      "insufficientGas": "Ağ ücreti için {amount} {ticker} daha gerekli",
       "buttonLimit": "Limit Emrini Onayla",
       "confirming": "Onaylanıyor",
       "rate": "Kur",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "Harici Cüzdan Modu yalnızca Layer 1 varlıkları için kullanılabilir. ERC20 tokenleri cüzdan onayı gerektirir ve bu seçenekle kullanılamaz.",
     "close": "Kapat",
     "send": "Gönder",
-    "sendToken": "{ticker} Gönder"
+    "sendToken": "{ticker} Gönder",
+    "sell": "Sat",
+    "sellToken": "{ticker} Sat",
+    "buy": "Al",
+    "buyToken": "{ticker} Al"
   },
   "common": {
     "close": "Kapat"

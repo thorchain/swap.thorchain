@@ -116,6 +116,7 @@
       "gasFee": "{chain} Gas शुल्क",
       "exchange": "विनिमय",
       "button": "पुष्टि करें",
+      "insufficientGas": "नेटवर्क शुल्क के लिए {amount} {ticker} और चाहिए",
       "buttonLimit": "लिमिट ऑर्डर की पुष्टि करें",
       "confirming": "पुष्टि की जा रही है",
       "rate": "दर",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "एक्सटर्नल वॉलेट मोड केवल Layer 1 एसेट्स के लिए उपलब्ध है। ERC20 टोकन के लिए वॉलेट अप्रूवल आवश्यक है और इन्हें इस विकल्प के साथ उपयोग नहीं किया जा सकता।",
     "close": "बंद करें",
     "send": "भेजें",
-    "sendToken": "{ticker} भेजें"
+    "sendToken": "{ticker} भेजें",
+    "sell": "बेचें",
+    "sellToken": "{ticker} बेचें",
+    "buy": "खरीदें",
+    "buyToken": "{ticker} खरीदें"
   },
   "common": {
     "close": "बंद करें"

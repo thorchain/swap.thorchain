@@ -565,5 +565,10 @@
   "tx.leg.deposit": ["Deposit {ticker}", "Nạp {ticker}"],
   "tx.leg.send": ["Send {ticker}", "Gửi {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "Định tuyến {ticker} riêng tư"],
-  "tx.leg.swap": ["Swap {from} to {to}", "Hoán đổi {from} sang {to}"]
+  "tx.leg.swap": ["Swap {from} to {to}", "Hoán đổi {from} sang {to}"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Cần thêm {amount} {ticker} để trả phí mạng"],
+  "wallet.sell": ["Sell", "Bán"],
+  "wallet.sellToken": ["Sell {ticker}", "Bán {ticker}"],
+  "wallet.buy": ["Buy", "Mua"],
+  "wallet.buyToken": ["Buy {ticker}", "Mua {ticker}"]
 }

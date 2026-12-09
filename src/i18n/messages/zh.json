@@ -116,6 +116,7 @@
       "gasFee": "{chain} Gas手续费",
       "exchange": "交易所",
       "button": "确认",
+      "insufficientGas": "还需要 {amount} {ticker} 支付网络费用",
       "buttonLimit": "确认限价订单",
       "confirming": "确认中",
       "rate": "汇率",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "外部钱包模式仅支持 Layer 1 资产。ERC20 代币需要钱包授权，无法使用此选项。",
     "close": "关闭",
     "send": "发送",
-    "sendToken": "发送{ticker}"
+    "sendToken": "发送{ticker}",
+    "sell": "卖出",
+    "sellToken": "卖出{ticker}",
+    "buy": "买入",
+    "buyToken": "买入{ticker}"
   },
   "common": {
     "close": "关闭"

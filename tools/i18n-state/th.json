@@ -565,5 +565,10 @@
   "tx.leg.deposit": ["Deposit {ticker}", "ฝาก {ticker}"],
   "tx.leg.send": ["Send {ticker}", "ส่ง {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "กำหนดเส้นทาง {ticker} แบบส่วนตัว"],
-  "tx.leg.swap": ["Swap {from} to {to}", "แลกเปลี่ยน {from} เป็น {to}"]
+  "tx.leg.swap": ["Swap {from} to {to}", "แลกเปลี่ยน {from} เป็น {to}"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "ต้องการ {ticker} เพิ่มอีก {amount} สำหรับค่าธรรมเนียมเครือข่าย"],
+  "wallet.sell": ["Sell", "ขาย"],
+  "wallet.sellToken": ["Sell {ticker}", "ขาย {ticker}"],
+  "wallet.buy": ["Buy", "ซื้อ"],
+  "wallet.buyToken": ["Buy {ticker}", "ซื้อ {ticker}"]
 }

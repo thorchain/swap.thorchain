@@ -565,5 +565,10 @@
   "tx.leg.deposit": ["Deposit {ticker}", "{ticker} ডিপোজিট করুন"],
   "tx.leg.send": ["Send {ticker}", "{ticker} পাঠান"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "{ticker} গোপনে রুট করুন"],
-  "tx.leg.swap": ["Swap {from} to {to}", "{from} থেকে {to} সোয়াপ করুন"]
+  "tx.leg.swap": ["Swap {from} to {to}", "{from} থেকে {to} সোয়াপ করুন"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "নেটওয়ার্ক ফি-র জন্য আরও {amount} {ticker} প্রয়োজন"],
+  "wallet.sell": ["Sell", "বিক্রি"],
+  "wallet.sellToken": ["Sell {ticker}", "{ticker} বিক্রি করুন"],
+  "wallet.buy": ["Buy", "ক্রয়"],
+  "wallet.buyToken": ["Buy {ticker}", "{ticker} কিনুন"]
 }

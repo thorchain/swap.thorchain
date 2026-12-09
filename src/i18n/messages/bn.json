@@ -116,6 +116,7 @@
       "gasFee": "{chain} Gas ফি",
       "exchange": "এক্সচেঞ্জ",
       "button": "নিশ্চিত করুন",
+      "insufficientGas": "নেটওয়ার্ক ফি-র জন্য আরও {amount} {ticker} প্রয়োজন",
       "buttonLimit": "লিমিট অর্ডার নিশ্চিত করুন",
       "confirming": "নিশ্চিত করা হচ্ছে",
       "rate": "রেট",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "এক্সটার্নাল ওয়ালেট মোড শুধুমাত্র Layer 1 অ্যাসেটের জন্য উপলব্ধ। ERC20 টোকেনের জন্য ওয়ালেট অনুমোদন প্রয়োজন এবং এই অপশনের সাথে ব্যবহার করা যায় না।",
     "close": "বন্ধ করুন",
     "send": "পাঠান",
-    "sendToken": "{ticker} পাঠান"
+    "sendToken": "{ticker} পাঠান",
+    "sell": "বিক্রি",
+    "sellToken": "{ticker} বিক্রি করুন",
+    "buy": "ক্রয়",
+    "buyToken": "{ticker} কিনুন"
   },
   "common": {
     "close": "বন্ধ করুন"

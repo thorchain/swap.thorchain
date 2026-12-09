@@ -116,6 +116,7 @@
       "gasFee": "{chain} Gas Fee",
       "exchange": "Exchange",
       "button": "Confam",
+      "insufficientGas": "You need {amount} more {ticker} for di network fee",
       "buttonLimit": "Confam Limit Order",
       "confirming": "Dey confam",
       "rate": "Rate",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "External Wallet Mode na only for Layer 1 assets. ERC20 tokens need wallet approval, so you no fit use dem with dis option.",
     "close": "Close",
     "send": "Send",
-    "sendToken": "Send {ticker}"
+    "sendToken": "Send {ticker}",
+    "sell": "Sell",
+    "sellToken": "Sell {ticker}",
+    "buy": "Buy",
+    "buyToken": "Buy {ticker}"
   },
   "common": {
     "close": "Close"

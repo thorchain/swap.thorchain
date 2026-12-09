@@ -116,6 +116,7 @@
       "gasFee": "{chain} Gas فیس",
       "exchange": "ایکسچینج",
       "button": "تصدیق کرو",
+      "insufficientGas": "نیٹ ورک فیس لئی {amount} {ticker} ہور چاہیدا اے",
       "buttonLimit": "Limit آرڈر دی تصدیق کرو",
       "confirming": "تصدیق پئی ہوندی اے",
       "rate": "ریٹ",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "بیرونی والٹ موڈ صرف لیئر 1 اثاثیاں لئی دستیاب اے۔ ERC20 ٹوکناں نوں والٹ دی منظوری دی لوڑ ہوندی اے تے اوہ ایس آپشن نال نئیں ورتے جا سکدے۔",
     "close": "بند کرو",
     "send": "بھیجو",
-    "sendToken": "{ticker} بھیجو"
+    "sendToken": "{ticker} بھیجو",
+    "sell": "ویچو",
+    "sellToken": "{ticker} ویچو",
+    "buy": "خریدو",
+    "buyToken": "{ticker} خریدو"
   },
   "common": {
     "close": "بند کرو"

@@ -565,5 +565,10 @@
   "tx.leg.deposit": ["Deposit {ticker}", "Deposit {ticker}"],
   "tx.leg.send": ["Send {ticker}", "Kirim {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "Rutekan {ticker} secara privat"],
-  "tx.leg.swap": ["Swap {from} to {to}", "Tukar {from} ke {to}"]
+  "tx.leg.swap": ["Swap {from} to {to}", "Tukar {from} ke {to}"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Butuh {amount} {ticker} lagi untuk biaya jaringan"],
+  "wallet.sell": ["Sell", "Jual"],
+  "wallet.sellToken": ["Sell {ticker}", "Jual {ticker}"],
+  "wallet.buy": ["Buy", "Beli"],
+  "wallet.buyToken": ["Buy {ticker}", "Beli {ticker}"]
 }

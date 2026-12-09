@@ -116,6 +116,7 @@
       "gasFee": "{chain} Gas手續費",
       "exchange": "交易所",
       "button": "確認",
+      "insufficientGas": "還需要 {amount} {ticker} 支付網絡費用",
       "buttonLimit": "確認限價訂單",
       "confirming": "確認中",
       "rate": "匯率",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "外部錢包模式僅支援 Layer 1 資產。ERC20 代幣需要錢包授權，無法使用此選項。",
     "close": "關閉",
     "send": "發送",
-    "sendToken": "發送{ticker}"
+    "sendToken": "發送{ticker}",
+    "sell": "賣出",
+    "sellToken": "賣出{ticker}",
+    "buy": "買入",
+    "buyToken": "買入{ticker}"
   },
   "common": {
     "close": "關閉"

@@ -565,5 +565,10 @@
   "tx.leg.deposit": ["Deposit {ticker}", "存入{ticker}"],
   "tx.leg.send": ["Send {ticker}", "發送{ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "以私密方式轉送 {ticker}"],
-  "tx.leg.swap": ["Swap {from} to {to}", "將{from}兌換為{to}"]
+  "tx.leg.swap": ["Swap {from} to {to}", "將{from}兌換為{to}"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "還需要 {amount} {ticker} 支付網絡費用"],
+  "wallet.sell": ["Sell", "賣出"],
+  "wallet.sellToken": ["Sell {ticker}", "賣出{ticker}"],
+  "wallet.buy": ["Buy", "買入"],
+  "wallet.buyToken": ["Buy {ticker}", "買入{ticker}"]
 }

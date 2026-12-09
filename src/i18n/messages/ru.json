@@ -116,6 +116,7 @@
       "gasFee": "Комиссия Gas в сети {chain}",
       "exchange": "Обмен",
       "button": "Подтвердить",
+      "insufficientGas": "Нужно ещё {amount} {ticker} для оплаты сетевой комиссии",
       "buttonLimit": "Подтвердить лимитный ордер",
       "confirming": "Подтверждение",
       "rate": "Курс",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "Режим внешнего кошелька доступен только для активов Layer 1. Токены ERC20 требуют подтверждения в кошельке и не могут использоваться с этой опцией.",
     "close": "Закрыть",
     "send": "Отправить",
-    "sendToken": "Отправить {ticker}"
+    "sendToken": "Отправить {ticker}",
+    "sell": "Продать",
+    "sellToken": "Продать {ticker}",
+    "buy": "Купить",
+    "buyToken": "Купить {ticker}"
   },
   "common": {
     "close": "Закрыть"

@@ -116,6 +116,7 @@
       "gasFee": "{chain} Gas手数料",
       "exchange": "交換",
       "button": "確認",
+      "insufficientGas": "ネットワーク手数料にあと {amount} {ticker} 必要です",
       "buttonLimit": "指値注文を確認",
       "confirming": "確認中",
       "rate": "レート",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "外部ウォレットモードはレイヤー1資産のみ対応しています。ERC20トークンはウォレットの承認が必要なため、このオプションでは利用できません。",
     "close": "閉じる",
     "send": "送信",
-    "sendToken": "{ticker} を送信"
+    "sendToken": "{ticker} を送信",
+    "sell": "売却",
+    "sellToken": "{ticker} を売却",
+    "buy": "購入",
+    "buyToken": "{ticker} を購入"
   },
   "common": {
     "close": "閉じる"

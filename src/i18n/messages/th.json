@@ -116,6 +116,7 @@
       "gasFee": "ค่า Gas {chain}",
       "exchange": "แลกเปลี่ยน",
       "button": "ยืนยัน",
+      "insufficientGas": "ต้องการ {ticker} เพิ่มอีก {amount} สำหรับค่าธรรมเนียมเครือข่าย",
       "buttonLimit": "ยืนยันคำสั่ง Limit",
       "confirming": "กำลังยืนยัน",
       "rate": "อัตรา",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "โหมดกระเป๋าภายนอกใช้ได้เฉพาะกับสินทรัพย์ Layer 1 เท่านั้น โทเค็น ERC20 ต้องมีการอนุมัติจากกระเป๋าเงิน จึงไม่สามารถใช้กับตัวเลือกนี้ได้",
     "close": "ปิด",
     "send": "ส่ง",
-    "sendToken": "ส่ง {ticker}"
+    "sendToken": "ส่ง {ticker}",
+    "sell": "ขาย",
+    "sellToken": "ขาย {ticker}",
+    "buy": "ซื้อ",
+    "buyToken": "ซื้อ {ticker}"
   },
   "common": {
     "close": "ปิด"

@@ -116,6 +116,7 @@
       "gasFee": "کارمزد Gas شبکه {chain}",
       "exchange": "صرافی",
       "button": "تأیید",
+      "insufficientGas": "برای کارمزد شبکه به {amount} {ticker} بیشتر نیاز است",
       "buttonLimit": "تأیید سفارش حد",
       "confirming": "در حال تأیید",
       "rate": "نرخ",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "حالت کیف پول خارجی فقط برای دارایی‌های لایه ۱ در دسترس است. توکن‌های ERC20 به تأیید کیف پول نیاز دارند و نمی‌توان از آن‌ها با این گزینه استفاده کرد.",
     "close": "بستن",
     "send": "ارسال",
-    "sendToken": "ارسال {ticker}"
+    "sendToken": "ارسال {ticker}",
+    "sell": "فروش",
+    "sellToken": "فروش {ticker}",
+    "buy": "خرید",
+    "buyToken": "خرید {ticker}"
   },
   "common": {
     "close": "بستن"

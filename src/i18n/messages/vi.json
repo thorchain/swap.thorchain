@@ -116,6 +116,7 @@
       "gasFee": "Phí Gas {chain}",
       "exchange": "Sàn",
       "button": "Xác nhận",
+      "insufficientGas": "Cần thêm {amount} {ticker} để trả phí mạng",
       "buttonLimit": "Xác nhận lệnh giới hạn",
       "confirming": "Đang xác nhận",
       "rate": "Tỷ giá",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "Chế độ Ví Ngoài chỉ khả dụng cho các tài sản Layer 1. Token ERC20 cần được ví phê duyệt nên không thể sử dụng với tùy chọn này.",
     "close": "Đóng",
     "send": "Gửi",
-    "sendToken": "Gửi {ticker}"
+    "sendToken": "Gửi {ticker}",
+    "sell": "Bán",
+    "sellToken": "Bán {ticker}",
+    "buy": "Mua",
+    "buyToken": "Mua {ticker}"
   },
   "common": {
     "close": "Đóng"

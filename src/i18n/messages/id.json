@@ -116,6 +116,7 @@
       "gasFee": "Biaya gas {chain}",
       "exchange": "Tukar",
       "button": "Konfirmasi",
+      "insufficientGas": "Butuh {amount} {ticker} lagi untuk biaya jaringan",
       "buttonLimit": "Konfirmasi limit order",
       "confirming": "Mengonfirmasi",
       "rate": "Kurs",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "Mode Dompet Eksternal hanya tersedia untuk aset Layer 1. Token ERC20 memerlukan persetujuan dompet dan tidak dapat digunakan dengan opsi ini.",
     "close": "Tutup",
     "send": "Kirim",
-    "sendToken": "Kirim {ticker}"
+    "sendToken": "Kirim {ticker}",
+    "sell": "Jual",
+    "sellToken": "Jual {ticker}",
+    "buy": "Beli",
+    "buyToken": "Beli {ticker}"
   },
   "common": {
     "close": "Tutup"

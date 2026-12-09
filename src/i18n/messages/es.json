@@ -116,6 +116,7 @@
       "gasFee": "Comisión de Gas de {chain}",
       "exchange": "Plataforma",
       "button": "Confirmar",
+      "insufficientGas": "Necesitas {amount} {ticker} más para la comisión de red",
       "buttonLimit": "Confirmar orden límite",
       "confirming": "Confirmando",
       "rate": "Tasa",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "El Modo de Billetera Externa solo está disponible para activos de capa 1. Los tokens ERC20 requieren aprobación de la billetera y no pueden usarse con esta opción.",
     "close": "Cerrar",
     "send": "Enviar",
-    "sendToken": "Enviar {ticker}"
+    "sendToken": "Enviar {ticker}",
+    "sell": "Vender",
+    "sellToken": "Vender {ticker}",
+    "buy": "Comprar",
+    "buyToken": "Comprar {ticker}"
   },
   "common": {
     "close": "Cerrar"

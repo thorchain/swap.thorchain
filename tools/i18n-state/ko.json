@@ -565,5 +565,10 @@
   "tx.leg.deposit": ["Deposit {ticker}", "{ticker} 입금"],
   "tx.leg.send": ["Send {ticker}", "{ticker} 보내기"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "{ticker} 비공개 라우팅"],
-  "tx.leg.swap": ["Swap {from} to {to}", "{from}을(를) {to}(으)로 스왑"]
+  "tx.leg.swap": ["Swap {from} to {to}", "{from}을(를) {to}(으)로 스왑"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "네트워크 수수료를 위해 {amount} {ticker}이(가) 더 필요합니다"],
+  "wallet.sell": ["Sell", "판매"],
+  "wallet.sellToken": ["Sell {ticker}", "{ticker} 판매"],
+  "wallet.buy": ["Buy", "구매"],
+  "wallet.buyToken": ["Buy {ticker}", "{ticker} 구매"]
 }

@@ -116,6 +116,7 @@
       "gasFee": "{chain}-Gas-Gebühr",
       "exchange": "Tausch",
       "button": "Bestätigen",
+      "insufficientGas": "{amount} {ticker} mehr für die Netzwerkgebühr erforderlich",
       "buttonLimit": "Limit-Order bestätigen",
       "confirming": "Wird bestätigt",
       "rate": "Kurs",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "Der Modus für externe Wallets ist nur für Layer-1-Assets verfügbar. ERC20-Token erfordern eine Wallet-Freigabe und können mit dieser Option nicht verwendet werden.",
     "close": "Schließen",
     "send": "Senden",
-    "sendToken": "{ticker} senden"
+    "sendToken": "{ticker} senden",
+    "sell": "Verkaufen",
+    "sellToken": "{ticker} verkaufen",
+    "buy": "Kaufen",
+    "buyToken": "{ticker} kaufen"
   },
   "common": {
     "close": "Schließen"

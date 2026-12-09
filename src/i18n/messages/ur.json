@@ -116,6 +116,7 @@
       "gasFee": "{chain} Gas فیس",
       "exchange": "ایکسچینج",
       "button": "تصدیق کریں",
+      "insufficientGas": "نیٹ ورک فیس کے لیے مزید {amount} {ticker} درکار ہیں",
       "buttonLimit": "Limit Order کی تصدیق کریں",
       "confirming": "تصدیق ہو رہی ہے",
       "rate": "شرح",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "بیرونی والٹ موڈ صرف لیئر 1 اثاثوں کے لیے دستیاب ہے۔ ERC20 ٹوکنز کے لیے والٹ کی منظوری درکار ہوتی ہے، اس لیے انہیں اس آپشن کے ساتھ استعمال نہیں کیا جا سکتا۔",
     "close": "بند کریں",
     "send": "بھیجیں",
-    "sendToken": "{ticker} بھیجیں"
+    "sendToken": "{ticker} بھیجیں",
+    "sell": "فروخت کریں",
+    "sellToken": "{ticker} فروخت کریں",
+    "buy": "خریدیں",
+    "buyToken": "{ticker} خریدیں"
   },
   "common": {
     "close": "بند کریں"

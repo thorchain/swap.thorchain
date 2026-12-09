@@ -565,5 +565,10 @@
   "tx.leg.deposit": ["Deposit {ticker}", "{ticker} जमा करें"],
   "tx.leg.send": ["Send {ticker}", "{ticker} भेजें"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "{ticker} को निजी तौर पर रूट करें"],
-  "tx.leg.swap": ["Swap {from} to {to}", "{from} को {to} में स्वैप करें"]
+  "tx.leg.swap": ["Swap {from} to {to}", "{from} को {to} में स्वैप करें"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "नेटवर्क शुल्क के लिए {amount} {ticker} और चाहिए"],
+  "wallet.sell": ["Sell", "बेचें"],
+  "wallet.sellToken": ["Sell {ticker}", "{ticker} बेचें"],
+  "wallet.buy": ["Buy", "खरीदें"],
+  "wallet.buyToken": ["Buy {ticker}", "{ticker} खरीदें"]
 }

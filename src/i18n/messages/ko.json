@@ -116,6 +116,7 @@
       "gasFee": "{chain} Gas 수수료",
       "exchange": "거래소",
       "button": "확인",
+      "insufficientGas": "네트워크 수수료를 위해 {amount} {ticker}이(가) 더 필요합니다",
       "buttonLimit": "지정가 주문 확인",
       "confirming": "확인 중",
       "rate": "환율",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "외부 지갑 모드는 레이어 1 자산에만 사용할 수 있습니다. ERC20 토큰은 지갑 승인이 필요하므로 이 옵션과 함께 사용할 수 없습니다.",
     "close": "닫기",
     "send": "보내기",
-    "sendToken": "{ticker} 보내기"
+    "sendToken": "{ticker} 보내기",
+    "sell": "판매",
+    "sellToken": "{ticker} 판매",
+    "buy": "구매",
+    "buyToken": "{ticker} 구매"
   },
   "common": {
     "close": "닫기"

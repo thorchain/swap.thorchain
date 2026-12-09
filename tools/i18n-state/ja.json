@@ -565,5 +565,10 @@
   "tx.leg.deposit": ["Deposit {ticker}", "{ticker} を預け入れ"],
   "tx.leg.send": ["Send {ticker}", "{ticker} を送信"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "{ticker} をプライベートにルーティング"],
-  "tx.leg.swap": ["Swap {from} to {to}", "{from} を {to} にスワップ"]
+  "tx.leg.swap": ["Swap {from} to {to}", "{from} を {to} にスワップ"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "ネットワーク手数料にあと {amount} {ticker} 必要です"],
+  "wallet.sell": ["Sell", "売却"],
+  "wallet.sellToken": ["Sell {ticker}", "{ticker} を売却"],
+  "wallet.buy": ["Buy", "購入"],
+  "wallet.buyToken": ["Buy {ticker}", "{ticker} を購入"]
 }

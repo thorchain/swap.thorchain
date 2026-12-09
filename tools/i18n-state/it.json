@@ -565,5 +565,10 @@
   "tx.leg.deposit": ["Deposit {ticker}", "Deposita {ticker}"],
   "tx.leg.send": ["Send {ticker}", "Invia {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "Instrada {ticker} privatamente"],
-  "tx.leg.swap": ["Swap {from} to {to}", "Scambia {from} con {to}"]
+  "tx.leg.swap": ["Swap {from} to {to}", "Scambia {from} con {to}"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Servono altri {amount} {ticker} per la commissione di rete"],
+  "wallet.sell": ["Sell", "Vendi"],
+  "wallet.sellToken": ["Sell {ticker}", "Vendi {ticker}"],
+  "wallet.buy": ["Buy", "Compra"],
+  "wallet.buyToken": ["Buy {ticker}", "Compra {ticker}"]
 }

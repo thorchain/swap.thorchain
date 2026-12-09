@@ -565,5 +565,10 @@
   "tx.leg.deposit": ["Deposit {ticker}", "إيداع {ticker}"],
   "tx.leg.send": ["Send {ticker}", "إرسال {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "وجّه {ticker} بشكل خاص"],
-  "tx.leg.swap": ["Swap {from} to {to}", "تبديل {from} إلى {to}"]
+  "tx.leg.swap": ["Swap {from} to {to}", "تبديل {from} إلى {to}"],
+  "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "محتاج {amount} {ticker} زيادة لرسوم الشبكة"],
+  "wallet.sell": ["Sell", "بيع"],
+  "wallet.sellToken": ["Sell {ticker}", "بيع {ticker}"],
+  "wallet.buy": ["Buy", "شراء"],
+  "wallet.buyToken": ["Buy {ticker}", "شراء {ticker}"]
 }

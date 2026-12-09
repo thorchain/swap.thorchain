@@ -116,6 +116,7 @@
       "gasFee": "{chain} ᚷᚨᛊ ᚠᛖᛖ",
       "exchange": "ᛖᚲᛊᚲᚺᚨᛜᛖ",
       "button": "ᚲᛟᚾᚠᛁᚱᛗ",
+      "insufficientGas": "ᚾᛖᛖᛞ {amount} ᛗᛟᚱᛖ {ticker} ᚠᛟᚱ ᚦᛖ ᚾᛖᛏᚹᛟᚱᚲ ᚠᛖᛖ",
       "buttonLimit": "ᚲᛟᚾᚠᛁᚱᛗ ᛚᛁᛗᛁᛏ ᛟᚱᛞᛖᚱ",
       "confirming": "ᚲᛟᚾᚠᛁᚱᛗᛁᛜ",
       "rate": "ᚱᚨᛏᛖ",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "ᛖᚲᛊᛏᛖᚱᚾᚨᛚ ᚹᚨᛚᛚᛖᛏ ᛗᛟᛞᛖ ᛁᛊ ᛟᚾᛚᛁ ᚨᚹᚨᛁᛚᚨᛒᛚᛖ ᚠᛟᚱ ᛚᚨᛁᛖᚱ 1 ᚨᛊᛊᛖᛏᛊ. ᛖᚱᚲ20 ᛏᛟᚲᛖᚾᛊ ᚱᛖᚲᚢᛁᚱᛖ ᚹᚨᛚᛚᛖᛏ ᚨᛈᛈᚱᛟᚹᚨᛚ ᚨᚾᛞ ᚲᚨᚾᚾᛟᛏ ᛒᛖ ᚢᛊᛖᛞ ᚹᛁᚦ ᚦᛁᛊ ᛟᛈᛏᛁᛟᚾ.",
     "close": "ᚲᛚᛟᛊᛖ",
     "send": "ᛊᛖᚾᛞ",
-    "sendToken": "ᛊᛖᚾᛞ {ticker}"
+    "sendToken": "ᛊᛖᚾᛞ {ticker}",
+    "sell": "ᛊᛖᛚᛚ",
+    "sellToken": "ᛊᛖᛚᛚ {ticker}",
+    "buy": "ᛒᚢᛁ",
+    "buyToken": "ᛒᚢᛁ {ticker}"
   },
   "common": {
     "close": "ᚲᛚᛟᛊᛖ"

@@ -116,6 +116,7 @@
       "gasFee": "Frais de Gas {chain}",
       "exchange": "Échange",
       "button": "Confirmer",
+      "insufficientGas": "Il manque {amount} {ticker} pour les frais de réseau",
       "buttonLimit": "Confirmer l'ordre limite",
       "confirming": "Confirmation",
       "rate": "Taux",
@@ -631,7 +632,11 @@
     "externalWalletAssetUnsupported": "Le mode Portefeuille externe n'est disponible que pour les actifs de couche 1. Les tokens ERC20 nécessitent une approbation du portefeuille et ne peuvent pas être utilisés avec cette option.",
     "close": "Fermer",
     "send": "Envoyer",
-    "sendToken": "Envoyer {ticker}"
+    "sendToken": "Envoyer {ticker}",
+    "sell": "Vendre",
+    "sellToken": "Vendre {ticker}",
+    "buy": "Acheter",
+    "buyToken": "Acheter {ticker}"
   },
   "common": {
     "close": "Fermer"
