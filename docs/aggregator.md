@@ -74,6 +74,9 @@ no room for.
   (`Chain.Robinhood`) comes from the SDK: core 4.1.39, helpers 4.5.30 and toolboxes 4.3.35 onwards.
 - Tron tokens go to `/rate` and `/preview` in the catalog's upper-cased spelling (`wireAssets`): the server resolves a mixed-case base58 contract
   to no token and LI.FI then refuses it. `requestCase` puts the real case back on the returned route, which the SDK and TronWeb build from.
+- The catalog upper-cases Tron and Solana addresses in `identifier`; `useAssets` rebuilds both from `address`, the real base58 case. Solana mints
+  go to the server in that case (it resolves them either way): an upper-cased mint has no SDK token metadata and fails `PublicKey`, which broke
+  NEAR and Houdini sells of SPL tokens from a connected wallet. A pair saved before then is re-matched to the fresh list on load (`Swap`).
 - USD prices (`useRates`): a THORChain or Maya route is priced by that protocol's pools; another provider's route by the market first, through the
   asset's CoinGecko id (`getBlocksDecodedPrices`, the ids come with the catalog as `useAssets().geckoMap`), then the pools; with no route the pools
   come first and the market price fills the assets no pool has. DexScreener fills what is still missing.

@@ -80,7 +80,15 @@ export const Swap = () => {
 
     // Read the pair from the store, not the render closure: on a first visit useUrlParams sets
     // the pair from the URL in this same commit, and the closure still holds the empty pair.
-    const { assetFrom, assetTo } = useSwapStore.getState()
+    const saved = useSwapStore.getState()
+    // The pair is persisted as whole assets, so a saved one can predate the list it came from (e.g. a
+    // Tron or Solana token saved with the catalog's upper-cased address): take the list's own entry.
+    const current = (asset?: Asset) => {
+      const id = asset?.identifier.toLowerCase()
+      return (id && assets.find(a => a.identifier.toLowerCase() === id)) || asset
+    }
+    const assetFrom = current(saved.assetFrom)
+    const assetTo = current(saved.assetTo)
 
     const inMode = (asset?: Asset) => !!asset && isAssetInMode(asset, isPrivateTab)
     // Defaults before "any asset", so a fallback clashing with `other` doesn't land on the list's first entry.
@@ -97,8 +105,8 @@ export const Swap = () => {
     const keepTo = inMode(assetTo) && assetTo?.identifier !== nextFrom?.identifier
     const nextTo = isPrivateSend ? nextFrom : keepTo ? assetTo : replacement(urlBuyAsset(assets)?.identifier ?? DEFAULT_BUY, nextFrom)
 
-    if (nextFrom && nextFrom !== assetFrom) setAssetFrom(nextFrom)
-    if (nextTo && nextTo !== assetTo) setAssetTo(nextTo)
+    if (nextFrom && nextFrom !== saved.assetFrom) setAssetFrom(nextFrom)
+    if (nextTo && nextTo !== saved.assetTo) setAssetTo(nextTo)
     // Also reruns on pair changes: a saved same-asset pair rehydrates after the first run.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isPrivateTab, isPrivateSend, assets, pairKey])

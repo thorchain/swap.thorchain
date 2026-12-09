@@ -73,10 +73,15 @@ export const useAssets = (): { assets?: Asset[]; geckoMap?: Record<string, strin
         const isSecured = isSecuredAssetIdentifier(token.identifier)
         const isTrade = !isSecured && token.identifier.includes('~')
 
-        // The token list API returns TRON identifiers with the address segment uppercased
-        // (e.g. TRON.USDT-TR7NHQJEKQ...), but Tron base58 addresses are case-sensitive and
-        // tronWeb rejects them as invalid. Rebuild the identifier from the canonical address.
-        const identifier = token.chain === Chain.Tron && token.address ? `${token.chain}.${token.ticker}-${token.address}` : token.identifier
+        // The token list API returns TRON and Solana identifiers with the address segment uppercased
+        // (e.g. TRON.USDT-TR7NHQJEKQ..., SOL.USDT-ES9VMFRZ...), but base58 addresses are case-sensitive:
+        // tronWeb rejects them as invalid, and the SDK finds no Solana token for an uppercased mint (so
+        // falls back to 9 decimals) and the toolbox's PublicKey throws "Non-base58 character" on its O and
+        // I, or decodes a mint without them to another key. Rebuild the identifier from the canonical address.
+        const identifier =
+          (token.chain === Chain.Tron || token.chain === Chain.Solana) && token.address
+            ? `${token.chain}.${token.ticker}-${token.address}`
+            : token.identifier
 
         const key = `${token.chain}-${token.identifier}`.toLowerCase()
 
