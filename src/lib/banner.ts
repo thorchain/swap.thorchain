@@ -57,6 +57,15 @@ export function normalizeBanner(value: unknown): Banner {
 // back from the dead on a deploy long after it was taken down.
 export const FALLBACK_BANNER: Banner = normalizeBanner(null)
 
+// The admin publishes `icon` as a path on ITS host (`<BANNER_API_URL>/icon?v=<hash>`),
+// which a visitor's browser would resolve against this origin and miss. Only the
+// hash crosses over: the file is served by /api/banner/icon, this app's own proxy.
+export const proxiedIcon = (icon: string): string => {
+  if (!icon) return ''
+  const version = new URL(icon, 'http://banner.invalid').searchParams.get('v') ?? ''
+  return version ? `/api/banner/icon?v=${encodeURIComponent(version)}` : '/api/banner/icon'
+}
+
 // An icon is either a file in this app's /public or the admin's upload, proxied
 // through our own /api/banner/icon. Both are same-origin paths — the value comes
 // over the network, so anything else (another host, a javascript: URL) is dropped.

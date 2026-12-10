@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { BANNER_API_URL, FALLBACK_BANNER, normalizeBanner, type Banner } from '@/lib/banner'
+import { BANNER_API_URL, FALLBACK_BANNER, normalizeBanner, proxiedIcon, type Banner } from '@/lib/banner'
 
 // Proxies the affiliate admin's published banner. Serving it from our own origin
 // keeps every visitor's poll on this app — the admin sees a couple of requests a
@@ -19,7 +19,8 @@ export async function GET() {
     const res = await fetch(BANNER_API_URL, { cache: 'no-store', signal: AbortSignal.timeout(5000) })
     if (!res.ok) throw new Error(`banner api ${res.status}`)
 
-    const banner = normalizeBanner(await res.json())
+    const upstream = normalizeBanner(await res.json())
+    const banner = { ...upstream, icon: proxiedIcon(upstream.icon) }
     cached = { at: Date.now(), banner }
     return json(banner)
   } catch {

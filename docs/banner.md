@@ -34,9 +34,9 @@ admin to work on the banner.
 | Clickable text | Optional. Links the headline and text to the URL too. |
 | Icon           | Optional. Upload an image.                            |
 
-The icon (SVG, PNG, JPEG, WebP or GIF, under 512 KB) is stored beside the JSON in the admin and published at its `/api/banner/icon`, which this app
-proxies at the same path — so `icon` is always a path on our own origin, never another host, and the `?v=` on it is a hash of the bytes, making it
-cacheable forever. Publishing without choosing a file keeps the icon already in place; "Remove the icon" clears it.
+The icon (SVG, PNG, JPEG, WebP or GIF, under 512 KB) is stored beside the JSON in the admin and published at `<BANNER_API_URL>/icon?v=<hash>`, a path
+on the affiliate host. This app's `/api/banner` rewrites `icon` to its own `/api/banner/icon?v=<hash>`, which proxies the file — so the browser never
+leaves our origin for it, and the `?v=`, a hash of the bytes, makes it cacheable forever. Publishing without choosing a file keeps the icon already in place; "Remove the icon" clears it.
 
 ## Languages
 
