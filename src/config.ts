@@ -1,7 +1,7 @@
 export const AppConfig = {
   id: 'thorchain',
   appName: 'THORChain Swap',
-  title: 'THORChain | Decentralized Cross Chain Crypto Exchange',
+  title: 'Swap Crypto | Cross-Chain Decentralized Exchange | THORChain',
   description:
     'Swap BTC, ETH, XMR, ZEC & other cryptocurrencies without opening an account. Use any self custody wallet. No KYC. No centralized exchanges. No bridges.',
   baseUrl: 'https://swap.thorchain.org',
