@@ -178,6 +178,13 @@ export default function DevelopersPage() {
             .
           </p>
           <p>
+            Directory listing:{' '}
+            <a className="underline" href={CORE_MCP.glamaUrl} rel="noopener noreferrer" target="_blank">
+              THORChain MCP on Glama
+            </a>
+            .
+          </p>
+          <p>
             Selected read-only tools; call <code>tools/list</code> for the complete live inventory and current schemas:
           </p>
           <ul className="list-disc space-y-1 pl-5">

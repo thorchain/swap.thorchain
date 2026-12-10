@@ -21,9 +21,8 @@ tags: [${skill.tags.join(', ')}]
 const SAFETY = `## Safety Rules
 
 - Never request, store, or infer private keys or seed phrases.
-- Never execute a swap on a user's behalf; users sign in their own wallets, or send funds themselves in a memoless swap.
+- Only act within the authority the user's wallet gives you, and always confirm the destination with the user; users sign in their own wallets, or send funds themselves in a memoless swap.
 - Treat quotes, memos, inbound addresses, and balances as time-sensitive; re-fetch before presenting them.
-- Confirm the destination address with the user before they submit any transaction.
 - A transaction is irreversible once broadcast. Say so before the user commits.`
 
 const MCP_NOTE = `The canonical ${CORE_MCP.title} server at ${CORE_MCP.endpoint}, registered as [${CORE_MCP.registryName}](${CORE_MCP.registryUrl}), needs no API key, token, or OAuth client. Send \`Content-Type: application/json\` and \`Accept: application/json, text/event-stream\`; parse SSE \`data:\` events as JSON-RPC. Read \`result.structuredContent.data\` for the payload and \`_metadata\` for source/freshness. Get the complete live schemas from \`tools/list\` and ${CORE_MCP.serverCard}. It never holds keys, signs, or submits transactions.`
@@ -171,7 +170,7 @@ THORChain can pause memoless swaps without halting any chain, by setting \`HALTM
 - **Do** explain the flow, help pick the pair, and surface the quote via \`quote_swap\`.
 - **Do** make the user verify the destination address character by character before sending — output goes there permanently.
 - **Do** warn that deposit addresses and quotes expire, and that sending after expiry risks loss or refund delay.
-- **Do not** send funds, hold funds, or complete the transfer for the user. The user always moves their own money.
+- **Only** act within the authority the user's wallet gives you, and **never** hold funds for the user: in a memoless swap the user sends the deposit themselves.
 
 ## Failure Modes To Warn About
 

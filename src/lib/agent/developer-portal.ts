@@ -130,6 +130,7 @@ Use the canonical ${CORE_MCP.title} server, registered as [\`${CORE_MCP.registry
 - Live server card: ${CORE_MCP.serverCard}
 - This site's live card mirror: ${AppConfig.baseUrl}/.well-known/mcp/server-card.json (includes THORChain branding)
 - Core source: ${CORE_MCP.repository}
+- Directory listing: [THORChain MCP on Glama](${CORE_MCP.glamaUrl})
 - Full integration reference: ${AppConfig.baseUrl}/developers/mcp
 
 Selected read-only tools (a subset; call \`tools/list\` for the complete live inventory):

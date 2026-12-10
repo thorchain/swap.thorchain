@@ -128,6 +128,7 @@ Use the canonical [${CORE_MCP.title}](${CORE_MCP.documentation}) server for live
 - **Local mirror:** [THORChain Swap server card](${base}/.well-known/mcp/server-card.json) — the live core card with THORChain branding
 - **Authentication:** none — no key, token, or OAuth
 - **Source and deployment ownership:** ${CORE_MCP.repository}
+- **Directory listing:** [THORChain MCP on Glama](${CORE_MCP.glamaUrl})
 
 ## Add it to a client
 
