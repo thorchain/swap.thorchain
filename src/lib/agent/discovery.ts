@@ -265,9 +265,17 @@ Hand users a prefilled swap URL:
 \`\`\`
 ${AppConfig.baseUrl}/sell-BTC-buy-ETH
 ${AppConfig.baseUrl}/sell-BTC.BTC-buy-ETH.USDC
+${AppConfig.baseUrl}/sell-BTC-buy-ETH?amount=0.5&destination=<the user's ETH address>
 \`\`\`
 
 The path pattern is \`/sell-<asset>-buy-<asset>\`. Native gas assets may use just the ticker; tokens use \`CHAIN.TICKER\` (the full identifier with the contract-address suffix is also accepted).
+
+Optional query parameters:
+
+- \`amount\` — the sell amount in human units of the sell asset (\`0.5\` = 0.5 BTC), NOT 1e8 base units. It fills the sell field and is quoted like a typed amount. A plain positive decimal with no exponent and no more decimal places than the asset has; anything else is ignored.
+- \`destination\` — the receiving address, prefilled only. Unless it is one of the user's connected wallets, the user sees a warning to check it; nothing is sent until they review it and sign.
+
+Both apply only when the link names two different assets that the site can swap together; a link naming an asset the site does not list, or a pair it cannot swap, shows an error instead. They are removed from the address bar once read. \`${AppConfig.baseUrl}/widget?from=<asset>&to=<asset>\` accepts the same two parameters.
 
 ## Asset Notation and Amounts
 

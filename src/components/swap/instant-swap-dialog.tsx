@@ -16,6 +16,7 @@ import { commitRoute, QuoteChangedError } from '@/lib/aggregator'
 import { useAssetFrom, useAssetTo } from '@/hooks/use-swap'
 import { isHoudiniProvider, needsExchangeAcknowledgement, providerLabel, resolvePriceImpact } from '@/lib/swap-helpers'
 import { generateId } from '@/lib/utils'
+import { useSetDestinationPrefill } from '@/store/destination-prefill-store'
 import { useSetTransaction } from '@/store/transaction-store'
 
 interface InstantSwapDialogProps {
@@ -42,6 +43,7 @@ export const InstantSwapDialog = ({ provider, isOpen, onOpenChange }: InstantSwa
   const assetFrom = useAssetFrom()
   const assetTo = useAssetTo()
   const setTransaction = useSetTransaction()
+  const setDestinationPrefill = useSetDestinationPrefill()
   const { rateFrom, rateTo } = useSwapRates()
 
   const [quote, setQuote] = useState<QuoteResponseRoute | undefined>(undefined)
@@ -92,6 +94,9 @@ export const InstantSwapDialog = ({ provider, isOpen, onOpenChange }: InstantSwa
       providerSwapId: quote.meta?.houdini?.houdiniId,
       ...houdiniTxRates(quote)
     })
+
+    // The deposit is under way: a link's destination was for this swap, not the next one.
+    setDestinationPrefill(undefined)
   }
 
   const onConfirm = () => {

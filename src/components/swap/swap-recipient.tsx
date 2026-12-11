@@ -27,6 +27,7 @@ import { useQuote } from '@/hooks/use-quote'
 import { getPreview, resolveSlippage, toWireProvider } from '@/lib/aggregator'
 import { resolveQuoteError } from '@/lib/errors'
 import { prepareQuoteForLimitSwap } from '@/lib/memo-helpers'
+import { destinationNotice, isSameAddress } from '@/lib/swap-link'
 import {
   isDepositOnlyPrivateSell,
   isHoudiniProvider,
@@ -38,6 +39,7 @@ import {
 import { cn, truncate } from '@/lib/utils'
 import { zcashRuleAllows } from '@/lib/zcash'
 import { useIsLimitSwapPaused, useLimitSwapMaxAge } from '@/hooks/use-mimir'
+import { useDestinationPrefill, useSetDestinationPrefill } from '@/store/destination-prefill-store'
 import { useIsLimitSwap, useLimitSwapBuyAmount, useLimitSwapExpiry } from '@/store/limit-swap-store'
 import { useReplacementOrder } from '@/store/replacement-order-store'
 import { WalletAccount } from '@/store/wallets-store'
@@ -73,12 +75,20 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
 
   // A replacement for a cancelled limit order keeps the destination the original order paid out to.
   const replacementOrder = useReplacementOrder()
-  const [destinationAddress, setDestinationAddress] = useState<string>(() => replacementOrder?.destination ?? '')
+  // Otherwise a swap link's `destination=` is offered, for the buy asset the link named.
+  const destinationPrefill = useDestinationPrefill()
+  const setDestinationPrefill = useSetDestinationPrefill()
+  const linkDestination = destinationPrefill?.buyAsset === assetTo?.identifier ? destinationPrefill?.destination : undefined
+  const [destinationAddress, setDestinationAddress] = useState<string>(() => replacementOrder?.destination ?? linkDestination ?? '')
+  // The field still holds the link's address (or the address its THORName resolved to): the user has not changed it.
+  const [destinationFromLink, setDestinationFromLink] = useState(() => !replacementOrder?.destination && !!linkDestination)
   const [refundAddress, setRefundAddress] = useState<string>('')
   const [destinationMemo, setDestinationMemo] = useState('')
   const [refundAsked, setRefundAsked] = useState(false)
   const [warningChecked, setWarningChecked] = useState(false)
   const [warningCheckedLTC, setWarningCheckedLTC] = useState(false)
+  // A link's address must be confirmed before the swap can go on: the notice alone is easy to miss.
+  const [linkAddressChecked, setLinkAddressChecked] = useState(false)
   // Read-only on mobile until touched: focus gets moved into the field (e.g. by ticking the warning) and raises the keyboard.
   const [editingField, setEditingField] = useState<'refund' | 'destination'>()
 
@@ -127,6 +137,25 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
   const destinationCode = useAddressCode(destinationAddress, assetTo.chain, destinationCheck.isValid && !destinationName.isResolving)
   const isDelegatedDestination = !isHoudini && destinationCode.isDelegated
   const isUnsupportedDestination = isDelegatedDestination || destinationCode.isContract
+
+  // An address that is none of the user's connected wallets gets a warning - most of all one a link put there,
+  // which is how a phishing link would hand over someone else's address. It never blocks: sending to a friend is fine.
+  const ownershipNotice = destinationNotice({
+    address: destinationAddress,
+    chain: assetTo.chain,
+    isValid: destinationCheck.isValid,
+    isBusy: destinationCheck.isChecking || destinationName.isResolving || destinationCode.isChecking,
+    hasBlockingNotice: isTaprootDestination || isUnsupportedDestination,
+    fromLink: destinationFromLink,
+    accounts
+  })
+
+  // Any change the user makes replaces the link's address with their own choice.
+  const editDestinationAddress = (address: string) => {
+    setDestinationAddress(address)
+    setDestinationFromLink(false)
+    if (destinationPrefill) setDestinationPrefill(undefined)
+  }
 
   useEffect(() => {
     if (destinationName.address) setDestinationAddress(destinationName.address)
@@ -220,7 +249,7 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
     resolving: boolean,
     options: WalletAccount[] = []
   ) => {
-    const currentOption = options.find(a => a.address.toLowerCase() === address.toLowerCase())
+    const currentOption = options.find(a => isSameAddress(a.address, address, asset.chain))
     // Nothing is wrong with a field that is still being checked or resolved.
     const isInvalid = check.isInvalid && !resolving
     const busy = check.isChecking || resolving
@@ -288,7 +317,7 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
                     size="small"
                     className="rounded-xl"
                     icon={<WalletIcon walletKey={account.provider.toLowerCase()} alt={account.provider} width={24} height={24} />}
-                    onClick={() => setDestinationAddress(account.address)}
+                    onClick={() => setAddress(account.address)}
                   />
                 </Tooltip>
               ))}
@@ -319,7 +348,9 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
       size="large"
       className="w-full"
       onClick={fetchQuote}
-      disabled={!buttonEnabled || (!isHoudini && !warningChecked) || (isLTC && !warningCheckedLTC)}
+      disabled={
+        !buttonEnabled || (!isHoudini && !warningChecked) || (isLTC && !warningCheckedLTC) || (ownershipNotice === 'fromLink' && !linkAddressChecked)
+      }
     >
       {quoting && <LoaderCircle size={20} className="animate-spin" />}
       <span>{quoting ? t('recipient.preparingSwap') : t('recipient.next')}</span>
@@ -349,7 +380,7 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
                   'destination',
                   assetTo,
                   destinationAddress,
-                  setDestinationAddress,
+                  editDestinationAddress,
                   destinationCheck,
                   destinationName.isResolving || destinationCode.isChecking,
                   options
@@ -357,6 +388,11 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
                 {isTaprootDestination && <div className="text-lucian text-xs font-semibold">{t('recipient.taprootNotSupported')}</div>}
                 {isDelegatedDestination && <div className="text-lucian text-xs font-semibold">{t('recipient.delegatedNotSupported')}</div>}
                 {destinationCode.isContract && <div className="text-lucian text-xs font-semibold">{t('recipient.contractNotSupported')}</div>}
+                {ownershipNotice && (
+                  <div className="text-jacob text-xs font-semibold">
+                    {ownershipNotice === 'fromLink' ? t('recipient.destinationFromLink') : t('recipient.destinationNotConnected')}
+                  </div>
+                )}
               </div>
 
               {/* One field for a destination tag, memo or comment, whatever the chain calls it - as Houdini's own app does. */}
@@ -377,6 +413,10 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
                 </div>
               )}
             </div>
+
+            {ownershipNotice === 'fromLink' && (
+              <SwapAddressWarning checked={linkAddressChecked} onCheckedChange={setLinkAddressChecked} text={t('warning.linkAddress')} />
+            )}
 
             {!isHoudini && (
               <SwapAddressWarning

@@ -20,6 +20,7 @@ import { readableError } from '@/lib/errors'
 import { executeRoute } from '@/lib/execute-route'
 import { isHoudiniProvider, needsExchangeAcknowledgement, providerLabel, resolvePriceImpact } from '@/lib/swap-helpers'
 import { generateId } from '@/lib/utils'
+import { useSetDestinationPrefill } from '@/store/destination-prefill-store'
 import { useIsLimitSwap, useLimitSwapBuyAmount } from '@/store/limit-swap-store'
 import { useReplacementOrderStore, useSetReplacementOrder } from '@/store/replacement-order-store'
 import { useSetTransaction } from '@/store/transaction-store'
@@ -40,6 +41,7 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
   const [submitting, setSubmitting] = useState(false)
   const setTransaction = useSetTransaction()
   const setReplacementOrder = useSetReplacementOrder()
+  const setDestinationPrefill = useSetDestinationPrefill()
   const isLimitSwap = useIsLimitSwap()
   const limitSwapBuyAmount = useLimitSwapBuyAmount()
   const { rateFrom, rateTo } = useSwapRates()
@@ -115,6 +117,8 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
         refetchBalance()
         // A parked replacement for a cancelled limit order has now been placed.
         setReplacementOrder(undefined)
+        // So has the swap a link's destination was for; the next one starts from an empty field.
+        setDestinationPrefill(undefined)
 
         onOpenChange(false)
       })
