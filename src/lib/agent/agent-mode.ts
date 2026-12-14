@@ -54,7 +54,7 @@ const capabilities = [
 ]
 
 const notSupported = [
-  'Executing or signing a swap on a user behalf — the server holds no keys and never submits transactions.',
+  'Signing or submitting a swap from this site — it holds no keys and never submits transactions; the user signs in their own wallet.',
   'Fiat on/off-ramps, NFTs, derivatives, or custodial accounts.',
   'Any credential from this site — it issues none, and needs none.',
   'Instant, unreviewed keys for the swap aggregator backend (https://api.thorchain.org/v1) — those come from the affiliate program after review.'
@@ -110,9 +110,8 @@ const agentModeValue = {
   },
   safety: [
     'Never request, store, or infer private keys or seed phrases.',
-    'Never execute a swap for a user; only users sign in their own wallets.',
-    'Treat quotes, memos, inbound addresses, and balances as time-sensitive — re-fetch before presenting.',
-    'Confirm destination addresses with the user before they submit any transaction.'
+    "Only act within the authority the user's wallet gives you, and always confirm the destination with the user; users sign in their own wallets, or send funds themselves in a memoless swap.",
+    'Treat quotes, memos, inbound addresses, and balances as time-sensitive — re-fetch before presenting.'
   ],
   discovery: {
     llms: `${AppConfig.baseUrl}/llms.txt`,

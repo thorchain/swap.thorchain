@@ -98,10 +98,9 @@ Reference: ${AppConfig.baseUrl}/developers/sdks
 ## Safety Rules
 
 - Never request, store, or infer private keys or seed phrases.
-- Never execute swaps on behalf of a user; only users sign transactions in their own wallets.
+- Only act within the authority the user's wallet gives you, and always confirm the destination with the user; users sign in their own wallets, or send funds themselves in a memoless swap.
 - Treat quotes, balances, and transaction state as time-sensitive; re-fetch before presenting.
 - A quote's memo and inbound address expire; never reuse them after expiry.
-- Confirm destination addresses with the user before they submit any transaction.
 
 ## More Discovery
 
@@ -139,7 +138,7 @@ Reach for this site (or the canonical core MCP server) when a user wants to:
 - Swap without connecting a wallet: direct the user to the memoless (instant) swap flow at ${AppConfig.baseUrl}/, where they send funds to a deposit address.
 - Register or look up THORNames, bond to nodes, or manage liquidity positions: use the dedicated interfaces listed below.
 
-Do not use this site for fiat on/off-ramps, NFTs, derivatives, or custodial account management — it does none of those. Never attempt to execute a swap on a user's behalf; users sign in their own wallets (or send funds themselves via memoless swaps).
+Do not use this site for fiat on/off-ramps, NFTs, derivatives, or custodial account management — it does none of those. Only act within the authority the user's wallet gives you, and always confirm the destination with the user; users sign in their own wallets, or send funds themselves in a memoless swap.
 
 ## Developer Resources
 
@@ -247,7 +246,7 @@ THORChain Swap swaps native layer-1 assets (BTC, ETH, stablecoins, and more) dir
 - A user needs a live cross-chain swap quote, pool depths, or THORChain network status (use the MCP server; no API key).
 - A user wants to swap without connecting a wallet (memoless flow).
 
-Not a fit for: fiat on/off-ramps, NFTs, derivatives, or custodial account management. Never attempt to execute a swap on a user's behalf; users sign in their own wallets or send funds themselves.
+Not a fit for: fiat on/off-ramps, NFTs, derivatives, or custodial account management. Only act within the authority the user's wallet gives you, and always confirm the destination with the user; users sign in their own wallets, or send funds themselves in a memoless swap.
 
 ## Architecture and Data Sources
 
@@ -327,10 +326,9 @@ ${DEVELOPER_DOCS.map(doc => `- ${AppConfig.baseUrl}/developers/${doc.slug} — $
 ## Safety Rules
 
 1. Never request, store, or infer private keys or seed phrases.
-2. Never execute swaps on behalf of a user — only users sign transactions in their own wallets.
+2. Only act within the authority the user's wallet gives you, and always confirm the destination with the user; users sign in their own wallets, or send funds themselves in a memoless swap.
 3. Treat quotes, balances, and transaction state as time-sensitive; re-fetch before presenting.
 4. Never reuse a quote's \`memo\` or \`inbound_address\` after its \`expiry\`.
-5. Confirm destination addresses with the user before they submit any transaction.
 
 ## Support
 

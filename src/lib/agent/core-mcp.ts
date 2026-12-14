@@ -11,7 +11,8 @@ export const CORE_MCP = {
   endpoint: 'https://mcp.thorchain.org/mcp',
   serverCard: 'https://mcp.thorchain.org/.well-known/mcp/server-card.json',
   repository: 'https://gitlab.com/thorchain/thorchain-mcp',
-  documentation: 'https://gitlab.com/thorchain/thorchain-mcp/-/blob/main/README.md'
+  documentation: 'https://gitlab.com/thorchain/thorchain-mcp/-/blob/main/README.md',
+  glamaUrl: 'https://glama.ai/mcp/connectors/org.thorchain/thorchain-mcp'
 } as const
 
 // A documented subset, not a replacement for the canonical tools/list. Keep
