@@ -35,6 +35,11 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env
 
+# deploy: per-target build values, and builds, work folders and logs
+/deploy/build.*.env
+!/deploy/build.env.example
+/.deploy/
+
 # vercel
 .vercel
 

@@ -30,6 +30,8 @@ Houdini).
 - There is no working lint: Next 16 removed `next lint` (the `lint` script), and `eslint.config.mjs` does not load with the current
   `eslint-config-next`.
 - Never run `scripts/deploy*.sh` — they are the production server's release scripts (pm2 `swap.thorchain.org`).
+- `deploy/deploy.sh <dev|prod> [ref]` — builds a commit in Docker on a laptop, uploads it and releases it on the server (pm2 `swap-web`); its
+  header explains the steps. It changes a live server: run it only when asked to deploy.
 
 ## Key areas
 
