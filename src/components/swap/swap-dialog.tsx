@@ -100,6 +100,7 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
           amountTo: new USwapNumber(quote.expectedBuyAmount).toSignificant(),
           addressFrom: quote.sourceAddress,
           addressTo: quote.destinationAddress || '',
+          addressRefund: quote.refundAddress,
           addressDeposit: committed.inboundAddress,
           status: 'pending',
           limitSwapMemo: isLimitSwap ? quote.memo : undefined,

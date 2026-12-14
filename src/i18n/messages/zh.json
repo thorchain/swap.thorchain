@@ -656,15 +656,22 @@
     "destinationAddress": "目标地址",
     "remaining": "剩余{time}",
     "sentTo": "至 {address}",
-    "actionRequired": "您的资金已到达 {provider}，但兑换不会自动完成。请联系 {provider} 以放行或退还资金；对方处理后，此处的状态会随即更新。",
-    "pauseReason": {
-      "aml": "提供者的合规审查正在扣留这笔存入",
-      "kyc_required": "提供者要求在付款前完成身份验证",
-      "frozen": "提供者已冻结此订单以待审查",
-      "overdue_with_funds": "存入在订单时限结束后才到达",
-      "provider_error": "提供者在收到存入后发生错误",
-      "manual_review": "提供者正在人工审查此兑换",
-      "other": "提供者正在扣留此兑换"
+    "swapStopped": "提供者已中止兑换",
+    "swapStoppedDescription": "您的存入已收到，但提供者未能完成兑换。请在下方申请退款以取回您的资金。",
+    "requestRefund": "申请退款",
+    "refund": {
+      "description": "提供者需要您的兑换详情才能处理退款。联系提供者时会自动附上这些信息。",
+      "provider": "提供者",
+      "swapId": "兑换 ID",
+      "amount": "金额",
+      "refundAddress": "退款地址",
+      "email": "电子邮件",
+      "website": "网站",
+      "copyDetails": "复制详情",
+      "detailsCopied": "兑换详情已复制",
+      "pasteDetails": "兑换详情已复制。请将其粘贴到发给提供者的消息中。",
+      "copyFailed": "无法复制兑换详情",
+      "noContacts": "{provider} 尚未公布客服联系方式。请复制详情，并通过其官方网站联系客服。"
     },
     "status": {
       "not_started": "等待存款",

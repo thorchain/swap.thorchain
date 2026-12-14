@@ -656,15 +656,22 @@
     "destinationAddress": "받는 주소",
     "remaining": "{time} 남음",
     "sentTo": "받는 주소: {address}",
-    "actionRequired": "자금이 {provider}에 도착했지만 스왑이 자동으로 완료되지는 않습니다. 자금 지급 또는 환불을 위해 {provider}에 문의하세요. 처리가 끝나면 여기 상태가 업데이트됩니다.",
-    "pauseReason": {
-      "aml": "공급자의 컴플라이언스 심사로 이 입금이 보류 중입니다",
-      "kyc_required": "공급자가 지급 전에 본인 인증을 요구합니다",
-      "frozen": "공급자가 검토를 위해 이 주문을 동결했습니다",
-      "overdue_with_funds": "주문 유효 기간이 끝난 뒤 입금이 도착했습니다",
-      "provider_error": "입금을 받은 뒤 공급자 측에서 오류가 발생했습니다",
-      "manual_review": "공급자가 이 스왑을 수동으로 검토하고 있습니다",
-      "other": "공급자가 이 스왑을 보류하고 있습니다"
+    "swapStopped": "공급자가 스왑을 중단했습니다",
+    "swapStoppedDescription": "입금은 확인되었지만 공급자가 스왑을 완료하지 못했습니다. 자금을 돌려받으려면 아래에서 환불을 요청하세요.",
+    "requestRefund": "환불 요청",
+    "refund": {
+      "description": "환불을 처리하려면 공급자에게 스왑 세부 정보가 필요합니다. 공급자에게 문의할 때 함께 포함됩니다.",
+      "provider": "공급자",
+      "swapId": "스왑 ID",
+      "amount": "금액",
+      "refundAddress": "환불 주소",
+      "email": "이메일",
+      "website": "웹사이트",
+      "copyDetails": "세부 정보 복사",
+      "detailsCopied": "스왑 세부 정보가 복사되었습니다",
+      "pasteDetails": "스왑 세부 정보가 복사되었습니다. 공급자에게 보내는 메시지에 붙여넣으세요.",
+      "copyFailed": "스왑 세부 정보를 복사하지 못했습니다",
+      "noContacts": "{provider}에서 지원 연락처를 공개하지 않았습니다. 세부 정보를 복사한 뒤 공식 웹사이트를 통해 지원팀에 문의하세요."
     },
     "status": {
       "not_started": "입금 대기 중",

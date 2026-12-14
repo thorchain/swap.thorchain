@@ -83,6 +83,7 @@ export const InstantSwapDialog = ({ provider, isOpen, onOpenChange }: InstantSwa
       amountFrom: value,
       amountTo: new USwapNumber(quote.expectedBuyAmount).toSignificant(),
       addressTo: quote.destinationAddress || '',
+      addressRefund: quote.refundAddress,
       addressDeposit: address,
       status: 'not_started',
       depositChannel: true,

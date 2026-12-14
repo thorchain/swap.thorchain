@@ -656,15 +656,22 @@
     "destinationAddress": "Hedef Adres",
     "remaining": "{time} kaldı",
     "sentTo": "Alıcı: {address}",
-    "actionRequired": "Fonlarınız {provider} tarafına ulaştı, ancak takas kendiliğinden tamamlanmayacak. Fonların serbest bırakılması veya iade edilmesi için {provider} ile iletişime geçin; bunu yaptıklarında buradaki durum güncellenir.",
-    "pauseReason": {
-      "aml": "Sağlayıcının uyumluluk kontrolü bu yatırmayı bekletiyor",
-      "kyc_required": "Sağlayıcı ödeme yapmadan önce kimlik doğrulaması istiyor",
-      "frozen": "Sağlayıcı bu emri inceleme tamamlanana kadar dondurdu",
-      "overdue_with_funds": "Yatırma, emrin süresi dolduktan sonra ulaştı",
-      "provider_error": "Sağlayıcı yatırmayı aldıktan sonra bir hatayla karşılaştı",
-      "manual_review": "Sağlayıcı bu takası manuel olarak inceliyor",
-      "other": "Sağlayıcı bu takası bekletiyor"
+    "swapStopped": "Takas sağlayıcı tarafından durduruldu",
+    "swapStoppedDescription": "Yatırmanız alındı, ancak sağlayıcı takası tamamlayamadı. Fonlarınızı geri almak için aşağıdan iade talep edin.",
+    "requestRefund": "İade Talep Et",
+    "refund": {
+      "description": "Sağlayıcının iade işlemini yapabilmesi için takas bilgilerinize ihtiyacı var. Sağlayıcıyla iletişime geçtiğinizde bu bilgiler eklenecek.",
+      "provider": "Sağlayıcı",
+      "swapId": "Takas ID",
+      "amount": "Tutar",
+      "refundAddress": "İade adresi",
+      "email": "E-posta",
+      "website": "Web sitesi",
+      "copyDetails": "Bilgileri Kopyala",
+      "detailsCopied": "Takas bilgileri kopyalandı",
+      "pasteDetails": "Takas bilgileri kopyalandı. Bunları sağlayıcıya göndereceğiniz mesaja yapıştırın.",
+      "copyFailed": "Takas bilgileri kopyalanamadı",
+      "noContacts": "{provider} bir destek iletişim bilgisi yayınlamadı. Bilgileri kopyalayın ve resmi web sitesi üzerinden destek ekibine ulaşın."
     },
     "status": {
       "not_started": "Yatırma Bekleniyor",

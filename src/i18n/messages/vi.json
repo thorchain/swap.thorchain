@@ -656,15 +656,22 @@
     "destinationAddress": "Địa chỉ đích",
     "remaining": "Còn lại {time}",
     "sentTo": "Đến {address}",
-    "actionRequired": "Tiền của bạn đã đến {provider}, nhưng giao dịch hoán đổi sẽ không tự hoàn tất. Hãy liên hệ {provider} để được giải ngân hoặc hoàn tiền; trạng thái ở đây sẽ cập nhật khi họ xử lý xong.",
-    "pauseReason": {
-      "aml": "Khâu kiểm tra tuân thủ của nhà cung cấp đang giữ khoản nạp này",
-      "kyc_required": "Nhà cung cấp yêu cầu xác minh danh tính trước khi thanh toán",
-      "frozen": "Nhà cung cấp đã đóng băng lệnh này để chờ xem xét",
-      "overdue_with_funds": "Khoản nạp đến sau khi thời hạn của lệnh đã kết thúc",
-      "provider_error": "Nhà cung cấp gặp lỗi sau khi nhận khoản nạp",
-      "manual_review": "Nhà cung cấp đang xem xét thủ công giao dịch hoán đổi này",
-      "other": "Nhà cung cấp đang giữ giao dịch hoán đổi này"
+    "swapStopped": "Nhà cung cấp đã dừng giao dịch hoán đổi",
+    "swapStoppedDescription": "Khoản nạp của bạn đã được nhận, nhưng nhà cung cấp không thể hoàn tất giao dịch hoán đổi. Hãy yêu cầu hoàn tiền bên dưới để nhận lại tiền.",
+    "requestRefund": "Yêu cầu hoàn tiền",
+    "refund": {
+      "description": "Nhà cung cấp cần thông tin giao dịch hoán đổi của bạn để xử lý hoàn tiền. Thông tin này sẽ được đính kèm khi bạn liên hệ nhà cung cấp.",
+      "provider": "Nhà cung cấp",
+      "swapId": "Mã giao dịch hoán đổi",
+      "amount": "Số lượng",
+      "refundAddress": "Địa chỉ hoàn tiền",
+      "email": "Email",
+      "website": "Trang web",
+      "copyDetails": "Sao chép thông tin",
+      "detailsCopied": "Đã sao chép thông tin giao dịch hoán đổi",
+      "pasteDetails": "Đã sao chép thông tin giao dịch hoán đổi. Hãy dán vào tin nhắn bạn gửi cho nhà cung cấp.",
+      "copyFailed": "Không thể sao chép thông tin giao dịch hoán đổi",
+      "noContacts": "{provider} chưa công bố thông tin liên hệ hỗ trợ. Hãy sao chép thông tin và liên hệ bộ phận hỗ trợ qua trang web chính thức."
     },
     "status": {
       "not_started": "Đang chờ nạp tiền",

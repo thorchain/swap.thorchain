@@ -656,15 +656,22 @@
     "destinationAddress": "Indirizzo di destinazione",
     "remaining": "{time} rimanenti",
     "sentTo": "A {address}",
-    "actionRequired": "I tuoi fondi sono arrivati a {provider}, ma lo swap non si completerà da solo. Contatta {provider} per farli sbloccare o rimborsare; lo stato qui si aggiornerà non appena lo avranno fatto.",
-    "pauseReason": {
-      "aml": "Il controllo di conformità del provider sta trattenendo questo deposito",
-      "kyc_required": "Il provider richiede la verifica dell'identità prima di pagare",
-      "frozen": "Il provider ha congelato questo ordine in attesa di revisione",
-      "overdue_with_funds": "Il deposito è arrivato dopo la chiusura della finestra dell'ordine",
-      "provider_error": "Il provider ha riscontrato un errore dopo aver ricevuto il deposito",
-      "manual_review": "Il provider sta esaminando manualmente questo swap",
-      "other": "Il provider sta trattenendo questo swap"
+    "swapStopped": "Swap interrotto dal provider",
+    "swapStoppedDescription": "Il tuo deposito è stato ricevuto, ma il provider non è riuscito a completare lo swap. Richiedi un rimborso qui sotto per riavere i tuoi fondi.",
+    "requestRefund": "Richiedi rimborso",
+    "refund": {
+      "description": "Il provider ha bisogno dei dettagli del tuo swap per elaborare un rimborso. Verranno inclusi quando contatterai il provider.",
+      "provider": "Provider",
+      "swapId": "ID dello swap",
+      "amount": "Importo",
+      "refundAddress": "Indirizzo di rimborso",
+      "email": "Email",
+      "website": "Sito web",
+      "copyDetails": "Copia dettagli",
+      "detailsCopied": "Dettagli dello swap copiati",
+      "pasteDetails": "Dettagli dello swap copiati. Incollali nel tuo messaggio al provider.",
+      "copyFailed": "Impossibile copiare i dettagli dello swap",
+      "noContacts": "{provider} non ha pubblicato un contatto di assistenza. Copia i dettagli e contatta l'assistenza tramite il suo sito ufficiale."
     },
     "status": {
       "not_started": "Deposito in sospeso",

@@ -656,15 +656,22 @@
     "destinationAddress": "Adresse de destination",
     "remaining": "{time} restant",
     "sentTo": "Vers {address}",
-    "actionRequired": "Vos fonds sont arrivés chez {provider}, mais l'échange ne se terminera pas de lui-même. Contactez {provider} pour les débloquer ou les faire rembourser ; le statut sera mis à jour ici dès que ce sera fait.",
-    "pauseReason": {
-      "aml": "Le contrôle de conformité du fournisseur retient ce dépôt",
-      "kyc_required": "Le fournisseur demande une vérification d'identité avant de payer",
-      "frozen": "Le fournisseur a gelé cet ordre dans l'attente d'un examen",
-      "overdue_with_funds": "Le dépôt est arrivé après la fermeture de la fenêtre de l'ordre",
-      "provider_error": "Le fournisseur a rencontré une erreur après avoir reçu le dépôt",
-      "manual_review": "Le fournisseur examine cet échange manuellement",
-      "other": "Le fournisseur retient cet échange"
+    "swapStopped": "Échange interrompu par le fournisseur",
+    "swapStoppedDescription": "Votre dépôt a bien été reçu, mais le fournisseur n'a pas pu finaliser l'échange. Demandez un remboursement ci-dessous pour récupérer vos fonds.",
+    "requestRefund": "Demander un remboursement",
+    "refund": {
+      "description": "Le fournisseur a besoin des détails de votre échange pour traiter un remboursement. Ils seront inclus lorsque vous contacterez le fournisseur.",
+      "provider": "Fournisseur",
+      "swapId": "ID de l'échange",
+      "amount": "Montant",
+      "refundAddress": "Adresse de remboursement",
+      "email": "E-mail",
+      "website": "Site web",
+      "copyDetails": "Copier les détails",
+      "detailsCopied": "Détails de l'échange copiés",
+      "pasteDetails": "Détails de l'échange copiés. Collez-les dans votre message au fournisseur.",
+      "copyFailed": "Impossible de copier les détails de l'échange",
+      "noContacts": "{provider} n'a publié aucun contact d'assistance. Copiez les détails et contactez son assistance via son site officiel."
     },
     "status": {
       "not_started": "Dépôt en attente",

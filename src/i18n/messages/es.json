@@ -656,15 +656,22 @@
     "destinationAddress": "Dirección de destino",
     "remaining": "{time} restante",
     "sentTo": "A {address}",
-    "actionRequired": "Tus fondos llegaron a {provider}, pero el intercambio no se completará por sí solo. Contacta con {provider} para que los libere o los reembolse; el estado se actualizará aquí cuando lo haga.",
-    "pauseReason": {
-      "aml": "La verificación de cumplimiento del proveedor está reteniendo este depósito",
-      "kyc_required": "El proveedor solicita una verificación de identidad antes de pagar",
-      "frozen": "El proveedor ha congelado esta orden a la espera de una revisión",
-      "overdue_with_funds": "El depósito llegó después de que se cerrara el plazo de la orden",
-      "provider_error": "El proveedor tuvo un error tras recibir el depósito",
-      "manual_review": "El proveedor está revisando este intercambio manualmente",
-      "other": "El proveedor está reteniendo este intercambio"
+    "swapStopped": "Intercambio detenido por el proveedor",
+    "swapStoppedDescription": "Se recibió tu depósito, pero el proveedor no pudo completar el intercambio. Solicita un reembolso abajo para recuperar tus fondos.",
+    "requestRefund": "Solicitar reembolso",
+    "refund": {
+      "description": "El proveedor necesita los detalles de tu intercambio para procesar un reembolso. Se incluirán cuando contactes con el proveedor.",
+      "provider": "Proveedor",
+      "swapId": "ID del intercambio",
+      "amount": "Monto",
+      "refundAddress": "Dirección de reembolso",
+      "email": "Correo electrónico",
+      "website": "Sitio web",
+      "copyDetails": "Copiar detalles",
+      "detailsCopied": "Detalles del intercambio copiados",
+      "pasteDetails": "Detalles del intercambio copiados. Pégalos en tu mensaje al proveedor.",
+      "copyFailed": "No se pudieron copiar los detalles del intercambio",
+      "noContacts": "{provider} no ha publicado un contacto de soporte. Copia los detalles y contacta con su soporte a través de su sitio web oficial."
     },
     "status": {
       "not_started": "Depósito pendiente",

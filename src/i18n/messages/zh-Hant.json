@@ -656,15 +656,22 @@
     "destinationAddress": "目標地址",
     "remaining": "剩餘{time}",
     "sentTo": "至 {address}",
-    "actionRequired": "您的資金已到達 {provider}，但兌換不會自動完成。請聯絡 {provider} 以放行或退還資金；對方處理後，此處的狀態會隨即更新。",
-    "pauseReason": {
-      "aml": "提供者的合規審查正在扣留這筆存入款項",
-      "kyc_required": "提供者要求在付款前完成身分驗證",
-      "frozen": "提供者已凍結此訂單以待審查",
-      "overdue_with_funds": "存入款項在訂單時限結束後才到達",
-      "provider_error": "提供者在收到存入款項後發生錯誤",
-      "manual_review": "提供者正在人工審查此兌換",
-      "other": "提供者正在扣留此兌換"
+    "swapStopped": "提供者已中止兌換",
+    "swapStoppedDescription": "您的存入款項已收到，但提供者未能完成兌換。請在下方申請退款以取回您的資金。",
+    "requestRefund": "申請退款",
+    "refund": {
+      "description": "提供者需要您的兌換詳情才能處理退款。聯絡提供者時會自動附上這些資訊。",
+      "provider": "提供者",
+      "swapId": "兌換 ID",
+      "amount": "金額",
+      "refundAddress": "退款地址",
+      "email": "電子郵件",
+      "website": "網站",
+      "copyDetails": "複製詳情",
+      "detailsCopied": "兌換詳情已複製",
+      "pasteDetails": "兌換詳情已複製。請將其貼到傳給提供者的訊息中。",
+      "copyFailed": "無法複製兌換詳情",
+      "noContacts": "{provider} 尚未公布客服聯絡方式。請複製詳情，並透過其官方網站聯絡客服。"
     },
     "status": {
       "not_started": "等待存款",

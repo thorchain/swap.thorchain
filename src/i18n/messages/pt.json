@@ -656,15 +656,22 @@
     "destinationAddress": "Endereço de destino",
     "remaining": "{time} restante",
     "sentTo": "Para {address}",
-    "actionRequired": "Os seus fundos chegaram a {provider}, mas a troca não será concluída por si só. Contacte {provider} para os libertar ou reembolsar; o estado aqui é atualizado assim que o fizerem.",
-    "pauseReason": {
-      "aml": "A verificação de conformidade do provedor está a reter este depósito",
-      "kyc_required": "O provedor pede verificação de identidade antes de pagar",
-      "frozen": "O provedor congelou esta ordem enquanto aguarda revisão",
-      "overdue_with_funds": "O depósito chegou depois de o prazo da ordem ter terminado",
-      "provider_error": "O provedor teve um erro depois de receber o depósito",
-      "manual_review": "O provedor está a rever esta troca manualmente",
-      "other": "O provedor está a reter esta troca"
+    "swapStopped": "Troca interrompida pelo provedor",
+    "swapStoppedDescription": "O seu depósito foi recebido, mas o provedor não conseguiu concluir a troca. Peça um reembolso abaixo para recuperar os seus fundos.",
+    "requestRefund": "Pedir reembolso",
+    "refund": {
+      "description": "O provedor precisa dos detalhes da sua troca para processar um reembolso. Serão incluídos quando contactar o provedor.",
+      "provider": "Provedor",
+      "swapId": "ID da troca",
+      "amount": "Quantia",
+      "refundAddress": "Endereço de reembolso",
+      "email": "E-mail",
+      "website": "Site",
+      "copyDetails": "Copiar detalhes",
+      "detailsCopied": "Detalhes da troca copiados",
+      "pasteDetails": "Detalhes da troca copiados. Cole-os na sua mensagem para o provedor.",
+      "copyFailed": "Não foi possível copiar os detalhes da troca",
+      "noContacts": "{provider} não publicou um contacto de suporte. Copie os detalhes e contacte o suporte através do site oficial."
     },
     "status": {
       "not_started": "Depósito pendente",

@@ -656,15 +656,22 @@
     "destinationAddress": "Zieladresse",
     "remaining": "{time} verbleibend",
     "sentTo": "An {address}",
-    "actionRequired": "Deine Gelder sind bei {provider} angekommen, aber der Swap wird nicht von selbst abgeschlossen. Kontaktiere {provider}, um sie freizugeben oder erstatten zu lassen; der Status hier wird aktualisiert, sobald das geschehen ist.",
-    "pauseReason": {
-      "aml": "Die Compliance-Prüfung des Anbieters hält diese Einzahlung zurück",
-      "kyc_required": "Der Anbieter verlangt vor der Auszahlung eine Identitätsprüfung",
-      "frozen": "Der Anbieter hat diese Order bis zur Prüfung eingefroren",
-      "overdue_with_funds": "Die Einzahlung ging ein, nachdem das Zeitfenster der Order abgelaufen war",
-      "provider_error": "Beim Anbieter ist nach Eingang der Einzahlung ein Fehler aufgetreten",
-      "manual_review": "Der Anbieter prüft diesen Swap manuell",
-      "other": "Der Anbieter hält diesen Swap zurück"
+    "swapStopped": "Swap vom Anbieter gestoppt",
+    "swapStoppedDescription": "Deine Einzahlung ist eingegangen, aber der Anbieter konnte den Swap nicht abschließen. Fordere unten eine Rückerstattung an, um deine Gelder zurückzubekommen.",
+    "requestRefund": "Rückerstattung anfordern",
+    "refund": {
+      "description": "Der Anbieter benötigt deine Swap-Details, um eine Rückerstattung zu bearbeiten. Sie werden beigefügt, wenn du den Anbieter kontaktierst.",
+      "provider": "Anbieter",
+      "swapId": "Swap-ID",
+      "amount": "Betrag",
+      "refundAddress": "Rückerstattungsadresse",
+      "email": "E-Mail",
+      "website": "Website",
+      "copyDetails": "Details kopieren",
+      "detailsCopied": "Swap-Details kopiert",
+      "pasteDetails": "Swap-Details kopiert. Füge sie in deine Nachricht an den Anbieter ein.",
+      "copyFailed": "Swap-Details konnten nicht kopiert werden",
+      "noContacts": "{provider} hat keinen Support-Kontakt veröffentlicht. Kopiere die Details und wende dich über die offizielle Website an den Support."
     },
     "status": {
       "not_started": "Einzahlung ausstehend",

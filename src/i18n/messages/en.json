@@ -656,15 +656,22 @@
     "destinationAddress": "Destination Address",
     "remaining": "{time} remaining",
     "sentTo": "To {address}",
-    "actionRequired": "Your funds reached {provider}, but the swap will not complete on its own. Contact {provider} to release or refund them; the status here updates once they do.",
-    "pauseReason": {
-      "aml": "The provider's compliance check is holding this deposit",
-      "kyc_required": "The provider asks for identity verification before paying out",
-      "frozen": "The provider froze this order pending review",
-      "overdue_with_funds": "The deposit arrived after the order's window closed",
-      "provider_error": "The provider hit an error after receiving the deposit",
-      "manual_review": "The provider is reviewing this swap manually",
-      "other": "The provider is holding this swap"
+    "swapStopped": "Swap stopped by provider",
+    "swapStoppedDescription": "Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.",
+    "requestRefund": "Request Refund",
+    "refund": {
+      "description": "The provider needs your swap details to process a refund. They'll be included when you contact the provider.",
+      "provider": "Provider",
+      "swapId": "Swap ID",
+      "amount": "Amount",
+      "refundAddress": "Refund address",
+      "email": "Email",
+      "website": "Website",
+      "copyDetails": "Copy Details",
+      "detailsCopied": "Swap details copied",
+      "pasteDetails": "Swap details copied. Paste them into your message to the provider.",
+      "copyFailed": "Could not copy the swap details",
+      "noContacts": "{provider} has not published a support contact. Copy the details and reach its support through its official website."
     },
     "status": {
       "not_started": "Deposit Pending",

@@ -656,15 +656,22 @@
     "destinationAddress": "Destination Address",
     "remaining": "{time} remain",
     "sentTo": "To {address}",
-    "actionRequired": "Your money don reach {provider}, but di swap no go complete by itself. Contact {provider} make dem release am or refund am; di status for here go update once dem do am.",
-    "pauseReason": {
-      "aml": "Di provider's compliance check dey hold dis deposit",
-      "kyc_required": "Di provider dey ask for identity verification before dem pay",
-      "frozen": "Di provider don freeze dis order till dem review am",
-      "overdue_with_funds": "Di deposit land after di time for di order don close",
-      "provider_error": "Di provider get error after dem receive di deposit",
-      "manual_review": "Di provider dey review dis swap by hand",
-      "other": "Di provider dey hold dis swap"
+    "swapStopped": "Provider don stop di swap",
+    "swapStoppedDescription": "Dem don receive your deposit, but di provider no fit complete di swap. Request refund for down here make you fit get your money back.",
+    "requestRefund": "Request Refund",
+    "refund": {
+      "description": "Di provider need your swap details to process refund. We go add dem when you contact di provider.",
+      "provider": "Provider",
+      "swapId": "Swap ID",
+      "amount": "Amount",
+      "refundAddress": "Refund address",
+      "email": "Email",
+      "website": "Website",
+      "copyDetails": "Copy Details",
+      "detailsCopied": "We don copy di swap details",
+      "pasteDetails": "We don copy di swap details. Paste am inside your message to di provider.",
+      "copyFailed": "We no fit copy di swap details",
+      "noContacts": "{provider} never publish any support contact. Copy di details and reach dia support through dia official website."
     },
     "status": {
       "not_started": "Deposit Dey Pending",

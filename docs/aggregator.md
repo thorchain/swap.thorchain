@@ -81,5 +81,7 @@ no room for.
   asset's CoinGecko id (`getBlocksDecodedPrices`, the ids come with the catalog as `useAssets().geckoMap`), then the pools; with no route the pools
   come first and the market price fills the assets no pool has. DexScreener fills what is still missing.
 - Swaps are tracked by the commit's `uuid` (`Transaction.uuid`, `useSyncTransactions`); `action_required` is a status of its own that keeps polling,
-  shown in the history with the pause reason and the provider's contacts. A swap stored before `uuid` tracking has none and is followed on
+  shown in the history as "Swap stopped by provider" with a Request Refund dialog (`SwapRefundDialog`, built by `src/lib/refund-request.ts`): the swap's
+  details, ready to copy or sent as an email draft, and the provider's `contacts` from `GET /providers` - the same sheet the mobile wallets
+  show. A provider with no contacts on the server gets the details alone. A swap stored before `uuid` tracking has none and is followed on
   THORNode/Mayanode by its hash.

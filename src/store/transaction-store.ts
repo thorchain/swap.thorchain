@@ -33,6 +33,8 @@ interface BaseTransaction {
   amountTo: string
   addressFrom?: string
   addressTo: string
+  // Where the provider sends a refund, when the swap named one (a deposit paid from no wallet here has no `addressFrom`).
+  addressRefund?: string
   addressDeposit?: string
   status: TxStatus
   details?: any

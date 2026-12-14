@@ -656,15 +656,22 @@
     "destinationAddress": "Alamat tujuan",
     "remaining": "{time} tersisa",
     "sentTo": "Ke {address}",
-    "actionRequired": "Dana Anda sudah sampai di {provider}, tetapi swap tidak akan selesai dengan sendirinya. Hubungi {provider} untuk melepaskan atau mengembalikan dana; status di sini akan diperbarui setelah mereka melakukannya.",
-    "pauseReason": {
-      "aml": "Pemeriksaan kepatuhan penyedia menahan deposit ini",
-      "kyc_required": "Penyedia meminta verifikasi identitas sebelum membayar",
-      "frozen": "Penyedia membekukan order ini sambil menunggu peninjauan",
-      "overdue_with_funds": "Deposit tiba setelah batas waktu order berakhir",
-      "provider_error": "Penyedia mengalami kesalahan setelah menerima deposit",
-      "manual_review": "Penyedia sedang meninjau swap ini secara manual",
-      "other": "Penyedia menahan swap ini"
+    "swapStopped": "Swap dihentikan oleh penyedia",
+    "swapStoppedDescription": "Deposit Anda sudah diterima, tetapi penyedia tidak dapat menyelesaikan swap. Ajukan pengembalian dana di bawah untuk mendapatkan kembali dana Anda.",
+    "requestRefund": "Ajukan Pengembalian Dana",
+    "refund": {
+      "description": "Penyedia memerlukan detail swap Anda untuk memproses pengembalian dana. Detail tersebut akan disertakan saat Anda menghubungi penyedia.",
+      "provider": "Penyedia",
+      "swapId": "ID Swap",
+      "amount": "Jumlah",
+      "refundAddress": "Alamat pengembalian",
+      "email": "Email",
+      "website": "Situs web",
+      "copyDetails": "Salin Detail",
+      "detailsCopied": "Detail swap disalin",
+      "pasteDetails": "Detail swap disalin. Tempelkan ke pesan Anda untuk penyedia.",
+      "copyFailed": "Tidak dapat menyalin detail swap",
+      "noContacts": "{provider} belum memublikasikan kontak dukungan. Salin detailnya dan hubungi dukungannya melalui situs web resminya."
     },
     "status": {
       "not_started": "Deposit tertunda",
