@@ -550,6 +550,7 @@
   "tx.swapStopped": ["Swap stopped by provider", "ᛊᚹᚨᛈ ᛊᛏᛟᛈᛈᛖᛞ ᛒᛁ ᛈᚱᛟᚹᛁᛞᛖᚱ"],
   "tx.swapStoppedDescription": ["Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.", "ᛁᛟᚢᚱ ᛞᛖᛈᛟᛊᛁᛏ ᚹᚨᛊ ᚱᛖᚲᛖᛁᚹᛖᛞ, ᛒᚢᛏ ᚦᛖ ᛈᚱᛟᚹᛁᛞᛖᚱ ᚲᛟᚢᛚᛞ ᚾᛟᛏ ᚲᛟᛗᛈᛚᛖᛏᛖ ᚦᛖ ᛊᚹᚨᛈ. ᚱᛖᚲᚢᛖᛊᛏ ᚨ ᚱᛖᚠᚢᚾᛞ ᛒᛖᛚᛟᚹ ᛏᛟ ᚷᛖᛏ ᛁᛟᚢᚱ ᚠᚢᚾᛞᛊ ᛒᚨᚲᚲ."],
   "tx.requestRefund": ["Request Refund", "ᚱᛖᚲᚢᛖᛊᛏ ᚱᛖᚠᚢᚾᛞ"],
+  "tx.refundedAmount": ["Refunded", "ᚱᛖᚠᚢᚾᛞᛖᛞ"],
   "tx.refund.description": ["The provider needs your swap details to process a refund. They'll be included when you contact the provider.", "ᚦᛖ ᛈᚱᛟᚹᛁᛞᛖᚱ ᚾᛖᛖᛞᛊ ᛁᛟᚢᚱ ᛊᚹᚨᛈ ᛞᛖᛏᚨᛁᛚᛊ ᛏᛟ ᛈᚱᛟᚲᛖᛊᛊ ᚨ ᚱᛖᚠᚢᚾᛞ. ᚦᛖᛁ'ᛚᛚ ᛒᛖ ᛁᚾᚲᛚᚢᛞᛖᛞ ᚹᚺᛖᚾ ᛁᛟᚢ ᚲᛟᚾᛏᚨᚲᛏ ᚦᛖ ᛈᚱᛟᚹᛁᛞᛖᚱ."],
   "tx.refund.provider": ["Provider", "ᛈᚱᛟᚹᛁᛞᛖᚱ"],
   "tx.refund.swapId": ["Swap ID", "ᛊᚹᚨᛈ ᛁᛞ"],
@@ -571,11 +572,13 @@
   "tx.status.failed": ["Failed", "ᚠᚨᛁᛚᛖᛞ"],
   "tx.status.expired": ["Expired", "ᛖᚲᛊᛈᛁᚱᛖᛞ"],
   "tx.status.refunded": ["Refunded", "ᚱᛖᚠᚢᚾᛞᛖᛞ"],
+  "tx.status.partially_filled": ["Partially Filled", "ᛈᚨᚱᛏᛁᚨᛚᛚᛁ ᚠᛁᛚᛚᛖᛞ"],
   "tx.status.unknown": ["Unknown", "ᚢᚾᚲᚾᛟᚹᚾ"],
   "tx.status.sent": ["Sent", "ᛊᛖᚾᛏ"],
   "tx.status.broadcast": ["Submitted", "ᛊᚢᛒᛗᛁᛏᛏᛖᛞ"],
   "tx.leg.deposit": ["Deposit {ticker}", "ᛞᛖᛈᛟᛊᛁᛏ {ticker}"],
   "tx.leg.send": ["Send {ticker}", "ᛊᛖᚾᛞ {ticker}"],
+  "tx.leg.refund": ["Refund {ticker}", "ᚱᛖᚠᚢᚾᛞ {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "ᚱᛟᚢᛏᛖ {ticker} ᛈᚱᛁᚹᚨᛏᛖᛚᛁ"],
   "tx.leg.swap": ["Swap {from} to {to}", "ᛊᚹᚨᛈ {from} ᛏᛟ {to}"]
 }

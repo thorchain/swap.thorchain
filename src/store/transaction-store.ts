@@ -111,6 +111,11 @@ export const transactionStore = create<TransactionStore>()(
               if (data.status === 'completed') {
                 tx.amountFrom = data.fromAmount
                 tx.amountTo = data.toAmount
+              } else if (data.status === 'refunded') {
+                // A refund reports the buy amount only for what was actually delivered (a partly filled
+                // streaming swap), and nothing when the whole deposit came back: the quote's is kept then.
+                if (Number(data.fromAmount) > 0) tx.amountFrom = data.fromAmount
+                if (Number(data.toAmount) > 0) tx.amountTo = data.toAmount
               }
 
               return tx

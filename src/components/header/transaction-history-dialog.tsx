@@ -128,17 +128,32 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
               const isLimitSwapPending = !!tx.limitSwapMemo && isTxPending(status)
               const isLimitSwapOpen = isLimitSwapPending && status !== 'not_started'
 
+              // A refund beside a delivery: the swap filled in part (a streaming swap cut short) and the
+              // rest of the deposit came back. The tracker reports a buy amount on a refund only then.
+              const isRefunded = status === 'refunded'
+              // Only with the tracker's refund leg: details stored from the older tracker carry the quote's
+              // buy amount on a full refund too, and no such leg.
+              const refundLeg = details?.legs?.find((leg: any) => leg.meta?.refund)
+              const isPartialFill = isRefunded && !!refundLeg && Number(details?.toAmount) > 0
+              // The whole deposit came back, so the output on the row is the quote's and never arrived.
+              const neverDelivered = isRefunded && !!details && !isPartialFill
+              // What came back, from the tracker's refund leg. Not always the sell asset, and a swap that
+              // completed can carry one too (a deposit above what the swap needed).
+              // Shown once the swap is over: until then the refund is only planned.
+              const refund = !isTxPending(status) && Number(refundLeg?.toAmount) > 0 ? refundLeg : undefined
+
               // `tx.amountTo` is the quote's expected output at the market rate when the order was
               // placed. An order still waiting to fill will pay out its limit target instead, so an
               // open limit order shows what it is actually holding out for.
               const limitTarget = tx.limitPrice && isLimitSwapPending ? new USwapNumber(tx.limitPrice).mul(amountFrom) : null
-              const amountTo = limitTarget ?? new USwapNumber(tx.amountTo)
+              // A partial fill stored before the history kept a refund's amounts still holds the quote's.
+              const amountTo = limitTarget ?? new USwapNumber(isPartialFill ? details.toAmount : tx.amountTo)
               const fiatTo = rateTo && rateTo.mul(amountTo)
 
               const isSend = tx.kind === 'send'
               const fromAddress: string | undefined = details?.fromAddress ?? tx.addressFrom
               const toAddress: string = details?.toAddress ?? tx.addressTo
-              const statusKey = isLimitSwapOpen ? 'open' : isSend && status === 'completed' ? 'sent' : status
+              const statusKey = isLimitSwapOpen ? 'open' : isSend && status === 'completed' ? 'sent' : isPartialFill ? 'partially_filled' : status
               const statusTitle = t.has(`status.${statusKey}`) ? t(`status.${statusKey}`) : status.replace('_', ' ')
 
               const showRemainingTime = status === 'pending' && tx.estimatedTime && !isLimitSwapOpen
@@ -209,7 +224,7 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
                           ) : status === 'expired' ? (
                             <ClockFading className="text-lucian" size={24} />
                           ) : status === 'refunded' ? (
-                            <Undo2 className="text-txt-label-small" size={24} />
+                            <Undo2 className={isPartialFill ? 'text-jacob' : 'text-txt-label-small'} size={24} />
                           ) : status === 'broadcast' ? (
                             <SendHorizontal className="text-txt-label-small" size={24} />
                           ) : (
@@ -219,6 +234,7 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
                         <span
                           className={cn('text-txt-label-small text-[10px] font-semibold', {
                             'text-lucian': status === 'expired',
+                            'text-jacob': isPartialFill,
                             capitalize: !showRemainingTime
                           })}
                         >
@@ -230,7 +246,7 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
                         </span>
                       </div>
                       <div className="flex flex-1 items-center justify-end gap-3">
-                        <div className="flex flex-col gap-1 text-right">
+                        <div className={cn('flex flex-col gap-1 text-right', { 'line-through opacity-50': neverDelivered })}>
                           <span className="text-txt-high-contrast text-sm font-semibold">
                             <DecimalText className="break-all" amount={amountTo.toSignificant()} symbol={tx.assetTo?.ticker} />
                           </span>
@@ -244,8 +260,19 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
                       </div>
                     </div>
 
-                    {(limitPricePerUnit || showLimitSwapActions || showRQ) && (
+                    {(limitPricePerUnit || showLimitSwapActions || showRQ || refund) && (
                       <div className="mt-3 border-t">
+                        {refund && (
+                          <div className="flex items-center justify-between px-1 pt-3 pb-1 text-xs font-semibold">
+                            <span className="text-txt-label-small">{t('refundedAmount')}</span>
+                            <span className="text-txt-high-contrast">
+                              <DecimalText
+                                amount={new USwapNumber(refund.toAmount).toSignificant()}
+                                symbol={refund.toAsset ? assetFromString(refund.toAsset).ticker : undefined}
+                              />
+                            </span>
+                          </div>
+                        )}
                         {limitPricePerUnit && (
                           <div className="flex items-center justify-between px-1 pt-3 pb-1 text-xs font-semibold">
                             <span className="text-txt-label-small">{t('limitPrice')}</span>
@@ -417,7 +444,8 @@ function getExplorerLinks(tx: Transaction): ExplorerLink[] {
   const toChain = tx.assetTo.chain
 
   const sourceLeg = legs.find(leg => ChainIdToChain[leg.chainId as ChainId] === fromChain)
-  const destLeg = [...legs].reverse().find(leg => ChainIdToChain[leg.chainId as ChainId] === toChain)
+  // Not the refund leg: it comes last and, on a same-chain swap, sits on the destination's chain too.
+  const destLeg = [...legs].reverse().find(leg => !leg.meta?.refund && ChainIdToChain[leg.chainId as ChainId] === toChain)
 
   const sourceUrl = legExplorerUrl(sourceLeg, fromChain) ?? (tx.hash ? getExplorerTxUrl({ chain: fromChain, txHash: tx.hash }) || null : null)
   const destUrl = legExplorerUrl(destLeg, toChain)
@@ -464,17 +492,25 @@ function renderLeg(tx: any, legTx: any, index: number, t: ReturnType<typeof useT
   // "Deposit"; its legs are told apart by type and position instead.
   const isSameAssetSwap = tx.assetFrom.identifier.toLowerCase() === tx.assetTo?.identifier?.toLowerCase()
 
-  const text = isSameAssetSwap
-    ? legTx.type === 'swap'
-      ? t('leg.privateRoute', { ticker: from.ticker ?? '' })
-      : index === 0
-        ? t('leg.deposit', { ticker: from.ticker ?? '' })
-        : t('leg.send', { ticker: to.ticker ?? '' })
-    : legTx.fromAsset === legTx.toAsset
-      ? legTx.fromAsset.toLowerCase() === tx.assetFrom.identifier.toLowerCase()
-        ? t('leg.deposit', { ticker: from.ticker ?? '' })
-        : t('leg.send', { ticker: to.ticker ?? '' })
-      : t('leg.swap', { from: from.ticker ?? '', to: to.ticker ?? '' })
+  const text = legTx.meta?.refund
+    ? t('leg.refund', { ticker: (legTx.toAsset && to.ticker) || '' })
+    : isSameAssetSwap
+      ? legTx.type === 'swap'
+        ? t('leg.privateRoute', { ticker: from.ticker ?? '' })
+        : index === 0
+          ? t('leg.deposit', { ticker: from.ticker ?? '' })
+          : t('leg.send', { ticker: to.ticker ?? '' })
+      : legTx.fromAsset === legTx.toAsset
+        ? legTx.fromAsset.toLowerCase() === tx.assetFrom.identifier.toLowerCase()
+          ? t('leg.deposit', { ticker: from.ticker ?? '' })
+          : t('leg.send', { ticker: to.ticker ?? '' })
+        : t('leg.swap', { from: from.ticker ?? '', to: to.ticker ?? '' })
+
+  // The refund leg of a refunded swap is what happened. A swap leg the tracker also calls 'refunded'
+  // (NEAR) did its part only if it delivered something - a partial fill.
+  const legDone = legTx.meta?.refund
+    ? legTx.status === 'refunded' || tx.status === 'refunded'
+    : legTx.status === 'refunded' && Number(legTx.toAmount) > 0
 
   const chain = ChainIdToChain[legTx.chainId as ChainId]
   const explorerUrl = legTx.hash && getExplorerTxUrl({ chain: chain, txHash: legTx.hash })
@@ -482,8 +518,10 @@ function renderLeg(tx: any, legTx: any, index: number, t: ReturnType<typeof useT
   return (
     <div className="text-txt-label-small flex justify-between">
       <div className="flex items-center gap-2">
-        {legTx.status === 'completed' ? (
+        {legTx.status === 'completed' || legDone ? (
           <CircleCheck className="text-green-contrast" size={16} />
+        ) : legTx.status === 'failed' || legTx.status === 'refunded' ? (
+          <X className="text-lucian" size={16} />
         ) : legTx.status === 'action_required' || legTx.meta?.pauseReason ? (
           <CircleAlert className="text-jacob" size={16} />
         ) : legTx.status === 'not_started' ? (

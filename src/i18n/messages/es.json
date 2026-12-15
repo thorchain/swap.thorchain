@@ -659,6 +659,7 @@
     "swapStopped": "Intercambio detenido por el proveedor",
     "swapStoppedDescription": "Se recibió tu depósito, pero el proveedor no pudo completar el intercambio. Solicita un reembolso abajo para recuperar tus fondos.",
     "requestRefund": "Solicitar reembolso",
+    "refundedAmount": "Reembolsado",
     "refund": {
       "description": "El proveedor necesita los detalles de tu intercambio para procesar un reembolso. Se incluirán cuando contactes con el proveedor.",
       "provider": "Proveedor",
@@ -683,6 +684,7 @@
       "failed": "Fallido",
       "expired": "Expirado",
       "refunded": "Reembolsado",
+      "partially_filled": "Parcialmente ejecutado",
       "unknown": "Desconocido",
       "sent": "Enviado",
       "broadcast": "Transmitido"
@@ -690,6 +692,7 @@
     "leg": {
       "deposit": "Depositar {ticker}",
       "send": "Enviar {ticker}",
+      "refund": "Reembolsar {ticker}",
       "privateRoute": "Enrutar {ticker} de forma privada",
       "swap": "Intercambiar {from} por {to}"
     }

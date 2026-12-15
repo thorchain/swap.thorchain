@@ -550,6 +550,7 @@
   "tx.swapStopped": ["Swap stopped by provider", "تبادل توسط ارائه‌دهنده متوقف شد"],
   "tx.swapStoppedDescription": ["Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.", "واریز شما دریافت شد، اما ارائه‌دهنده نتوانست تبادل را تکمیل کند. برای بازگرداندن وجوه خود، در پایین درخواست بازپرداخت بدهید."],
   "tx.requestRefund": ["Request Refund", "درخواست بازپرداخت"],
+  "tx.refundedAmount": ["Refunded", "بازپرداخت‌شده"],
   "tx.refund.description": ["The provider needs your swap details to process a refund. They'll be included when you contact the provider.", "ارائه‌دهنده برای انجام بازپرداخت به جزئیات تبادل شما نیاز دارد. هنگام تماس با ارائه‌دهنده، این جزئیات ضمیمه می‌شود."],
   "tx.refund.provider": ["Provider", "ارائه‌دهنده"],
   "tx.refund.swapId": ["Swap ID", "شناسه تبادل"],
@@ -571,11 +572,13 @@
   "tx.status.failed": ["Failed", "ناموفق"],
   "tx.status.expired": ["Expired", "منقضی‌شده"],
   "tx.status.refunded": ["Refunded", "بازپرداخت‌شده"],
+  "tx.status.partially_filled": ["Partially Filled", "تا حدی انجام‌شده"],
   "tx.status.unknown": ["Unknown", "نامشخص"],
   "tx.status.sent": ["Sent", "ارسال شد"],
   "tx.status.broadcast": ["Submitted", "ثبت شد"],
   "tx.leg.deposit": ["Deposit {ticker}", "واریز {ticker}"],
   "tx.leg.send": ["Send {ticker}", "ارسال {ticker}"],
+  "tx.leg.refund": ["Refund {ticker}", "بازپرداخت {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "مسیریابی {ticker} به‌صورت خصوصی"],
   "tx.leg.swap": ["Swap {from} to {to}", "تبادل {from} به {to}"]
 }

@@ -550,6 +550,7 @@
   "tx.swapStopped": ["Swap stopped by provider", "提供者已中止兌換"],
   "tx.swapStoppedDescription": ["Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.", "您的存入款項已收到，但提供者未能完成兌換。請在下方申請退款以取回您的資金。"],
   "tx.requestRefund": ["Request Refund", "申請退款"],
+  "tx.refundedAmount": ["Refunded", "已退款"],
   "tx.refund.description": ["The provider needs your swap details to process a refund. They'll be included when you contact the provider.", "提供者需要您的兌換詳情才能處理退款。聯絡提供者時會自動附上這些資訊。"],
   "tx.refund.provider": ["Provider", "提供者"],
   "tx.refund.swapId": ["Swap ID", "兌換 ID"],
@@ -571,11 +572,13 @@
   "tx.status.failed": ["Failed", "失敗"],
   "tx.status.expired": ["Expired", "已過期"],
   "tx.status.refunded": ["Refunded", "已退款"],
+  "tx.status.partially_filled": ["Partially Filled", "部分成交"],
   "tx.status.unknown": ["Unknown", "未知"],
   "tx.status.sent": ["Sent", "已送出"],
   "tx.status.broadcast": ["Submitted", "已提交"],
   "tx.leg.deposit": ["Deposit {ticker}", "存入{ticker}"],
   "tx.leg.send": ["Send {ticker}", "發送{ticker}"],
+  "tx.leg.refund": ["Refund {ticker}", "退還{ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "以私密方式轉送 {ticker}"],
   "tx.leg.swap": ["Swap {from} to {to}", "將{from}兌換為{to}"]
 }

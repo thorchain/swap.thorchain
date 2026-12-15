@@ -659,6 +659,7 @@
     "swapStopped": "提供者已中止兑换",
     "swapStoppedDescription": "您的存入已收到，但提供者未能完成兑换。请在下方申请退款以取回您的资金。",
     "requestRefund": "申请退款",
+    "refundedAmount": "已退款",
     "refund": {
       "description": "提供者需要您的兑换详情才能处理退款。联系提供者时会自动附上这些信息。",
       "provider": "提供者",
@@ -683,6 +684,7 @@
       "failed": "失败",
       "expired": "已过期",
       "refunded": "已退款",
+      "partially_filled": "部分成交",
       "unknown": "未知",
       "sent": "已发送",
       "broadcast": "已提交"
@@ -690,6 +692,7 @@
     "leg": {
       "deposit": "存入{ticker}",
       "send": "发送{ticker}",
+      "refund": "退还{ticker}",
       "privateRoute": "私密路由 {ticker}",
       "swap": "将{from}兑换为{to}"
     }

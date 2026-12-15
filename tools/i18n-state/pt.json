@@ -550,6 +550,7 @@
   "tx.swapStopped": ["Swap stopped by provider", "Troca interrompida pelo provedor"],
   "tx.swapStoppedDescription": ["Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.", "O seu depósito foi recebido, mas o provedor não conseguiu concluir a troca. Peça um reembolso abaixo para recuperar os seus fundos."],
   "tx.requestRefund": ["Request Refund", "Pedir reembolso"],
+  "tx.refundedAmount": ["Refunded", "Reembolsado"],
   "tx.refund.description": ["The provider needs your swap details to process a refund. They'll be included when you contact the provider.", "O provedor precisa dos detalhes da sua troca para processar um reembolso. Serão incluídos quando contactar o provedor."],
   "tx.refund.provider": ["Provider", "Provedor"],
   "tx.refund.swapId": ["Swap ID", "ID da troca"],
@@ -571,11 +572,13 @@
   "tx.status.failed": ["Failed", "Falhou"],
   "tx.status.expired": ["Expired", "Expirado"],
   "tx.status.refunded": ["Refunded", "Reembolsado"],
+  "tx.status.partially_filled": ["Partially Filled", "Parcialmente executado"],
   "tx.status.unknown": ["Unknown", "Desconhecido"],
   "tx.status.sent": ["Sent", "Enviado"],
   "tx.status.broadcast": ["Submitted", "Submetido"],
   "tx.leg.deposit": ["Deposit {ticker}", "Depositar {ticker}"],
   "tx.leg.send": ["Send {ticker}", "Enviar {ticker}"],
+  "tx.leg.refund": ["Refund {ticker}", "Reembolsar {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "Encaminhar {ticker} de forma privada"],
   "tx.leg.swap": ["Swap {from} to {to}", "Trocar {from} por {to}"]
 }

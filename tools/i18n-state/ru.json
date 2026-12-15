@@ -550,6 +550,7 @@
   "tx.swapStopped": ["Swap stopped by provider", "Обмен остановлен провайдером"],
   "tx.swapStoppedDescription": ["Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.", "Ваш депозит получен, но провайдер не смог завершить обмен. Запросите возврат ниже, чтобы вернуть средства."],
   "tx.requestRefund": ["Request Refund", "Запросить возврат"],
+  "tx.refundedAmount": ["Refunded", "Возвращено"],
   "tx.refund.description": ["The provider needs your swap details to process a refund. They'll be included when you contact the provider.", "Для оформления возврата провайдеру нужны данные вашего обмена. Они будут добавлены, когда вы свяжетесь с провайдером."],
   "tx.refund.provider": ["Provider", "Провайдер"],
   "tx.refund.swapId": ["Swap ID", "ID обмена"],
@@ -571,11 +572,13 @@
   "tx.status.failed": ["Failed", "Не удалось"],
   "tx.status.expired": ["Expired", "Истекло"],
   "tx.status.refunded": ["Refunded", "Возвращено"],
+  "tx.status.partially_filled": ["Partially Filled", "Частично исполнено"],
   "tx.status.unknown": ["Unknown", "Неизвестно"],
   "tx.status.sent": ["Sent", "Отправлено"],
   "tx.status.broadcast": ["Submitted", "Отправлено в сеть"],
   "tx.leg.deposit": ["Deposit {ticker}", "Внести {ticker}"],
   "tx.leg.send": ["Send {ticker}", "Отправить {ticker}"],
+  "tx.leg.refund": ["Refund {ticker}", "Вернуть {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "Приватный маршрут для {ticker}"],
   "tx.leg.swap": ["Swap {from} to {to}", "Обменять {from} на {to}"]
 }

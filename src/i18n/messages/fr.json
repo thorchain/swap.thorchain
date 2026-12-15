@@ -659,6 +659,7 @@
     "swapStopped": "Échange interrompu par le fournisseur",
     "swapStoppedDescription": "Votre dépôt a bien été reçu, mais le fournisseur n'a pas pu finaliser l'échange. Demandez un remboursement ci-dessous pour récupérer vos fonds.",
     "requestRefund": "Demander un remboursement",
+    "refundedAmount": "Remboursé",
     "refund": {
       "description": "Le fournisseur a besoin des détails de votre échange pour traiter un remboursement. Ils seront inclus lorsque vous contacterez le fournisseur.",
       "provider": "Fournisseur",
@@ -683,6 +684,7 @@
       "failed": "Échoué",
       "expired": "Expiré",
       "refunded": "Remboursé",
+      "partially_filled": "Partiellement exécuté",
       "unknown": "Inconnu",
       "sent": "Envoyé",
       "broadcast": "Soumis"
@@ -690,6 +692,7 @@
     "leg": {
       "deposit": "Déposer {ticker}",
       "send": "Envoyer {ticker}",
+      "refund": "Rembourser {ticker}",
       "privateRoute": "Router {ticker} en privé",
       "swap": "Échanger {from} en {to}"
     }

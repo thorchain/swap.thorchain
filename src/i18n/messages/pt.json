@@ -659,6 +659,7 @@
     "swapStopped": "Troca interrompida pelo provedor",
     "swapStoppedDescription": "O seu depósito foi recebido, mas o provedor não conseguiu concluir a troca. Peça um reembolso abaixo para recuperar os seus fundos.",
     "requestRefund": "Pedir reembolso",
+    "refundedAmount": "Reembolsado",
     "refund": {
       "description": "O provedor precisa dos detalhes da sua troca para processar um reembolso. Serão incluídos quando contactar o provedor.",
       "provider": "Provedor",
@@ -683,6 +684,7 @@
       "failed": "Falhou",
       "expired": "Expirado",
       "refunded": "Reembolsado",
+      "partially_filled": "Parcialmente executado",
       "unknown": "Desconhecido",
       "sent": "Enviado",
       "broadcast": "Submetido"
@@ -690,6 +692,7 @@
     "leg": {
       "deposit": "Depositar {ticker}",
       "send": "Enviar {ticker}",
+      "refund": "Reembolsar {ticker}",
       "privateRoute": "Encaminhar {ticker} de forma privada",
       "swap": "Trocar {from} por {to}"
     }

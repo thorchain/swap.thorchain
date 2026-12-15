@@ -550,6 +550,7 @@
   "tx.swapStopped": ["Swap stopped by provider", "प्रदाता ने स्वैप रोक दिया"],
   "tx.swapStoppedDescription": ["Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.", "आपकी जमा राशि मिल गई, लेकिन प्रदाता स्वैप पूरा नहीं कर सका. अपना धन वापस पाने के लिए नीचे रिफंड का अनुरोध करें."],
   "tx.requestRefund": ["Request Refund", "रिफंड का अनुरोध करें"],
+  "tx.refundedAmount": ["Refunded", "रिफंड किया गया"],
   "tx.refund.description": ["The provider needs your swap details to process a refund. They'll be included when you contact the provider.", "रिफंड प्रोसेस करने के लिए प्रदाता को आपके स्वैप का विवरण चाहिए. प्रदाता से संपर्क करते समय यह विवरण शामिल कर दिया जाएगा."],
   "tx.refund.provider": ["Provider", "प्रदाता"],
   "tx.refund.swapId": ["Swap ID", "स्वैप आईडी"],
@@ -571,11 +572,13 @@
   "tx.status.failed": ["Failed", "विफल"],
   "tx.status.expired": ["Expired", "समाप्त"],
   "tx.status.refunded": ["Refunded", "रिफंड किया गया"],
+  "tx.status.partially_filled": ["Partially Filled", "आंशिक रूप से पूरा"],
   "tx.status.unknown": ["Unknown", "अज्ञात"],
   "tx.status.sent": ["Sent", "भेजा गया"],
   "tx.status.broadcast": ["Submitted", "सबमिट किया गया"],
   "tx.leg.deposit": ["Deposit {ticker}", "{ticker} जमा करें"],
   "tx.leg.send": ["Send {ticker}", "{ticker} भेजें"],
+  "tx.leg.refund": ["Refund {ticker}", "{ticker} रिफंड"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "{ticker} को निजी तौर पर रूट करें"],
   "tx.leg.swap": ["Swap {from} to {to}", "{from} को {to} में स्वैप करें"]
 }

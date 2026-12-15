@@ -550,6 +550,7 @@
   "tx.swapStopped": ["Swap stopped by provider", "Swap dihentikan oleh penyedia"],
   "tx.swapStoppedDescription": ["Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.", "Deposit Anda sudah diterima, tetapi penyedia tidak dapat menyelesaikan swap. Ajukan pengembalian dana di bawah untuk mendapatkan kembali dana Anda."],
   "tx.requestRefund": ["Request Refund", "Ajukan Pengembalian Dana"],
+  "tx.refundedAmount": ["Refunded", "Dikembalikan"],
   "tx.refund.description": ["The provider needs your swap details to process a refund. They'll be included when you contact the provider.", "Penyedia memerlukan detail swap Anda untuk memproses pengembalian dana. Detail tersebut akan disertakan saat Anda menghubungi penyedia."],
   "tx.refund.provider": ["Provider", "Penyedia"],
   "tx.refund.swapId": ["Swap ID", "ID Swap"],
@@ -571,11 +572,13 @@
   "tx.status.failed": ["Failed", "Gagal"],
   "tx.status.expired": ["Expired", "Kedaluwarsa"],
   "tx.status.refunded": ["Refunded", "Dikembalikan"],
+  "tx.status.partially_filled": ["Partially Filled", "Terisi Sebagian"],
   "tx.status.unknown": ["Unknown", "Tidak diketahui"],
   "tx.status.sent": ["Sent", "Terkirim"],
   "tx.status.broadcast": ["Submitted", "Dikirim"],
   "tx.leg.deposit": ["Deposit {ticker}", "Deposit {ticker}"],
   "tx.leg.send": ["Send {ticker}", "Kirim {ticker}"],
+  "tx.leg.refund": ["Refund {ticker}", "Kembalikan {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "Rutekan {ticker} secara privat"],
   "tx.leg.swap": ["Swap {from} to {to}", "Tukar {from} ke {to}"]
 }

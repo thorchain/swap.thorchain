@@ -659,6 +659,7 @@
     "swapStopped": "المزوّد وقّف التبديل",
     "swapStoppedDescription": "إيداعك وصل، بس المزوّد ماقدرش يكمّل التبديل. اطلب استرداد من تحت عشان ترجّع فلوسك.",
     "requestRefund": "اطلب استرداد",
+    "refundedAmount": "تم الاسترداد",
     "refund": {
       "description": "المزوّد محتاج تفاصيل التبديل بتاعك عشان ينفّذ الاسترداد. هتتضاف لما تكلّم المزوّد.",
       "provider": "المزوّد",
@@ -683,6 +684,7 @@
       "failed": "فشل",
       "expired": "منتهي الصلاحية",
       "refunded": "تم الاسترداد",
+      "partially_filled": "اتنفّذ جزئيًا",
       "unknown": "غير معروف",
       "sent": "تم الإرسال",
       "broadcast": "تم التقديم"
@@ -690,6 +692,7 @@
     "leg": {
       "deposit": "إيداع {ticker}",
       "send": "إرسال {ticker}",
+      "refund": "استرداد {ticker}",
       "privateRoute": "وجّه {ticker} بشكل خاص",
       "swap": "تبديل {from} إلى {to}"
     }

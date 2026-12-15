@@ -659,6 +659,7 @@
     "swapStopped": "Swap vom Anbieter gestoppt",
     "swapStoppedDescription": "Deine Einzahlung ist eingegangen, aber der Anbieter konnte den Swap nicht abschließen. Fordere unten eine Rückerstattung an, um deine Gelder zurückzubekommen.",
     "requestRefund": "Rückerstattung anfordern",
+    "refundedAmount": "Erstattet",
     "refund": {
       "description": "Der Anbieter benötigt deine Swap-Details, um eine Rückerstattung zu bearbeiten. Sie werden beigefügt, wenn du den Anbieter kontaktierst.",
       "provider": "Anbieter",
@@ -683,6 +684,7 @@
       "failed": "Fehlgeschlagen",
       "expired": "Abgelaufen",
       "refunded": "Erstattet",
+      "partially_filled": "Teilweise ausgeführt",
       "unknown": "Unbekannt",
       "sent": "Gesendet",
       "broadcast": "Übermittelt"
@@ -690,6 +692,7 @@
     "leg": {
       "deposit": "{ticker} einzahlen",
       "send": "{ticker} senden",
+      "refund": "{ticker} erstatten",
       "privateRoute": "{ticker} privat routen",
       "swap": "{from} zu {to} swappen"
     }

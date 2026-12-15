@@ -659,6 +659,7 @@
     "swapStopped": "أوقف المزوّد التبادل",
     "swapStoppedDescription": "تم استلام إيداعك، لكن المزوّد لم يتمكن من إكمال التبادل. اطلب استردادًا أدناه لاستعادة أموالك.",
     "requestRefund": "طلب استرداد",
+    "refundedAmount": "تمت إعادته",
     "refund": {
       "description": "يحتاج المزوّد إلى تفاصيل تبادلك لمعالجة الاسترداد. سيتم تضمينها عند تواصلك مع المزوّد.",
       "provider": "المزوّد",
@@ -683,6 +684,7 @@
       "failed": "فشل",
       "expired": "منتهٍ",
       "refunded": "تمت إعادته",
+      "partially_filled": "منفّذ جزئيًا",
       "unknown": "غير معروف",
       "sent": "تم الإرسال",
       "broadcast": "تم الإرسال للشبكة"
@@ -690,6 +692,7 @@
     "leg": {
       "deposit": "إيداع {ticker}",
       "send": "إرسال {ticker}",
+      "refund": "استرداد {ticker}",
       "privateRoute": "توجيه {ticker} بشكل خاص",
       "swap": "تبادل {from} إلى {to}"
     }

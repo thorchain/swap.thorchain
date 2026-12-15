@@ -659,6 +659,7 @@
     "swapStopped": "Swap dihentikan oleh penyedia",
     "swapStoppedDescription": "Deposit Anda sudah diterima, tetapi penyedia tidak dapat menyelesaikan swap. Ajukan pengembalian dana di bawah untuk mendapatkan kembali dana Anda.",
     "requestRefund": "Ajukan Pengembalian Dana",
+    "refundedAmount": "Dikembalikan",
     "refund": {
       "description": "Penyedia memerlukan detail swap Anda untuk memproses pengembalian dana. Detail tersebut akan disertakan saat Anda menghubungi penyedia.",
       "provider": "Penyedia",
@@ -683,6 +684,7 @@
       "failed": "Gagal",
       "expired": "Kedaluwarsa",
       "refunded": "Dikembalikan",
+      "partially_filled": "Terisi Sebagian",
       "unknown": "Tidak diketahui",
       "sent": "Terkirim",
       "broadcast": "Dikirim"
@@ -690,6 +692,7 @@
     "leg": {
       "deposit": "Deposit {ticker}",
       "send": "Kirim {ticker}",
+      "refund": "Kembalikan {ticker}",
       "privateRoute": "Rutekan {ticker} secara privat",
       "swap": "Tukar {from} ke {to}"
     }

@@ -659,6 +659,7 @@
     "swapStopped": "Nhà cung cấp đã dừng giao dịch hoán đổi",
     "swapStoppedDescription": "Khoản nạp của bạn đã được nhận, nhưng nhà cung cấp không thể hoàn tất giao dịch hoán đổi. Hãy yêu cầu hoàn tiền bên dưới để nhận lại tiền.",
     "requestRefund": "Yêu cầu hoàn tiền",
+    "refundedAmount": "Đã hoàn tiền",
     "refund": {
       "description": "Nhà cung cấp cần thông tin giao dịch hoán đổi của bạn để xử lý hoàn tiền. Thông tin này sẽ được đính kèm khi bạn liên hệ nhà cung cấp.",
       "provider": "Nhà cung cấp",
@@ -683,6 +684,7 @@
       "failed": "Thất bại",
       "expired": "Đã hết hạn",
       "refunded": "Đã hoàn tiền",
+      "partially_filled": "Khớp một phần",
       "unknown": "Không xác định",
       "sent": "Đã gửi",
       "broadcast": "Đã gửi lên mạng"
@@ -690,6 +692,7 @@
     "leg": {
       "deposit": "Nạp {ticker}",
       "send": "Gửi {ticker}",
+      "refund": "Hoàn {ticker}",
       "privateRoute": "Định tuyến {ticker} riêng tư",
       "swap": "Hoán đổi {from} sang {to}"
     }

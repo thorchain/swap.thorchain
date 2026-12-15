@@ -550,6 +550,7 @@
   "tx.swapStopped": ["Swap stopped by provider", "أوقف المزوّد التبادل"],
   "tx.swapStoppedDescription": ["Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.", "تم استلام إيداعك، لكن المزوّد لم يتمكن من إكمال التبادل. اطلب استردادًا أدناه لاستعادة أموالك."],
   "tx.requestRefund": ["Request Refund", "طلب استرداد"],
+  "tx.refundedAmount": ["Refunded", "تمت إعادته"],
   "tx.refund.description": ["The provider needs your swap details to process a refund. They'll be included when you contact the provider.", "يحتاج المزوّد إلى تفاصيل تبادلك لمعالجة الاسترداد. سيتم تضمينها عند تواصلك مع المزوّد."],
   "tx.refund.provider": ["Provider", "المزوّد"],
   "tx.refund.swapId": ["Swap ID", "معرّف التبادل"],
@@ -571,11 +572,13 @@
   "tx.status.failed": ["Failed", "فشل"],
   "tx.status.expired": ["Expired", "منتهٍ"],
   "tx.status.refunded": ["Refunded", "تمت إعادته"],
+  "tx.status.partially_filled": ["Partially Filled", "منفّذ جزئيًا"],
   "tx.status.unknown": ["Unknown", "غير معروف"],
   "tx.status.sent": ["Sent", "تم الإرسال"],
   "tx.status.broadcast": ["Submitted", "تم الإرسال للشبكة"],
   "tx.leg.deposit": ["Deposit {ticker}", "إيداع {ticker}"],
   "tx.leg.send": ["Send {ticker}", "إرسال {ticker}"],
+  "tx.leg.refund": ["Refund {ticker}", "استرداد {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "توجيه {ticker} بشكل خاص"],
   "tx.leg.swap": ["Swap {from} to {to}", "تبادل {from} إلى {to}"]
 }

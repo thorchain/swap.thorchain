@@ -550,6 +550,7 @@
   "tx.swapStopped": ["Swap stopped by provider", "فراہم کنندہ نے تبادلہ روک دیا"],
   "tx.swapStoppedDescription": ["Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.", "آپ کا ڈپازٹ موصول ہو گیا، لیکن فراہم کنندہ تبادلہ مکمل نہیں کر سکا۔ اپنے فنڈز واپس لینے کے لیے نیچے ری فنڈ کی درخواست کریں۔"],
   "tx.requestRefund": ["Request Refund", "ری فنڈ کی درخواست کریں"],
+  "tx.refundedAmount": ["Refunded", "رقم واپس"],
   "tx.refund.description": ["The provider needs your swap details to process a refund. They'll be included when you contact the provider.", "ری فنڈ پر کارروائی کے لیے فراہم کنندہ کو آپ کے تبادلے کی تفصیلات درکار ہیں۔ جب آپ فراہم کنندہ سے رابطہ کریں گے تو یہ شامل کر دی جائیں گی۔"],
   "tx.refund.provider": ["Provider", "فراہم کنندہ"],
   "tx.refund.swapId": ["Swap ID", "تبادلہ آئی ڈی"],
@@ -571,11 +572,13 @@
   "tx.status.failed": ["Failed", "ناکام"],
   "tx.status.expired": ["Expired", "میعاد ختم"],
   "tx.status.refunded": ["Refunded", "رقم واپس"],
+  "tx.status.partially_filled": ["Partially Filled", "جزوی طور پر مکمل"],
   "tx.status.unknown": ["Unknown", "نامعلوم"],
   "tx.status.sent": ["Sent", "بھیج دیا گیا"],
   "tx.status.broadcast": ["Submitted", "جمع کرا دیا گیا"],
   "tx.leg.deposit": ["Deposit {ticker}", "{ticker} ڈپازٹ کریں"],
   "tx.leg.send": ["Send {ticker}", "{ticker} بھیجیں"],
+  "tx.leg.refund": ["Refund {ticker}", "{ticker} واپس کریں"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "{ticker} کو نجی طور پر روٹ کریں"],
   "tx.leg.swap": ["Swap {from} to {to}", "{from} کا {to} میں تبادلہ کریں"]
 }

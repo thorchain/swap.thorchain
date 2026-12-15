@@ -550,6 +550,7 @@
   "tx.swapStopped": ["Swap stopped by provider", "Nhà cung cấp đã dừng giao dịch hoán đổi"],
   "tx.swapStoppedDescription": ["Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.", "Khoản nạp của bạn đã được nhận, nhưng nhà cung cấp không thể hoàn tất giao dịch hoán đổi. Hãy yêu cầu hoàn tiền bên dưới để nhận lại tiền."],
   "tx.requestRefund": ["Request Refund", "Yêu cầu hoàn tiền"],
+  "tx.refundedAmount": ["Refunded", "Đã hoàn tiền"],
   "tx.refund.description": ["The provider needs your swap details to process a refund. They'll be included when you contact the provider.", "Nhà cung cấp cần thông tin giao dịch hoán đổi của bạn để xử lý hoàn tiền. Thông tin này sẽ được đính kèm khi bạn liên hệ nhà cung cấp."],
   "tx.refund.provider": ["Provider", "Nhà cung cấp"],
   "tx.refund.swapId": ["Swap ID", "Mã giao dịch hoán đổi"],
@@ -571,11 +572,13 @@
   "tx.status.failed": ["Failed", "Thất bại"],
   "tx.status.expired": ["Expired", "Đã hết hạn"],
   "tx.status.refunded": ["Refunded", "Đã hoàn tiền"],
+  "tx.status.partially_filled": ["Partially Filled", "Khớp một phần"],
   "tx.status.unknown": ["Unknown", "Không xác định"],
   "tx.status.sent": ["Sent", "Đã gửi"],
   "tx.status.broadcast": ["Submitted", "Đã gửi lên mạng"],
   "tx.leg.deposit": ["Deposit {ticker}", "Nạp {ticker}"],
   "tx.leg.send": ["Send {ticker}", "Gửi {ticker}"],
+  "tx.leg.refund": ["Refund {ticker}", "Hoàn {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "Định tuyến {ticker} riêng tư"],
   "tx.leg.swap": ["Swap {from} to {to}", "Hoán đổi {from} sang {to}"]
 }

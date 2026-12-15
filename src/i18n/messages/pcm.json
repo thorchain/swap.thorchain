@@ -659,6 +659,7 @@
     "swapStopped": "Provider don stop di swap",
     "swapStoppedDescription": "Dem don receive your deposit, but di provider no fit complete di swap. Request refund for down here make you fit get your money back.",
     "requestRefund": "Request Refund",
+    "refundedAmount": "Refunded",
     "refund": {
       "description": "Di provider need your swap details to process refund. We go add dem when you contact di provider.",
       "provider": "Provider",
@@ -683,6 +684,7 @@
       "failed": "E Fail",
       "expired": "E Don Expire",
       "refunded": "Refunded",
+      "partially_filled": "Partially Filled",
       "unknown": "We no sabi",
       "sent": "Don Send",
       "broadcast": "Don Submit"
@@ -690,6 +692,7 @@
     "leg": {
       "deposit": "Deposit {ticker}",
       "send": "Send {ticker}",
+      "refund": "Refund {ticker}",
       "privateRoute": "Carry {ticker} pass private road",
       "swap": "Swap {from} to {to}"
     }

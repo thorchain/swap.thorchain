@@ -550,6 +550,7 @@
   "tx.swapStopped": ["Swap stopped by provider", "プロバイダーがスワップを停止しました"],
   "tx.swapStoppedDescription": ["Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.", "入金は受領されましたが、プロバイダーがスワップを完了できませんでした。資金を取り戻すには、下から返金をリクエストしてください。"],
   "tx.requestRefund": ["Request Refund", "返金をリクエスト"],
+  "tx.refundedAmount": ["Refunded", "返金済み"],
   "tx.refund.description": ["The provider needs your swap details to process a refund. They'll be included when you contact the provider.", "返金の処理には、プロバイダーにスワップの詳細を伝える必要があります。プロバイダーへの連絡時に自動的に含まれます。"],
   "tx.refund.provider": ["Provider", "プロバイダー"],
   "tx.refund.swapId": ["Swap ID", "スワップID"],
@@ -571,11 +572,13 @@
   "tx.status.failed": ["Failed", "失敗"],
   "tx.status.expired": ["Expired", "期限切れ"],
   "tx.status.refunded": ["Refunded", "返金済み"],
+  "tx.status.partially_filled": ["Partially Filled", "一部約定"],
   "tx.status.unknown": ["Unknown", "不明"],
   "tx.status.sent": ["Sent", "送信済み"],
   "tx.status.broadcast": ["Submitted", "送信中", "送信受付済み"],
   "tx.leg.deposit": ["Deposit {ticker}", "{ticker} を預け入れ"],
   "tx.leg.send": ["Send {ticker}", "{ticker} を送信"],
+  "tx.leg.refund": ["Refund {ticker}", "{ticker} を返金"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "{ticker} をプライベートにルーティング"],
   "tx.leg.swap": ["Swap {from} to {to}", "{from} を {to} にスワップ"]
 }

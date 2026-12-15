@@ -550,6 +550,7 @@
   "tx.swapStopped": ["Swap stopped by provider", "প্রোভাইডার সোয়াপটি থামিয়ে দিয়েছে"],
   "tx.swapStoppedDescription": ["Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.", "আপনার ডিপোজিট পাওয়া গেছে, কিন্তু প্রোভাইডার সোয়াপটি সম্পূর্ণ করতে পারেনি। আপনার তহবিল ফেরত পেতে নিচে রিফান্ডের অনুরোধ করুন।"],
   "tx.requestRefund": ["Request Refund", "রিফান্ডের অনুরোধ করুন"],
+  "tx.refundedAmount": ["Refunded", "ফেরত দেওয়া হয়েছে"],
   "tx.refund.description": ["The provider needs your swap details to process a refund. They'll be included when you contact the provider.", "রিফান্ড প্রক্রিয়া করতে প্রোভাইডারের আপনার সোয়াপের বিবরণ প্রয়োজন। প্রোভাইডারের সঙ্গে যোগাযোগ করার সময় সেগুলো যুক্ত থাকবে।"],
   "tx.refund.provider": ["Provider", "প্রোভাইডার"],
   "tx.refund.swapId": ["Swap ID", "সোয়াপ আইডি"],
@@ -571,11 +572,13 @@
   "tx.status.failed": ["Failed", "ব্যর্থ হয়েছে"],
   "tx.status.expired": ["Expired", "মেয়াদ শেষ"],
   "tx.status.refunded": ["Refunded", "ফেরত দেওয়া হয়েছে"],
+  "tx.status.partially_filled": ["Partially Filled", "আংশিকভাবে পূরণ হয়েছে"],
   "tx.status.unknown": ["Unknown", "অজানা"],
   "tx.status.sent": ["Sent", "পাঠানো হয়েছে"],
   "tx.status.broadcast": ["Submitted", "জমা দেওয়া হয়েছে"],
   "tx.leg.deposit": ["Deposit {ticker}", "{ticker} ডিপোজিট করুন"],
   "tx.leg.send": ["Send {ticker}", "{ticker} পাঠান"],
+  "tx.leg.refund": ["Refund {ticker}", "{ticker} ফেরত"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "{ticker} গোপনে রুট করুন"],
   "tx.leg.swap": ["Swap {from} to {to}", "{from} থেকে {to} সোয়াপ করুন"]
 }

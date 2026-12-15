@@ -659,6 +659,7 @@
     "swapStopped": "プロバイダーがスワップを停止しました",
     "swapStoppedDescription": "入金は受領されましたが、プロバイダーがスワップを完了できませんでした。資金を取り戻すには、下から返金をリクエストしてください。",
     "requestRefund": "返金をリクエスト",
+    "refundedAmount": "返金済み",
     "refund": {
       "description": "返金の処理には、プロバイダーにスワップの詳細を伝える必要があります。プロバイダーへの連絡時に自動的に含まれます。",
       "provider": "プロバイダー",
@@ -683,6 +684,7 @@
       "failed": "失敗",
       "expired": "期限切れ",
       "refunded": "返金済み",
+      "partially_filled": "一部約定",
       "unknown": "不明",
       "sent": "送信済み",
       "broadcast": "送信受付済み"
@@ -690,6 +692,7 @@
     "leg": {
       "deposit": "{ticker} を預け入れ",
       "send": "{ticker} を送信",
+      "refund": "{ticker} を返金",
       "privateRoute": "{ticker} をプライベートにルーティング",
       "swap": "{from} を {to} にスワップ"
     }

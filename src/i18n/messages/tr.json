@@ -659,6 +659,7 @@
     "swapStopped": "Takas sağlayıcı tarafından durduruldu",
     "swapStoppedDescription": "Yatırmanız alındı, ancak sağlayıcı takası tamamlayamadı. Fonlarınızı geri almak için aşağıdan iade talep edin.",
     "requestRefund": "İade Talep Et",
+    "refundedAmount": "İade edildi",
     "refund": {
       "description": "Sağlayıcının iade işlemini yapabilmesi için takas bilgilerinize ihtiyacı var. Sağlayıcıyla iletişime geçtiğinizde bu bilgiler eklenecek.",
       "provider": "Sağlayıcı",
@@ -683,6 +684,7 @@
       "failed": "Başarısız",
       "expired": "Süresi doldu",
       "refunded": "İade edildi",
+      "partially_filled": "Kısmen Gerçekleşti",
       "unknown": "Bilinmiyor",
       "sent": "Gönderildi",
       "broadcast": "İletildi"
@@ -690,6 +692,7 @@
     "leg": {
       "deposit": "{ticker} Yatır",
       "send": "{ticker} Gönder",
+      "refund": "{ticker} İade Et",
       "privateRoute": "{ticker} gizli olarak yönlendir",
       "swap": "{from} → {to} Takas"
     }

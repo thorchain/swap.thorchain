@@ -550,6 +550,7 @@
   "tx.swapStopped": ["Swap stopped by provider", "ผู้ให้บริการหยุดการแลกเปลี่ยน"],
   "tx.swapStoppedDescription": ["Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.", "ได้รับเงินฝากของคุณแล้ว แต่ผู้ให้บริการไม่สามารถดำเนินการแลกเปลี่ยนให้เสร็จสมบูรณ์ได้ ขอคืนเงินด้านล่างเพื่อรับเงินของคุณคืน"],
   "tx.requestRefund": ["Request Refund", "ขอคืนเงิน"],
+  "tx.refundedAmount": ["Refunded", "คืนเงินแล้ว"],
   "tx.refund.description": ["The provider needs your swap details to process a refund. They'll be included when you contact the provider.", "ผู้ให้บริการต้องใช้รายละเอียดการแลกเปลี่ยนของคุณเพื่อดำเนินการคืนเงิน รายละเอียดจะถูกแนบไปด้วยเมื่อคุณติดต่อผู้ให้บริการ"],
   "tx.refund.provider": ["Provider", "ผู้ให้บริการ"],
   "tx.refund.swapId": ["Swap ID", "รหัสการแลกเปลี่ยน"],
@@ -571,11 +572,13 @@
   "tx.status.failed": ["Failed", "ล้มเหลว"],
   "tx.status.expired": ["Expired", "หมดอายุ"],
   "tx.status.refunded": ["Refunded", "คืนเงินแล้ว"],
+  "tx.status.partially_filled": ["Partially Filled", "สำเร็จบางส่วน"],
   "tx.status.unknown": ["Unknown", "ไม่ทราบ"],
   "tx.status.sent": ["Sent", "ส่งแล้ว"],
   "tx.status.broadcast": ["Submitted", "ส่งคำสั่งแล้ว"],
   "tx.leg.deposit": ["Deposit {ticker}", "ฝาก {ticker}"],
   "tx.leg.send": ["Send {ticker}", "ส่ง {ticker}"],
+  "tx.leg.refund": ["Refund {ticker}", "คืน {ticker}"],
   "tx.leg.privateRoute": ["Route {ticker} privately", "กำหนดเส้นทาง {ticker} แบบส่วนตัว"],
   "tx.leg.swap": ["Swap {from} to {to}", "แลกเปลี่ยน {from} เป็น {to}"]
 }

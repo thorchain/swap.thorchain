@@ -659,6 +659,7 @@
     "swapStopped": "Swap interrotto dal provider",
     "swapStoppedDescription": "Il tuo deposito è stato ricevuto, ma il provider non è riuscito a completare lo swap. Richiedi un rimborso qui sotto per riavere i tuoi fondi.",
     "requestRefund": "Richiedi rimborso",
+    "refundedAmount": "Rimborsato",
     "refund": {
       "description": "Il provider ha bisogno dei dettagli del tuo swap per elaborare un rimborso. Verranno inclusi quando contatterai il provider.",
       "provider": "Provider",
@@ -683,6 +684,7 @@
       "failed": "Non riuscito",
       "expired": "Scaduto",
       "refunded": "Rimborsato",
+      "partially_filled": "Parzialmente eseguito",
       "unknown": "Sconosciuto",
       "sent": "Inviato",
       "broadcast": "Trasmesso"
@@ -690,6 +692,7 @@
     "leg": {
       "deposit": "Deposita {ticker}",
       "send": "Invia {ticker}",
+      "refund": "Rimborsa {ticker}",
       "privateRoute": "Instrada {ticker} privatamente",
       "swap": "Scambia {from} con {to}"
     }
