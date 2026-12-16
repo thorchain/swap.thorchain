@@ -42,7 +42,12 @@ ${mcpResponseExample}
 \`\`\`
 ${base}/sell-BTC-buy-ETH
 ${base}/sell-BTC.BTC-buy-ETH.USDC
+${base}/sell-BTC-buy-ETH?amount=0.5
 \`\`\`
+
+An optional \`amount\` query parameter fills in how much to sell, in the sell asset's own units: \`amount=0.5\` is 0.5 BTC, not the 1e8 base-unit integer the MCP tools take. It fills the sell field and is quoted like a typed amount. Use a plain positive decimal with no exponent and no more decimal places than the asset has; any other value is ignored. It applies only when the link names two different assets that the site can swap together; a link naming an asset the site does not list, or a pair it cannot swap, shows an error instead. The site removes it from the address bar once read. The widget page accepts it too, in its URL: \`${base}/widget?from=BTC.BTC&to=ETH.ETH&amount=0.5\` (the \`widget.js\` embed script has no amount option).
+
+Links never carry the receiving address: the user enters it on the site and checks it before signing.
 
 The user completes and signs the swap themselves, in their own wallet or through the wallet-free memoless flow. THORChain Swap holds no keys and submits nothing on a user's behalf.
 

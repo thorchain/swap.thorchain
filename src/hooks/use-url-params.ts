@@ -2,15 +2,22 @@
 
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { useTranslations } from 'next-intl'
+import { toast } from 'sonner'
 import { Asset } from '@/components/swap/asset'
-import { useModeAssets } from '@/hooks/use-assets'
-import { useIsPrivateSwap, useSetIsPrivateSwap } from '@/store/private-swap-store'
+import { isAssetInMode, useAssets } from '@/hooks/use-assets'
+import { linkAssetLabel, parseLinkAmount } from '@/lib/swap-link'
+import { useIsPrivateSend, useIsPrivateSwap, useSetIsPrivateSwap } from '@/store/private-swap-store'
 import { useSwapStore } from '@/store/swap-store'
 
 const DEFAULT_SELL = 'BTC.BTC'
 const DEFAULT_BUY = 'ETH.ETH'
 const SELL = 'sell-'
 const BUY = '-buy-'
+// A link's sell amount, read with the pair and then taken out of the address bar.
+const AMOUNT = 'amount'
+// Links carry no address: a `destination=` is never read. It is dropped from the query with the amount, so it does not linger there.
+const DESTINATION = 'destination'
 
 const isNativeAsset = (asset: Asset) => asset.chain === asset.ticker && !asset.isSecuredAsset && !asset.isTradeAsset
 
@@ -40,15 +47,13 @@ function parsePath(pathname: string): { sell: string | null; buy: string | null 
   }
 }
 
+function findAsset(assets: Asset[], token: string): Asset | undefined {
+  const lower = token.toLowerCase()
+  return assets.find(a => a.identifier.toLowerCase() === lower) ?? assets.find(a => toSlug(a).toLowerCase() === lower)
+}
+
 function resolveAsset(assets: Asset[], token: string | null, fallback: string): Asset | undefined {
-  if (token) {
-    const lower = token.toLowerCase()
-    const exact = assets.find(a => a.identifier.toLowerCase() === lower)
-    if (exact) return exact
-    const slugMatch = assets.find(a => toSlug(a).toLowerCase() === lower)
-    if (slugMatch) return slugMatch
-  }
-  return assets.find(a => a.identifier === fallback)
+  return (token ? findAsset(assets, token) : undefined) ?? assets.find(a => a.identifier === fallback)
 }
 
 const readPair = (pathname: string, params: Pick<URLSearchParams, 'get'>) =>
@@ -60,21 +65,38 @@ export const urlBuyAsset = (assets: Asset[]) =>
   resolveAsset(assets, readPair(window.location.pathname, new URLSearchParams(window.location.search)).buy, DEFAULT_BUY)
 
 export const useUrlParams = () => {
+  const t = useTranslations('swap')
   const initialized = useRef(false)
   const skipNextSync = useRef(true)
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const isWidget = pathname.startsWith('/widget')
-  const { assets } = useModeAssets()
-  const { assetFrom, assetTo, hasHydrated, setAssetFrom, setAssetTo } = useSwapStore()
+  // Every listed asset, not just this tab's: a link may name one that only the other tab offers.
+  const { assets } = useAssets()
+  const { assetFrom, assetTo, hasHydrated, setAssetFrom, setAssetTo, setAmountFrom } = useSwapStore()
   const isPrivateSwap = useIsPrivateSwap()
+  const isPrivateSend = useIsPrivateSend()
   const setIsPrivateSwap = useSetIsPrivateSwap()
   const isPrivateUrl = searchParams.get('private') === 'true'
   // The store starts on SWAP (every visit is a full load), so only `?private=true` has a tab to apply
   const [urlTabApplied, setUrlTabApplied] = useState(!isPrivateUrl)
+  // A link's `amount=`, held here from the first sight until the pair can be applied.
+  const linkAmount = useRef<string | null | undefined>(undefined)
 
   // Init store from URL (once)
   useEffect(() => {
+    // Taken out of the address bar as soon as they appear - applied or not, even if the asset list never loads -
+    // so a refresh or a copied URL does not apply the amount again, perhaps to another pair. Every other parameter
+    // stays. Only the amount the page opened with is applied. `null` state lets the router see the new URL, so it
+    // does not put the old one back on its next update.
+    if (searchParams.has(AMOUNT) || searchParams.has(DESTINATION)) {
+      if (!initialized.current && linkAmount.current === undefined) linkAmount.current = searchParams.get(AMOUNT)
+      const params = new URLSearchParams(window.location.search)
+      params.delete(AMOUNT)
+      params.delete(DESTINATION)
+      const search = params.toString()
+      window.history.replaceState(null, '', `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`)
+    }
     if (initialized.current) return
     // `?private=true` opens the PRIVATE tab without waiting for the asset list; the pair is resolved on a later run, against that tab's list
     if (!urlTabApplied) {
@@ -83,12 +105,64 @@ export const useUrlParams = () => {
     }
     if (!assets?.length || !hasHydrated) return
 
+    const modeAssets = assets.filter(a => isAssetInMode(a, isPrivateSwap))
     const { sell, buy } = readPair(pathname, searchParams)
-    const sellAsset = resolveAsset(assets, sell, DEFAULT_SELL)
-    const buyAsset = resolveAsset(assets, buy, DEFAULT_BUY)
+    // This tab's list first, so every link that resolves today resolves to the same asset.
+    const lookup = (token: string | null) => (token ? (findAsset(modeAssets, token) ?? findAsset(assets, token)) : undefined)
+    const sellLinked = lookup(sell)
+    const buyLinked = lookup(buy)
+
+    // A pair only the other tab offers opens that tab; the pair is applied on the next run, against its list.
+    // A link that asked for `?private=true` never leaves the PRIVATE tab: it keeps the tab and reports the pair below.
+    const named = [sellLinked, buyLinked].filter((a): a is Asset => !!a)
+    if (!(isPrivateUrl && isPrivateSwap) && named.some(a => !isAssetInMode(a, isPrivateSwap)) && named.every(a => isAssetInMode(a, !isPrivateSwap))) {
+      return setIsPrivateSwap(!isPrivateSwap)
+    }
+
+    // This tab's list is empty (its provider is down): apply and report nothing rather than a default that does not exist.
+    // The list is not fetched again in this visit, so the link waits until the user picks a tab that has one.
+    if (!modeAssets.length) return
+
+    // A side that falls back takes the other default when its own is the asset the other side keeps, so the
+    // pair never collapses to one asset: `/sell-THOR.RUNE-buy-BTC?private=true` keeps BTC as the buy asset.
+    const keptBuy = buyLinked ? findAsset(modeAssets, buyLinked.identifier) : undefined
+    const sellAsset = resolveAsset(modeAssets, sellLinked?.identifier ?? null, keptBuy?.identifier === DEFAULT_SELL ? DEFAULT_BUY : DEFAULT_SELL)
+    const buyAsset = resolveAsset(modeAssets, buyLinked?.identifier ?? null, sellAsset?.identifier === DEFAULT_BUY ? DEFAULT_SELL : DEFAULT_BUY)
+
+    // Any side the link names but this tab cannot use keeps its default, and the user is told rather than left
+    // to notice: a name the site does not list (quoted only if it reads as an asset), a pair split across tabs,
+    // or the same asset on both sides outside the PRIVATE tab's Send mode.
+    const errors = new Set<string>()
+    for (const token of [sell && !sellLinked ? sell : null, buy && !buyLinked ? buy : null]) {
+      if (!token) continue
+      const label = linkAssetLabel(token)
+      errors.add(label ? t('error.linkAssetUnknown', { asset: label }) : t('error.linkAssetUnknownGeneric'))
+    }
+    if (
+      (sellLinked && sellAsset?.identifier !== sellLinked.identifier) ||
+      (buyLinked && buyAsset?.identifier !== buyLinked.identifier) ||
+      (!isPrivateSend && sellLinked && sellLinked.identifier === buyLinked?.identifier)
+    ) {
+      errors.add(t('error.linkPairUnavailable'))
+    }
+    errors.forEach(error => toast.error(error))
 
     if (sellAsset) setAssetFrom(sellAsset)
     if (buyAsset && buyAsset.identifier !== sellAsset?.identifier) setAssetTo(buyAsset)
+
+    // An amount only rides on a pair the link names in full and this tab offers, never on a default, and never
+    // in Send mode (picked before the list loaded): it holds one asset, so the amount would count in the wrong one.
+    if (
+      !isPrivateSend &&
+      sellLinked &&
+      buyLinked &&
+      sellLinked.identifier !== buyLinked.identifier &&
+      sellAsset?.identifier === sellLinked.identifier &&
+      buyAsset?.identifier === buyLinked.identifier
+    ) {
+      const amount = parseLinkAmount(linkAmount.current, sellLinked.decimals)
+      if (amount) setAmountFrom(amount)
+    }
 
     initialized.current = true
   }, [
@@ -98,9 +172,14 @@ export const useUrlParams = () => {
     searchParams,
     isWidget,
     urlTabApplied,
+    isPrivateUrl,
+    isPrivateSwap,
+    isPrivateSend,
     setAssetFrom,
     setAssetTo,
-    setIsPrivateSwap
+    setAmountFrom,
+    setIsPrivateSwap,
+    t
   ])
 
   // Sync URL on user-driven asset and tab changes (skip the first sync after init so `/` stays clean,
