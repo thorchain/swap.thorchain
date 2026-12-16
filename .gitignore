@@ -21,6 +21,7 @@ sdk/python/**/__pycache__/
 # production
 /build
 /scripts
+.deploy
 
 # misc
 .DS_Store
