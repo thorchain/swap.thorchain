@@ -105,8 +105,12 @@ const NATIVE_TOKEN: RobinhoodToken = {
   ticker: ROBINHOOD_NATIVE_TICKER
 }
 
+// The asset list waits for this one: a CDN that accepts the request and never answers must not
+// leave the picker empty. Past this, the chain falls back to its gas asset alone.
+const LIST_TIMEOUT_MS = 8_000
+
 const fetchJson = async (url: string): Promise<any> => {
-  const res = await fetch(url)
+  const res = await fetch(url, { signal: AbortSignal.timeout(LIST_TIMEOUT_MS) })
   if (!res.ok) throw new Error(`${url} answered ${res.status}`)
   return res.json()
 }

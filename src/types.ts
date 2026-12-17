@@ -18,6 +18,8 @@ export type AggregatorProvider = {
   executionType?: SwapExecutionMethod
   // The chains it serves, as chain ids. An aggregator quotes every token on them, listed in the catalog or not.
   supportedChainIds?: string[]
+  // How many catalog tokens it lists. 0 for one that keeps no list and quotes any token on its chains.
+  count?: number
   privacy?: 'none' | 'basic'
   // How the provider's own support is reached: { email?, telegram?, ... }.
   contacts?: Record<string, string> | null

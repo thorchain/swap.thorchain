@@ -127,6 +127,7 @@
     },
     "warning": {
       "highPriceImpact": "Eu entendo que o impacto no preço é adicional à tolerância de slippage. Aceito o alto impacto no preço desta troca",
+      "unknownPriceImpact": "Não há um preço de mercado confiável para este par, por isso o impacto no preço não pode ser exibido. Aceito que posso receber muito menos do que o valor que envio",
       "otherExchange": "Reconheço que a troca é feita através de {exchange}, porque a rota está atualmente indisponível na THORChain.",
       "highPriceImpactPrivate": "Compreendo que o montante recebido é bastante inferior ao valor do montante enviado e aceito esse custo nesta troca privada",
       "sendExact": "Eu entendo que devo enviar exatamente a quantia especificada de uma carteira de autocustódia. Entendo que enviar de uma carteira de smart contract, endereço de exchange, endereço delegado ou uma carteira EIP 7702 resultará em",
@@ -165,7 +166,10 @@
       "preflightRequest": "Falha ao validar a solicitação",
       "minAmountNoWallet": "A quantia mínima de troca sem uma carteira conectada é {amount} {ticker}",
       "unknown": "Erro desconhecido",
-      "memolessHalted": "A troca no Modo de Carteira Externa está pausada no momento. Conecte uma carteira {chain} para trocar."
+      "memolessHalted": "A troca no Modo de Carteira Externa está pausada no momento. Conecte uma carteira {chain} para trocar.",
+      "linkAssetUnknown": "Este link indica {asset}, que este site não lista. Verifique o par antes de trocar.",
+      "linkAssetUnknownGeneric": "Este link indica um ativo que este site não encontrou, por isso foi usado um ativo padrão. Verifique o par antes de trocar.",
+      "linkPairUnavailable": "O par deste link não pode ser trocado aqui, por isso foi usado um ativo padrão. Verifique o par antes de trocar."
     },
     "expiry": {
       "title": "Configurar tempo de expiração",

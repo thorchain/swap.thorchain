@@ -127,6 +127,7 @@
     },
     "warning": {
       "highPriceImpact": "Tôi hiểu rằng tác động giá là khoản bổ sung ngoài dung sai Slippage. Tôi chấp nhận tác động giá cao trên giao dịch hoán đổi này",
+      "unknownPriceImpact": "Không có giá thị trường đáng tin cậy cho cặp này nên không thể hiển thị tác động giá. Tôi chấp nhận rằng tôi có thể nhận được ít hơn nhiều so với giá trị tôi gửi",
       "otherExchange": "Tôi xác nhận giao dịch hoán đổi này được thực hiện qua {exchange}, vì tuyến này hiện không khả dụng trên THORChain.",
       "highPriceImpactPrivate": "Tôi hiểu rằng số tiền nhận được thấp hơn nhiều so với giá trị số tiền đã gửi, và tôi chấp nhận chi phí đó cho giao dịch riêng tư này",
       "sendExact": "Tôi hiểu rằng tôi phải gửi chính xác số lượng đã chỉ định từ một ví tự lưu ký. Tôi hiểu rằng gửi từ ví hợp đồng thông minh, địa chỉ sàn giao dịch, địa chỉ được ủy quyền hoặc ví EIP 7702 sẽ dẫn đến",
@@ -165,7 +166,10 @@
       "preflightRequest": "Không thể kiểm tra trước yêu cầu",
       "minAmountNoWallet": "Số lượng hoán đổi tối thiểu khi chưa kết nối ví là {amount} {ticker}",
       "unknown": "Lỗi không xác định",
-      "memolessHalted": "Hoán đổi ở Chế độ Ví Ngoài đang tạm dừng. Hãy kết nối ví {chain} để hoán đổi."
+      "memolessHalted": "Hoán đổi ở Chế độ Ví Ngoài đang tạm dừng. Hãy kết nối ví {chain} để hoán đổi.",
+      "linkAssetUnknown": "Liên kết này nêu {asset}, tài sản mà trang này không niêm yết. Hãy kiểm tra cặp trước khi hoán đổi.",
+      "linkAssetUnknownGeneric": "Liên kết này nêu một tài sản mà trang này không tìm thấy nên tài sản mặc định đã được dùng. Hãy kiểm tra cặp trước khi hoán đổi.",
+      "linkPairUnavailable": "Cặp trong liên kết này không thể hoán đổi với nhau tại đây nên tài sản mặc định đã được dùng. Hãy kiểm tra cặp trước khi hoán đổi."
     },
     "expiry": {
       "title": "Thiết lập thời gian hết hạn",

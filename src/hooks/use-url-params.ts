@@ -1,11 +1,12 @@
 'use client'
 
 import { usePathname, useSearchParams } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 import { Asset } from '@/components/swap/asset'
 import { isAssetInMode, useAssets } from '@/hooks/use-assets'
+import { useExtraAssetsByIdentifier } from '@/hooks/use-extra-assets'
 import { linkAssetLabel, parseLinkAmount } from '@/lib/swap-link'
 import { useIsPrivateSend, useIsPrivateSwap, useSetIsPrivateSwap } from '@/store/private-swap-store'
 import { useSwapStore } from '@/store/swap-store'
@@ -23,8 +24,10 @@ const isNativeAsset = (asset: Asset) => asset.chain === asset.ticker && !asset.i
 
 // URL slug: bare ticker for gas assets, identifier without the contract-address suffix otherwise
 const toSlug = (asset: Asset) => {
-  if (isNativeAsset(asset)) return asset.ticker
   const { address, identifier } = asset
+  // An unlisted token is one of many with its ticker, and is found again only by its contract.
+  if (asset.unlisted) return identifier
+  if (isNativeAsset(asset)) return asset.ticker
   if (!address) return identifier
   const suffix = `-${address.toLowerCase()}`
   return identifier.toLowerCase().endsWith(suffix) ? identifier.slice(0, identifier.length - suffix.length) : identifier
@@ -72,7 +75,22 @@ export const useUrlParams = () => {
   const searchParams = useSearchParams()
   const isWidget = pathname.startsWith('/widget')
   // Every listed asset, not just this tab's: a link may name one that only the other tab offers.
-  const { assets } = useAssets()
+  const { assets: listedAssets } = useAssets()
+  // A link can also name a token outside the list, by its whole identifier (see `toSlug`): those are
+  // looked up before the pair is applied, so a reload or a shared link keeps the token it names.
+  const linked = useMemo(() => {
+    if (!listedAssets?.length) return []
+    const { sell, buy } = readPair(pathname, searchParams)
+    // Also one the list carries for the PRIVATE tab alone: on SWAP the same identifier is the token as
+    // the open providers quote it (see `useExtraAssetBuilder`), and a reload there must find that one.
+    const swapAssets = listedAssets.filter(asset => isAssetInMode(asset, false))
+    return [sell, buy].filter((token): token is string => !!token && !findAsset(swapAssets, token))
+  }, [listedAssets, pathname, searchParams])
+  const { assets: linkedAssets, isLoading: linkedLoading } = useExtraAssetsByIdentifier(linked)
+  const assets = useMemo(
+    () => (listedAssets && linkedAssets.length ? [...listedAssets, ...linkedAssets] : listedAssets),
+    [listedAssets, linkedAssets]
+  )
   const { assetFrom, assetTo, hasHydrated, setAssetFrom, setAssetTo, setAmountFrom } = useSwapStore()
   const isPrivateSwap = useIsPrivateSwap()
   const isPrivateSend = useIsPrivateSend()
@@ -103,7 +121,7 @@ export const useUrlParams = () => {
       setUrlTabApplied(true)
       return setIsPrivateSwap(true)
     }
-    if (!assets?.length || !hasHydrated) return
+    if (!assets?.length || !hasHydrated || linkedLoading) return
 
     const modeAssets = assets.filter(a => isAssetInMode(a, isPrivateSwap))
     const { sell, buy } = readPair(pathname, searchParams)
@@ -167,6 +185,7 @@ export const useUrlParams = () => {
     initialized.current = true
   }, [
     assets,
+    linkedLoading,
     hasHydrated,
     pathname,
     searchParams,

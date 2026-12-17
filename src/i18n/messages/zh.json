@@ -127,6 +127,7 @@
     },
     "warning": {
       "highPriceImpact": "我理解价格影响是在Slippage容差之外的额外部分。我接受本次兑换的高价格影响。",
+      "unknownPriceImpact": "该交易对没有可靠的市场价格，因此无法显示价格影响。我接受实际收到的金额可能远低于我发送的价值。",
       "otherExchange": "我已知悉此兑换将通过 {exchange} 进行，因为该路径目前无法在 THORChain 上使用。",
       "highPriceImpactPrivate": "我明白收到的数量远低于发送数量的价值，并接受本次隐私兑换的这一成本",
       "sendExact": "我理解我必须从自托管钱包发送精确的指定金额。我理解从Smart Contract钱包、交易所地址、委托地址或EIP 7702钱包发送将导致",
@@ -165,7 +166,10 @@
       "preflightRequest": "预检请求失败",
       "minAmountNoWallet": "未连接钱包时的最小兑换金额为{amount} {ticker}",
       "unknown": "未知错误",
-      "memolessHalted": "外部钱包模式的交换当前已暂停。请连接 {chain} 钱包进行交换。"
+      "memolessHalted": "外部钱包模式的交换当前已暂停。请连接 {chain} 钱包进行交换。",
+      "linkAssetUnknown": "此链接指定了{asset}，但本站未收录该资产。兑换前请检查交易对。",
+      "linkAssetUnknownGeneric": "此链接指定的资产本站无法找到，因此已使用默认资产。兑换前请检查交易对。",
+      "linkPairUnavailable": "此链接中的交易对无法在此处兑换，因此已使用默认资产。兑换前请检查交易对。"
     },
     "expiry": {
       "title": "设置到期时间",

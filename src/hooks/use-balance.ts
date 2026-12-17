@@ -50,6 +50,31 @@ const getTrc20Balance = async (wallet: { address: string; tronWeb?: any }, contr
   }
 }
 
+// A Solana token's balance read by its mint, across every token account the owner has for it; undefined
+// when it cannot be read. The SDK's own scan lists the classic token program's accounts only, so a
+// Token-2022 mint (the tokenized stocks, among others) is missing from it however much is held.
+// The answer names the mint's own decimals, and those are the ones used: an asset can carry another
+// rail's (a PRIVATE-tab catalog entry counts PYTH in 8, the chain in 6).
+const getSplBalance = async (owner: string, mint: string): Promise<{ amount: bigint; decimals: number } | undefined> => {
+  try {
+    const res = await fetch('/api/solana', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getTokenAccountsByOwner', params: [owner, { mint }, { encoding: 'jsonParsed' }] })
+    })
+    const accounts = (await res.json())?.result?.value
+    if (!res.ok || !Array.isArray(accounts)) return undefined
+
+    const held = accounts.map((account: any) => account?.account?.data?.parsed?.info?.tokenAmount)
+    const decimals = held.find((tokenAmount: any) => typeof tokenAmount?.decimals === 'number')?.decimals
+    if (decimals === undefined) return undefined
+
+    return { amount: held.reduce((sum: bigint, tokenAmount: any) => sum + BigInt(tokenAmount?.amount ?? 0), 0n), decimals }
+  } catch {
+    return undefined
+  }
+}
+
 export const useBalance = (): UseBalance => {
   const uSwap = getUSwap()
   const assetFrom = useAssetFrom()
@@ -86,6 +111,12 @@ export const useBalance = (): UseBalance => {
 
       const finder = (b: AssetValue) => {
         if (thorKey) return thorBalanceKey(b) === thorKey
+
+        // A token outside the catalog is the same token by its contract, whatever ticker the wallet's
+        // own lookup gave it (an unknown Solana mint has none).
+        if (assetFrom.unlisted && assetFrom.address && b.address) {
+          return b.chain === assetFrom.chain && b.address.toLowerCase() === assetFrom.address.toLowerCase()
+        }
 
         const symbolPart = b.isSynthetic || b.isTradeAsset ? b.ticker : b.symbol
         // Secured Assets are addressed as bare "<CHAIN>-<SYMBOL>" without a chain prefix.
@@ -144,6 +175,12 @@ export const useBalance = (): UseBalance => {
         } catch {
           // Leave value as-is if the on-chain read fails; the aggregator result still stands.
         }
+      }
+
+      // The wallet's list has no entry for a mint outside the classic token program: ask for it by mint.
+      if (!value.gt(0) && assetFrom.chain === Chain.Solana && assetFrom.address) {
+        const held = await getSplBalance(wallet.address, assetFrom.address)
+        if (held?.amount) value = AssetValue.from({ asset: assetFrom.identifier, fromBaseDecimal: held.decimals, value: held.amount.toString() })
       }
 
       const estimateFee = async () => {

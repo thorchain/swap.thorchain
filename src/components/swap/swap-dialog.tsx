@@ -58,11 +58,19 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
 
   const priceImpact = resolvePriceImpact(quote, rateFrom, rateTo)
   const requiresHighPriceImpactAcceptance = !isLimitSwap && !!priceImpact && priceImpact.gt(2)
+  // With no USD price for one side, and no figure from the route itself, the impact cannot be worked
+  // out - which is the case for the thinnest tokens, where it is largest. Said, and accepted, rather
+  // than left as a confirm screen that simply has no price impact on it.
+  const priceImpactUnknown = !isLimitSwap && !!quote && !quote.meta?.slippageBps && (!rateFrom || !rateTo)
+  const [unknownPriceImpactAccepted, setUnknownPriceImpactAccepted] = useState(false)
   const requiresExchangeAcknowledgement = needsExchangeAcknowledgement(quote?.providers[0])
   // Sent short of its network fee, a Tron contract call reverts and still burns what it could pay.
   const tronGasShortfall = useTronGasShortfall(quote)
   const confirmBlocked =
-    (requiresHighPriceImpactAcceptance && !highPriceImpactAccepted) || (requiresExchangeAcknowledgement && !exchangeAcknowledged) || !!tronGasShortfall
+    (requiresHighPriceImpactAcceptance && !highPriceImpactAccepted) ||
+    (priceImpactUnknown && !unknownPriceImpactAccepted) ||
+    (requiresExchangeAcknowledgement && !exchangeAcknowledged) ||
+    !!tronGasShortfall
 
   const onConfirm = () => {
     if (!quote || !assetFrom || !assetTo || !selectedAccount) return
@@ -166,6 +174,13 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
                   checked={highPriceImpactAccepted}
                   onCheckedChange={setHighPriceImpactAccepted}
                   text={isHoudiniProvider(provider) ? t('warning.highPriceImpactPrivate') : t('warning.highPriceImpact')}
+                />
+              )}
+              {priceImpactUnknown && (
+                <SwapAddressWarning
+                  checked={unknownPriceImpactAccepted}
+                  onCheckedChange={setUnknownPriceImpactAccepted}
+                  text={t('warning.unknownPriceImpact')}
                 />
               )}
               <GenericButton colorType="3" size="large" className="w-full" onClick={() => onConfirm()} disabled={!quote || submitting || confirmBlocked}>

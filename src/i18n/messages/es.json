@@ -127,6 +127,7 @@
     },
     "warning": {
       "highPriceImpact": "Entiendo que el impacto en el precio es adicional a la tolerancia de Slippage. Acepto el alto impacto en el precio de este intercambio.",
+      "unknownPriceImpact": "No hay un precio de mercado fiable para este par, por lo que no se puede mostrar el impacto en el precio. Acepto que puedo recibir mucho menos que el valor que envío.",
       "otherExchange": "Reconozco que el intercambio se realiza a través de {exchange}, porque la ruta no está disponible actualmente en THORChain.",
       "highPriceImpactPrivate": "Entiendo que el importe recibido es muy inferior al valor del importe enviado y acepto ese coste para este swap privado",
       "sendExact": "Entiendo que debo enviar exactamente el monto especificado desde una billetera de autocustodia. Entiendo que enviar desde una billetera de Smart Contract, una dirección de exchange, una dirección delegada o una billetera EIP 7702 resultará en",
@@ -165,7 +166,10 @@
       "preflightRequest": "No se pudo verificar la solicitud",
       "minAmountNoWallet": "El monto mínimo de intercambio sin una billetera conectada es {amount} {ticker}",
       "unknown": "Error desconocido",
-      "memolessHalted": "Los swaps en Modo Billetera Externa están pausados en este momento. Conecta una billetera de {chain} para hacer swap."
+      "memolessHalted": "Los swaps en Modo Billetera Externa están pausados en este momento. Conecta una billetera de {chain} para hacer swap.",
+      "linkAssetUnknown": "Este enlace indica {asset}, que este sitio no incluye. Revisa el par antes de intercambiar.",
+      "linkAssetUnknownGeneric": "Este enlace indica un activo que este sitio no pudo encontrar, por lo que se usó un activo predeterminado. Revisa el par antes de intercambiar.",
+      "linkPairUnavailable": "El par de este enlace no se puede intercambiar aquí, por lo que se usó un activo predeterminado. Revisa el par antes de intercambiar."
     },
     "expiry": {
       "title": "Configurar tiempo de expiración",

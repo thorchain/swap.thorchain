@@ -127,6 +127,7 @@
     },
     "warning": {
       "highPriceImpact": "Saya memahami bahwa price impact merupakan tambahan dari toleransi slippage. Saya menerima price impact tinggi pada swap ini",
+      "unknownPriceImpact": "Tidak ada harga pasar yang andal untuk pasangan ini, sehingga price impact tidak dapat ditampilkan. Saya menerima bahwa saya mungkin menerima jauh lebih sedikit dari nilai yang saya kirim",
       "otherExchange": "Saya memahami bahwa swap ini diproses melalui {exchange}, karena rute tersebut saat ini tidak tersedia di THORChain.",
       "highPriceImpactPrivate": "Saya memahami jumlah yang diterima jauh di bawah nilai jumlah yang dikirim, dan saya menerima biaya tersebut untuk swap privat ini",
       "sendExact": "Saya memahami bahwa saya harus mengirim tepat sebesar jumlah yang ditentukan dari dompet self-custody. Saya memahami bahwa mengirim dari dompet smart contract, alamat bursa, alamat yang didelegasikan, atau dompet EIP 7702, akan mengakibatkan",
@@ -165,7 +166,10 @@
       "preflightRequest": "Gagal melakukan preflight permintaan",
       "minAmountNoWallet": "Jumlah swap minimum tanpa dompet yang terhubung adalah {amount} {ticker}",
       "unknown": "Kesalahan tidak diketahui",
-      "memolessHalted": "Swap dalam Mode Dompet Eksternal sedang dijeda saat ini. Hubungkan dompet {chain} untuk melakukan swap."
+      "memolessHalted": "Swap dalam Mode Dompet Eksternal sedang dijeda saat ini. Hubungkan dompet {chain} untuk melakukan swap.",
+      "linkAssetUnknown": "Tautan ini menyebut {asset}, yang tidak terdaftar di situs ini. Periksa pasangannya sebelum melakukan swap.",
+      "linkAssetUnknownGeneric": "Tautan ini menyebut aset yang tidak dapat ditemukan situs ini, sehingga aset default digunakan. Periksa pasangannya sebelum melakukan swap.",
+      "linkPairUnavailable": "Pasangan pada tautan ini tidak dapat di-swap di sini, sehingga aset default digunakan. Periksa pasangannya sebelum melakukan swap."
     },
     "expiry": {
       "title": "Atur waktu kedaluwarsa",

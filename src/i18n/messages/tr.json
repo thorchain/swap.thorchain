@@ -127,6 +127,7 @@
     },
     "warning": {
       "highPriceImpact": "Fiyat etkisinin Slippage toleransına ek olduğunu anlıyorum. Bu takastaki yüksek fiyat etkisini kabul ediyorum.",
+      "unknownPriceImpact": "Bu çift için güvenilir bir piyasa fiyatı yok, bu nedenle fiyat etkisi gösterilemiyor. Gönderdiğim değerden çok daha azını alabileceğimi kabul ediyorum.",
       "otherExchange": "Rota şu anda THORChain üzerinde kullanılamadığı için takasın {exchange} üzerinden gerçekleştiğini kabul ediyorum.",
       "highPriceImpactPrivate": "Alınan miktarın, gönderilen miktarın değerinin çok altında olduğunu anlıyorum ve bu özel takas için söz konusu maliyeti kabul ediyorum",
       "sendExact": "Belirtilen tutarı bir öz saklamalı cüzdandan tam olarak göndermem gerektiğini anlıyorum. Bir Smart Contract cüzdanından, borsa adresinden, yetkilendirilmiş adresten veya EIP 7702 cüzdanından göndermek",
@@ -165,7 +166,10 @@
       "preflightRequest": "Ön kontrol isteği başarısız oldu",
       "minAmountNoWallet": "Bağlı cüzdan olmadan minimum takas tutarı {amount} {ticker}'dir",
       "unknown": "Bilinmeyen Hata",
-      "memolessHalted": "Harici Cüzdan Modu ile takas şu anda duraklatıldı. Takas yapmak için bir {chain} cüzdanı bağlayın."
+      "memolessHalted": "Harici Cüzdan Modu ile takas şu anda duraklatıldı. Takas yapmak için bir {chain} cüzdanı bağlayın.",
+      "linkAssetUnknown": "Bu bağlantı, bu sitede listelenmeyen {asset} varlığını belirtiyor. Takastan önce çifti kontrol et.",
+      "linkAssetUnknownGeneric": "Bu bağlantı, bu sitenin bulamadığı bir varlığı belirtiyor; bu nedenle varsayılan bir varlık kullanıldı. Takastan önce çifti kontrol et.",
+      "linkPairUnavailable": "Bu bağlantıdaki çift burada takas edilemiyor; bu nedenle varsayılan bir varlık kullanıldı. Takastan önce çifti kontrol et."
     },
     "expiry": {
       "title": "Sona Erme Süresini Ayarla",

@@ -15,4 +15,6 @@ export interface Asset {
   providers: ProviderName[]
   shortCode?: string
   ticker: string
+  // Not in the aggregator's catalog: taken from an outside token list (src/lib/extra-tokens.ts).
+  unlisted?: boolean
 }

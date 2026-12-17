@@ -68,6 +68,24 @@ no room for.
 
 - Assets come from `/v3/tokens/all` (`useAssets`, which loads the provider list and the Robinhood token list alongside it); each token names the
   providers that list it.
+- Tokens the aggregator quotes but does not list (`src/lib/extra-tokens.ts`): 1inch, Uniswap, LI.FI and Jupiter publish no list (`count: 0` in
+  `/providers`) and quote any contract on their chains. On Ethereum, BSC, Base, Arbitrum, Polygon, Optimism, Avalanche and Solana the picker
+  offers LI.FI's token list beyond the catalog, kept to what LI.FI marks `verified`. This app's server fetches it (`src/lib/token-lists.ts`:
+  one upstream request an hour, held in memory, CoinGecko's lists filling missing logos) and serves it from `/api/tokens/<chain>` when that
+  chain is opened in the picker, and from `/api/tokens?q=` for a search on "All Chains" or a link naming such a token. It is never loaded with
+  the page. `src/hooks/use-extra-assets.ts` turns the rows into assets flagged `unlisted`, with the chain's open providers (`openProvidersOf`). An
+  unlisted token's URL slug is its whole identifier, its price comes from DexScreener, and its balance is matched by contract.
+- A catalog token only the private rail lists stays on the PRIVATE tab, as its catalog entry. Where the list above has the same contract, SWAP
+  offers the list's row instead, so one identifier can name two assets, one per tab. They are not interchangeable: the catalog entry's decimals
+  are Houdini's and not always the chain's (PYTH is 8 there and 6 on Solana), so a public request never uses that entry: the SWAP row carries
+  the chain's decimals and is quoted by contract. A private-only token the list does not have (PYTH itself) is not on SWAP. Switching to
+  PRIVATE and back keeps the token within a visit (`swapRows` in `swap.tsx`).
+- A route with no USD price for one side and no `slippageBps` has no price impact to show: the confirm screen says so and asks for it to be
+  accepted (`warning.unknownPriceImpact`).
+- An unlisted token goes to `/rate` and `/preview` by contract alone, `SOL.<mint>` or `OP.0X...` (`wireIdentifier`): with a ticker in front the
+  server refuses a Solana mint it cannot look up, and an EVM ticker with a dot in it (`OP.USDC.E-0X...`). Unlisted means not listed for a
+  public provider; a PRIVATE request is never respelled. The server answers by contract too, and `requestCase` puts the asked-for identifier
+  back. Being listed by LI.FI does not mean a route exists: roughly half of a sample returned no route at a small size.
 - Robinhood Chain (`src/lib/robinhood/`) is quoted by the aggregator but absent from its catalog: `useAssets` appends CoinGecko's token list for it
   and attaches the providers that serve chain id 4663. Its gas asset goes to the aggregator as the EIP-7528 sentinel address
   (`toAggregatorIdentifier`), its balances come from the chain's own RPC, and its tokens are priced by DexScreener. The chain itself

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import { AssetValue, USwapNumber } from '@tcswap/core'
 import { chainLabel } from '@/components/connect-wallet/config'
@@ -49,6 +49,8 @@ export const Swap = () => {
   const isPrivateSend = useIsPrivateSend()
   const pairKey = useSwapStore(state => `${state.assetFrom?.identifier}|${state.assetTo?.identifier}`)
   const { assets } = useAssets()
+  // The SWAP rows the PRIVATE tab replaced with its own entry of the same identifier, in this visit.
+  const swapRows = useRef(new Map<string, Asset>())
   const { valueFrom } = useSwap()
   const { quote } = useQuote()
   const isMemolessHalted = useIsMemolessHalted()
@@ -83,9 +85,15 @@ export const Swap = () => {
     const saved = useSwapStore.getState()
     // The pair is persisted as whole assets, so a saved one can predate the list it came from (e.g. a
     // Tron or Solana token saved with the catalog's upper-cased address): take the list's own entry.
+    // An unlisted token on SWAP/LIMIT is not traded for an entry the list carries under the same
+    // identifier for the PRIVATE tab alone: that one is another rail's. It takes over when its tab
+    // opens, and the SWAP row it stood in for is kept, to be put back when the tab is left again.
     const current = (asset?: Asset) => {
       const id = asset?.identifier.toLowerCase()
-      return (id && assets.find(a => a.identifier.toLowerCase() === id)) || asset
+      const match = id ? assets.find(a => a.identifier.toLowerCase() === id) : undefined
+      if (!id || !match || isAssetInMode(match, false)) return match ?? asset
+      if (asset?.unlisted) swapRows.current.set(id, asset)
+      return isPrivateTab ? match : (swapRows.current.get(id) ?? asset)
     }
     const assetFrom = current(saved.assetFrom)
     const assetTo = current(saved.assetTo)

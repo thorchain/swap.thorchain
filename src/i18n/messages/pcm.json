@@ -127,6 +127,7 @@
     },
     "warning": {
       "highPriceImpact": "I understand say di price impact dey on top di slippage tolerance. I accept di high price impact on dis swap",
+      "unknownPriceImpact": "No market price wey we fit trust dey for dis pair, so we no fit show di price impact. I accept say I fit receive far less than di value wey I send",
       "otherExchange": "I gree say di swap dey pass through {exchange}, because di route no dey available for THORChain for now.",
       "highPriceImpactPrivate": "I understand say di amount wey I go collect dey well below di value of wetin I send, and I accept dat cost for dis private swap",
       "sendExact": "I understand say I must send exactly di amount wey dem talk from a self-custody wallet. I understand say if I send from a smart contract wallet, exchange address, delegated address, or EIP 7702 wallet, e go cause",
@@ -165,7 +166,10 @@
       "preflightRequest": "E no fit preflight di request",
       "minAmountNoWallet": "Minimum swap amount without wallet wey connect na {amount} {ticker}",
       "unknown": "Error wey we no sabi",
-      "memolessHalted": "Swap for External Wallet Mode don pause now now. Connect {chain} wallet make you fit swap."
+      "memolessHalted": "Swap for External Wallet Mode don pause now now. Connect {chain} wallet make you fit swap.",
+      "linkAssetUnknown": "Dis link mention {asset}, wey dis site no list. Check di pair before you swap.",
+      "linkAssetUnknownGeneric": "Dis link mention asset wey dis site no fit find, so we use default asset. Check di pair before you swap.",
+      "linkPairUnavailable": "Di pair for dis link no fit swap together for here, so we use default asset. Check di pair before you swap."
     },
     "expiry": {
       "title": "Set Up Expiration Time",

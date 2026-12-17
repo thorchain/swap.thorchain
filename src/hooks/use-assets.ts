@@ -5,6 +5,7 @@ import { Asset } from '@/components/swap/asset'
 import { getAllTokens, getProviders, PRIVATE_PROVIDER } from '@/lib/aggregator'
 import { fetchRobinhoodTokens } from '@/lib/robinhood/asset-list'
 import { useIsPrivateSwap } from '@/store/private-swap-store'
+import { AggregatorProvider } from '@/types'
 
 // Whose listing makes an asset selectable in the current tab: the private provider alone on PRIVATE,
 // any other provider the aggregator names on SWAP/LIMIT. An asset both list appears in both.
@@ -12,6 +13,13 @@ export const isAssetInMode = (asset: Asset, isPrivateSwap: boolean): boolean => 
   const providers = asset.providers ?? []
   return isPrivateSwap ? providers.includes(PRIVATE_PROVIDER) : providers.some(p => p !== PRIVATE_PROVIDER)
 }
+
+// The public providers that quote any token on a chain: the ones that publish no list of their own
+// (`count: 0` - 1inch, Uniswap, LI.FI, Jupiter). One that does publish a list quotes that list.
+export const openProvidersOf = (providers: AggregatorProvider[], chainId: string): ProviderName[] =>
+  providers
+    .filter(p => p.privacy !== 'basic' && p.count === 0 && !p.suspended && p.supportedChainIds?.includes(chainId))
+    .map(p => p.provider as ProviderName)
 
 // `geckoMap`: an asset's identifier (lower-cased) to its CoinGecko id, for pricing (useRates).
 export const useAssets = (): { assets?: Asset[]; geckoMap?: Record<string, string>; isLoading: boolean } => {

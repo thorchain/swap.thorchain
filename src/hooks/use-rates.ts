@@ -1,5 +1,5 @@
 import { useMemo, useRef } from 'react'
-import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query'
+import { keepPreviousData, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
 import { USwapNumber } from '@tcswap/core'
 import { ProviderName } from '@tcswap/helpers'
 import { QuoteResponseRoute } from '@tcswap/helpers/api'
@@ -30,6 +30,9 @@ const POOL_PRICES_KEY = ['thorchain-pool-prices']
 
 // Robinhood Chain settles in ETH: in the pools its gas asset is priced as ETH itself.
 const poolKey = (key: string) => (key === ROBINHOOD_NATIVE_IDENTIFIER.toLowerCase() ? 'eth.eth' : key)
+
+// DexScreener's name for the chains whose unlisted tokens it prices here.
+const DEXSCREENER_CHAINS: Record<string, string> = { BSC: 'bsc', BASE: 'base', ARB: 'arbitrum', POL: 'polygon', OP: 'optimism', AVAX: 'avalanche' }
 
 // How long a price is used before it is fetched again.
 const PRICE_TTL = 3 * 60_000
@@ -225,6 +228,31 @@ export const useRates = (identifiers: string[], provider?: ProviderName): { rate
     retry: false
   })
 
+  // A token outside the catalog on one of these chains (src/lib/extra-tokens.ts) has no pool, and
+  // DexScreener is its only price. Asked for whatever the token, as Ethereum and Solana are above: a
+  // CoinGecko id is no promise of a price (the catalog gives many tokens the id `not-matched`), and
+  // a price from the pools or the market is used first where there is one.
+  const otherChainAddresses = useMemo(() => {
+    const byChain = new Map<string, string[]>()
+    for (const id of identifiers) {
+      const slug = DEXSCREENER_CHAINS[id.slice(0, id.indexOf('.')).toUpperCase()]
+      if (!slug || !id.includes('-')) continue
+      byChain.set(slug, [...(byChain.get(slug) ?? []), id.split('-').pop()!.toLowerCase()])
+    }
+    return Array.from(byChain, ([slug, addresses]) => ({ slug, addresses: addresses.sort() }))
+  }, [identifiers])
+
+  const dexScreenerOther = useQueries({
+    queries: otherChainAddresses.map(({ slug, addresses }) => ({
+      queryKey: ['dexscreener-tokens', slug, addresses.join(',')],
+      queryFn: () => getDexScreenerTokens(addresses, slug),
+      staleTime: 3 * 60_000,
+      refetchOnMount: false,
+      refetchOnWindowFocus: false,
+      retry: false
+    }))
+  })
+
   // The assets to ask the market about. None on a native route. With no route the pools come first,
   // so only what they do not price is asked for - once they have answered (or failed to).
   const geckoTargets = useMemo(() => {
@@ -320,6 +348,17 @@ export const useRates = (identifiers: string[], provider?: ProviderName): { rate
     }
   }
 
+  dexScreenerOther.forEach(({ data }, index) => {
+    if (!data) return
+    const slug = otherChainAddresses[index]?.slug
+    for (const id of identifiers) {
+      if (DEXSCREENER_CHAINS[id.slice(0, id.indexOf('.')).toUpperCase()] !== slug || !id.includes('-')) continue
+      const info = data[id.split('-').pop()!.toLowerCase()]
+      if (info?.price && !rates[id]) rates[id] = new USwapNumber(info.price)
+      if (info?.logo) logos[id] = info.logo
+    }
+  })
+
   if (dexScreenerNearData) {
     nearContracts.forEach((contract, id) => {
       const info = dexScreenerNearData[contract]
@@ -342,6 +381,7 @@ export const useRates = (identifiers: string[], provider?: ProviderName): { rate
       dexScreenerEthPending ||
       dexScreenerNearPending ||
       dexScreenerRobinhoodPending ||
+      dexScreenerOther.some(query => query.isLoading) ||
       (geckoIds.length > 0 && geckoLoading) ||
       identifiers.length === 0
   }

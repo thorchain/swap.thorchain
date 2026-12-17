@@ -54,8 +54,14 @@ export const InstantSwapDialog = ({ provider, isOpen, onOpenChange }: InstantSwa
 
   const priceImpact = resolvePriceImpact(quote, rateFrom, rateTo)
   const requiresHighPriceImpactAcceptance = !!priceImpact && priceImpact.gt(2)
+  // No USD price for one side and no figure from the route: the impact cannot be shown, so it is said (see SwapDialog).
+  const priceImpactUnknown = !!quote && !quote.meta?.slippageBps && (!rateFrom || !rateTo)
+  const [unknownPriceImpactAccepted, setUnknownPriceImpactAccepted] = useState(false)
   const requiresExchangeAcknowledgement = needsExchangeAcknowledgement(quote?.providers[0])
-  const confirmBlocked = (requiresHighPriceImpactAcceptance && !highPriceImpactAccepted) || (requiresExchangeAcknowledgement && !exchangeAcknowledged)
+  const confirmBlocked =
+    (requiresHighPriceImpactAcceptance && !highPriceImpactAccepted) ||
+    (priceImpactUnknown && !unknownPriceImpactAccepted) ||
+    (requiresExchangeAcknowledgement && !exchangeAcknowledged)
 
   if (!assetFrom || !assetTo) return null
 
@@ -165,6 +171,13 @@ export const InstantSwapDialog = ({ provider, isOpen, onOpenChange }: InstantSwa
                   checked={highPriceImpactAccepted}
                   onCheckedChange={setHighPriceImpactAccepted}
                   text={isHoudiniProvider(provider) ? t('warning.highPriceImpactPrivate') : t('warning.highPriceImpact')}
+                />
+              )}
+              {priceImpactUnknown && (
+                <SwapAddressWarning
+                  checked={unknownPriceImpactAccepted}
+                  onCheckedChange={setUnknownPriceImpactAccepted}
+                  text={t('warning.unknownPriceImpact')}
                 />
               )}
               <GenericButton

@@ -127,6 +127,7 @@
     },
     "warning": {
       "highPriceImpact": "Ich verstehe, dass die Preisauswirkung zusätzlich zur Slippage-Toleranz hinzukommt. Ich akzeptiere die hohe Preisauswirkung bei diesem Swap",
+      "unknownPriceImpact": "Für dieses Paar ist kein verlässlicher Marktpreis verfügbar, daher kann die Preisauswirkung nicht angezeigt werden. Ich akzeptiere, dass ich möglicherweise deutlich weniger erhalte als den Wert, den ich sende",
       "otherExchange": "Ich bestätige, dass der Swap über {exchange} läuft, weil die Route derzeit auf THORChain nicht verfügbar ist.",
       "highPriceImpactPrivate": "Mir ist bewusst, dass der erhaltene Betrag deutlich unter dem Wert des gesendeten Betrags liegt, und ich akzeptiere diese Kosten für diesen privaten Swap",
       "sendExact": "Ich verstehe, dass ich genau den angegebenen Betrag aus einer Self-Custody-Wallet senden muss. Ich verstehe, dass das Senden von einer Smart-Contract-Wallet, einer Exchange-Adresse, einer delegierten Adresse oder einer EIP-7702-Wallet zum",
@@ -165,7 +166,10 @@
       "preflightRequest": "Preflight-Anfrage fehlgeschlagen",
       "minAmountNoWallet": "Der Mindest-Swap-Betrag ohne verbundene Wallet beträgt {amount} {ticker}",
       "unknown": "Unbekannter Fehler",
-      "memolessHalted": "Swaps im External Wallet Mode sind derzeit pausiert. Verbinde eine {chain}-Wallet, um zu swappen."
+      "memolessHalted": "Swaps im External Wallet Mode sind derzeit pausiert. Verbinde eine {chain}-Wallet, um zu swappen.",
+      "linkAssetUnknown": "Dieser Link nennt {asset}, das auf dieser Seite nicht gelistet ist. Paar vor dem Swap prüfen.",
+      "linkAssetUnknownGeneric": "Dieser Link nennt ein Asset, das diese Seite nicht finden konnte, daher wurde ein Standard-Asset verwendet. Paar vor dem Swap prüfen.",
+      "linkPairUnavailable": "Das Paar aus diesem Link kann hier nicht getauscht werden, daher wurde ein Standard-Asset verwendet. Paar vor dem Swap prüfen."
     },
     "expiry": {
       "title": "Ablaufzeit festlegen",

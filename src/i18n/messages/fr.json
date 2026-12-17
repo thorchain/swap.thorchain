@@ -127,6 +127,7 @@
     },
     "warning": {
       "highPriceImpact": "Je comprends que l'impact sur le prix s'ajoute à la tolérance au slippage. J'accepte l'impact élevé sur le prix de cet échange",
+      "unknownPriceImpact": "Aucun prix de marché fiable n'est disponible pour cette paire, l'impact sur le prix ne peut donc pas être affiché. J'accepte de recevoir potentiellement bien moins que la valeur que j'envoie",
       "otherExchange": "Je reconnais que l'échange passe par {exchange}, car la route est actuellement indisponible sur THORChain.",
       "highPriceImpactPrivate": "Je comprends que le montant reçu est bien inférieur à la valeur du montant envoyé, et j'accepte ce coût pour ce swap privé",
       "sendExact": "Je comprends que je dois envoyer exactement le montant indiqué depuis un portefeuille auto-hébergé. Je comprends qu'un envoi depuis un portefeuille de smart contract, une adresse d'exchange, une adresse déléguée ou un portefeuille EIP 7702 entraînera une",
@@ -165,7 +166,10 @@
       "preflightRequest": "Échec de la vérification préalable de la requête",
       "minAmountNoWallet": "Le montant minimum d'échange sans portefeuille connecté est de {amount} {ticker}",
       "unknown": "Erreur inconnue",
-      "memolessHalted": "Les swaps en mode portefeuille externe sont actuellement suspendus. Connectez un portefeuille {chain} pour échanger."
+      "memolessHalted": "Les swaps en mode portefeuille externe sont actuellement suspendus. Connectez un portefeuille {chain} pour échanger.",
+      "linkAssetUnknown": "Ce lien désigne {asset}, que ce site ne propose pas. Vérifiez la paire avant d'échanger.",
+      "linkAssetUnknownGeneric": "Ce lien désigne un actif que ce site n'a pas trouvé ; un actif par défaut a donc été utilisé. Vérifiez la paire avant d'échanger.",
+      "linkPairUnavailable": "La paire de ce lien ne peut pas être échangée ici ; un actif par défaut a donc été utilisé. Vérifiez la paire avant d'échanger."
     },
     "expiry": {
       "title": "Configurer le délai d'expiration",

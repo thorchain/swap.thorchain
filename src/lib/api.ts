@@ -15,7 +15,7 @@ const DEXSCREENER_MIN_LIQUIDITY_USD = 10_000
 
 export const getDexScreenerTokens = async (
   tokenAddresses: string[],
-  chainId: 'solana' | 'ethereum' | 'near' | 'robinhood' = 'solana'
+  chainId: string = 'solana'
 ): Promise<Record<string, { price?: number; logo?: string }>> => {
   if (tokenAddresses.length === 0) return {}
   const addresses = tokenAddresses.join(',')

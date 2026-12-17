@@ -127,6 +127,7 @@
     },
     "warning": {
       "highPriceImpact": "I understand the price impact is in addition to the slippage tolerance. I accept the high price impact on this swap",
+      "unknownPriceImpact": "No reliable market price is available for this pair, so the price impact cannot be shown. I accept that I may receive much less than the value I send",
       "otherExchange": "I acknowledge the swap is going through {exchange}, because the route is currently unavailable on THORChain.",
       "highPriceImpactPrivate": "I understand the amount received is well below the value of the amount sent, and I accept that cost for this private swap",
       "sendExact": "I understand that I must send exactly the specified amount from a self-custody wallet. I understand that sending from a smart contract wallet, exchange address, delegated address, or an EIP 7702 wallet, will result in",

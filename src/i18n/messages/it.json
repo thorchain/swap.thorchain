@@ -127,6 +127,7 @@
     },
     "warning": {
       "highPriceImpact": "Comprendo che l'impatto sul prezzo si aggiunge alla tolleranza di slippage. Accetto l'elevato impatto sul prezzo di questo swap",
+      "unknownPriceImpact": "Non è disponibile un prezzo di mercato affidabile per questa coppia, quindi l'impatto sul prezzo non può essere mostrato. Accetto di poter ricevere molto meno del valore che invio",
       "otherExchange": "Prendo atto che lo swap passa attraverso {exchange}, perché la rotta non è al momento disponibile su THORChain.",
       "highPriceImpactPrivate": "Comprendo che l'importo ricevuto è molto inferiore al valore dell'importo inviato e accetto questo costo per questo swap privato",
       "sendExact": "Comprendo che devo inviare esattamente l'importo specificato da un portafoglio self-custody. Comprendo che l'invio da un portafoglio smart contract, un indirizzo di exchange, un indirizzo delegato o un portafoglio EIP 7702 comporterà la",
@@ -165,7 +166,10 @@
       "preflightRequest": "Preflight della richiesta non riuscito",
       "minAmountNoWallet": "L'importo minimo di swap senza un wallet connesso è {amount} {ticker}",
       "unknown": "Errore sconosciuto",
-      "memolessHalted": "Gli swap in modalità Wallet Esterno sono momentaneamente sospesi. Connetti un wallet {chain} per effettuare lo swap."
+      "memolessHalted": "Gli swap in modalità Wallet Esterno sono momentaneamente sospesi. Connetti un wallet {chain} per effettuare lo swap.",
+      "linkAssetUnknown": "Questo link indica {asset}, che questo sito non elenca. Controlla la coppia prima dello swap.",
+      "linkAssetUnknownGeneric": "Questo link indica un asset che questo sito non ha trovato, quindi è stato usato un asset predefinito. Controlla la coppia prima dello swap.",
+      "linkPairUnavailable": "La coppia di questo link non può essere scambiata qui, quindi è stato usato un asset predefinito. Controlla la coppia prima dello swap."
     },
     "expiry": {
       "title": "Imposta il tempo di scadenza",

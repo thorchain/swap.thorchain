@@ -2,6 +2,7 @@ import axios, { AxiosError } from 'axios'
 import { Chain, ProviderName, USwapConfig } from '@tcswap/helpers'
 import { flattenSwapRoute, PreviewRequest, QuoteResponseRoute, RateRequest, SwapExecutionMethod } from '@tcswap/helpers/api'
 import { bestProviderError, unwrapProviderError } from '@/lib/errors'
+import { extraTokenChain } from '@/lib/extra-tokens'
 import { referralHeaders } from '@/lib/referral'
 import { isRobinhoodChain, toAggregatorIdentifier } from '@/lib/robinhood/asset-list'
 import { AggregatorProvider, CatalogToken } from '@/types'
@@ -82,8 +83,20 @@ export const isMemolessRoute = (route?: QuoteResponseRoute) => !!(route?.meta as
 //
 // Robinhood Chain has no registry on the server at all: it knows those assets by contract alone and
 // echoes them back as `ROBINHOOD.UNKNOWN-0X...`, the gas asset included, so the asked-for one is kept.
+//
+// A token outside the catalog (src/lib/extra-tokens.ts) comes back by its contract alone, with no
+// ticker (`ETH.0X9634...`, `SOL.<mint>`): the same contract on the same chain is the asset asked for.
 const requestCase = (returned: string, requested: string) =>
-  returned && requested && (returned.toUpperCase() === requested.toUpperCase() || isRobinhoodChain(requested.split('.')[0])) ? requested : returned
+  returned &&
+  requested &&
+  (returned.toUpperCase() === requested.toUpperCase() || isRobinhoodChain(requested.split('.')[0]) || isSameContract(returned, requested))
+    ? requested
+    : returned
+
+const contractOf = (identifier: string) => identifier.slice((identifier.includes('-') ? identifier.lastIndexOf('-') : identifier.indexOf('.')) + 1)
+
+const isSameContract = (a: string, b: string) =>
+  a.split('.')[0].toUpperCase() === b.split('.')[0].toUpperCase() && contractOf(a).toUpperCase() === contractOf(b).toUpperCase()
 
 const toSeconds = (value: unknown): number | undefined => {
   if (value === undefined || value === null || value === '') return undefined
@@ -199,14 +212,66 @@ export const resolveSlippage = (slippage: number | 'none' | undefined, provider?
 // mixed-case `TRON.USDT-TR7NHqje...` to no catalog token and hands LI.FI `USDT-TR7NHqje...` as the
 // token address ("Invalid address, Unknown token symbol"). The case it destroys is put back on the
 // returned route by `requestCase`, so the SDK and TronWeb still build from the real base58 address.
-const wireIdentifier = (identifier: string) =>
-  identifier.startsWith(`${Chain.Tron}.`) ? identifier.toUpperCase() : toAggregatorIdentifier(identifier)
+//
+// A token the catalog does not list goes out by its contract alone (`SOL.<mint>`, `OP.0X...`): with a
+// ticker in front the server looks a Solana identifier up, finds nothing and refuses it ("Unsupported
+// Solana asset"), and cannot read an EVM one whose ticker has a dot in it (`OP.USDC.E-0X...`). The
+// bare contract is taken as it is, and its decimals are read from the chain. A listed one keeps its
+// identifier, which also names its decimals.
+// Listed means listed for the request's own rail. A token the catalog carries for the private rail
+// alone is unlisted to every other provider - and must be: the entry's decimals are that rail's, and
+// are not always the chain's (PYTH is 6 on Solana and 8 in the catalog, a hundredfold on the amount).
+const wireIdentifier = async (identifier: string, isPrivate: boolean) => {
+  if (identifier.startsWith(`${Chain.Tron}.`)) return identifier.toUpperCase()
 
-// Tron tokens and Robinhood Chain's gas asset are respelled; every other identifier passes through.
-const wireAssets = <T extends { sellAsset: string; buyAsset: string }>(request: T): T => ({
+  const chain = identifier.slice(0, identifier.indexOf('.'))
+  if (!isPrivate && extraTokenChain(chain) && identifier.includes('-')) {
+    const contract = identifier.slice(identifier.lastIndexOf('-') + 1)
+    const listed = await catalogContracts()
+    if (listed && !listed.has(`${chain}:${contract}`.toLowerCase())) return `${chain}.${contract}`
+  }
+
+  return toAggregatorIdentifier(identifier)
+}
+
+type RawCatalogToken = Omit<CatalogToken, 'providers'> & { providers: string[] }
+
+// The catalog as last asked for, in flight or answered. A pair restored from the last visit is
+// quoted as soon as the page is up, which can be before `useAssets` has the catalog.
+let catalog: Promise<RawCatalogToken[]> | undefined
+
+const fetchCatalog = () => {
+  const request = client.get<RawCatalogToken[]>('/tokens/all').then(res => res.data)
+  catalog = request
+  // A failed request is not kept: the next reader asks again.
+  request.catch(() => {
+    if (catalog === request) catalog = undefined
+  })
+  return request
+}
+
+// The contracts the catalog lists for a public provider, as `chain:address`, lower-cased: an
+// identifier saved before Solana mints were rebuilt in their real case (a limit order in the history)
+// carries the catalog's upper-cased mint, and is still the listed token. Undefined when the catalog
+// cannot be had, and then no identifier is respelled on a guess.
+const catalogContracts = (): Promise<Set<string> | undefined> =>
+  (catalog ?? fetchCatalog())
+    .then(
+      tokens =>
+        new Set(
+          tokens
+            .filter(token => token.address && token.providers.some(provider => provider !== PRIVATE_PROVIDER))
+            .map(token => `${token.chain}:${token.address}`.toLowerCase())
+        )
+    )
+    .catch(() => undefined)
+
+// Tron tokens, unlisted tokens and Robinhood Chain's gas asset are respelled; every other
+// identifier passes through.
+const wireAssets = async <T extends { sellAsset: string; buyAsset: string }>(request: T, isPrivate: boolean): Promise<T> => ({
   ...request,
-  sellAsset: wireIdentifier(request.sellAsset),
-  buyAsset: wireIdentifier(request.buyAsset)
+  sellAsset: await wireIdentifier(request.sellAsset, isPrivate),
+  buyAsset: await wireIdentifier(request.buyAsset, isPrivate)
 })
 
 // The comparison names no providers: the server picks the ones that can serve the pair and applies
@@ -215,7 +280,7 @@ const wireAssets = <T extends { sellAsset: string; buyAsset: string }>(request: 
 // routes come back unsorted, and not all of them can be paid by whoever is asking: the caller picks.
 export const getRate = async (request: RateRequest, signal?: AbortSignal): Promise<QuoteResponseRoute[]> =>
   client
-    .post<{ routes: QuoteResponseRoute[] }>('/rate', wireAssets(request), { signal })
+    .post<{ routes: QuoteResponseRoute[] }>('/rate', await wireAssets(request, !!request.privacy?.includes('basic')), { signal })
     .then(res => res.data.routes.map(route => toRoute(route, request)))
     .catch(error => {
       throw toError(error)
@@ -225,7 +290,7 @@ export const getRate = async (request: RateRequest, signal?: AbortSignal): Promi
 // how that provider is paid (GET /providers): it is not sent, it decides what is.
 export const getPreview = async (request: PreviewRequest, executionType?: SwapExecutionMethod, signal?: AbortSignal): Promise<QuoteResponseRoute> => {
   const body = {
-    ...wireAssets(request),
+    ...(await wireAssets(request, toWireProvider(request.provider) === PRIVATE_PROVIDER)),
     // Normalised here, for every caller: the server refuses an id it does not list.
     provider: toWireProvider(request.provider),
     // With a sender, THORChain and Maya previews also come with a transaction the server builds from
@@ -328,7 +393,7 @@ export const getSwapStatus = async (uuid: string, hash?: string) => {
 // hundred KB and only changes when the server restarts; it carries an ETag, so the browser's cache
 // revalidates it with If-None-Match and a repeat visit downloads nothing.
 export const getAllTokens = async (): Promise<CatalogToken[]> => {
-  const { data } = await client.get<(Omit<CatalogToken, 'providers'> & { providers: string[] })[]>('/tokens/all')
+  const data = await fetchCatalog()
 
   return data.map(token => ({
     ...token,
