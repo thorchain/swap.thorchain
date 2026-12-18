@@ -428,12 +428,18 @@ function legExplorerUrl(leg: any, chain: Chain): string | null {
   return null
 }
 
-// THORChain's configured explorer resolves to runescan.io, but we surface the
-// swap on thorchain.net instead, so rewrite any runescan.io link to match.
+// Explorer hosts the SDK or the aggregator name that we link elsewhere. THORChain's configured
+// explorer resolves to runescan.io, but we surface the swap on thorchain.net. The SDK's Robinhood
+// Chain explorer, robinscan.io, is not a registered domain; the chain's explorer is Blockscout.
+const EXPLORER_HOSTS: Record<string, string> = {
+  'runescan.io': 'thorchain.net',
+  'robinscan.io': 'robinhoodchain.blockscout.com'
+}
+
 function normalizeExplorer(url: string): ExplorerLink {
   const host = explorerHost(url)
-  if (host === 'runescan.io') return { url: url.replace('runescan.io', 'thorchain.net'), label: 'thorchain.net' }
-  return { url, label: host }
+  const replacement = EXPLORER_HOSTS[host]
+  return replacement ? { url: url.replace(host, replacement), label: replacement } : { url, label: host }
 }
 
 // Explorer links shown on an expanded transaction: the swapped assets' own
@@ -513,7 +519,8 @@ function renderLeg(tx: any, legTx: any, index: number, t: ReturnType<typeof useT
     : legTx.status === 'refunded' && Number(legTx.toAmount) > 0
 
   const chain = ChainIdToChain[legTx.chainId as ChainId]
-  const explorerUrl = legTx.hash && getExplorerTxUrl({ chain: chain, txHash: legTx.hash })
+  const legUrl = legTx.hash && getExplorerTxUrl({ chain: chain, txHash: legTx.hash })
+  const explorerUrl = legUrl && normalizeExplorer(legUrl).url
 
   return (
     <div className="text-txt-label-small flex justify-between">
