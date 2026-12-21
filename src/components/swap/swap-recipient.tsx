@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Chain, USwapNumber } from '@tcswap/core'
+import { Chain, isGasAsset, USwapNumber } from '@tcswap/core'
 import { WalletIcon } from '@/components/wallet-icon'
 import { ProviderName, USwapError } from '@tcswap/helpers'
 import { QuoteResponseRoute, ZcashAddressRule } from '@tcswap/helpers/api'
@@ -131,6 +131,18 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
   const isDelegatedDestination = !isHoudini && destinationCode.isDelegated
   const isUnsupportedDestination = isDelegatedDestination || destinationCode.isContract
 
+  // THORChain and Maya record whoever signed the deposit as its sender, and refund to that address. A
+  // contract wallet's deposit is signed by a relayer or by one of its owners, so a refund would reach
+  // them and not the wallet. An EIP-7702 delegate signs for itself, but a refund of the chain's own coin
+  // comes back through the Router's `to.send()` and bounces for the reason `useAddressCode` gives.
+  // Providers paid through a deposit address refund to the address the user names, so only the native
+  // protocols are held to this. An account contract not deployed yet has no code and is not caught.
+  const isNativeProtocol = isMayachain || provider === 'THORCHAIN' || provider === 'THORCHAIN_STREAMING'
+  const sourceCode = useAddressCode(selectedAccount?.address ?? '', assetFrom.chain, isNativeProtocol && !!selectedAccount)
+  const isContractSource = isNativeProtocol && sourceCode.isContract
+  const isDelegatedSource = isNativeProtocol && sourceCode.isDelegated && isGasAsset({ chain: assetFrom.chain, symbol: assetFrom.ticker })
+  const isUnsupportedSource = isContractSource || isDelegatedSource
+
   useEffect(() => {
     if (destinationName.address) setDestinationAddress(destinationName.address)
   }, [destinationName.address])
@@ -234,8 +246,10 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
     destinationAddress.length &&
     !isTaprootDestination &&
     !isUnsupportedDestination &&
+    !isUnsupportedSource &&
     !isMemoInvalid &&
     !destinationCode.isChecking &&
+    !sourceCode.isChecking &&
     !quoting &&
     !(isLimitSwap && isLimitSwapPaused) &&
     (refundRequired ? refundCheck.isValid && refundAddress.length : true)
@@ -395,6 +409,10 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
                 {isTaprootDestination && <div className="text-lucian text-xs font-semibold">{t('recipient.taprootNotSupported')}</div>}
                 {isDelegatedDestination && <div className="text-lucian text-xs font-semibold">{t('recipient.delegatedNotSupported')}</div>}
                 {destinationCode.isContract && <div className="text-lucian text-xs font-semibold">{t('recipient.contractNotSupported')}</div>}
+                {isContractSource && <div className="text-lucian text-xs font-semibold">{t('recipient.senderContractNotSupported')}</div>}
+                {isDelegatedSource && (
+                  <div className="text-lucian text-xs font-semibold">{t('recipient.senderDelegatedNotSupported', { ticker: assetFrom.ticker })}</div>
+                )}
               </div>
 
               {/* One field for a destination tag, memo or comment, whatever the chain calls it - as Houdini's own app does. */}
