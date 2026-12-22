@@ -116,6 +116,7 @@
       "gasFee": "Biaya gas {chain}",
       "exchange": "Tukar",
       "button": "Konfirmasi",
+      "buttonRetry": "Coba lagi",
       "insufficientGas": "Butuh {amount} {ticker} lagi untuk biaya jaringan",
       "buttonLimit": "Konfirmasi limit order",
       "confirming": "Mengonfirmasi",

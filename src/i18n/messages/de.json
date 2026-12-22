@@ -116,6 +116,7 @@
       "gasFee": "{chain}-Gas-Gebühr",
       "exchange": "Tausch",
       "button": "Bestätigen",
+      "buttonRetry": "Erneut versuchen",
       "insufficientGas": "{amount} {ticker} mehr für die Netzwerkgebühr erforderlich",
       "buttonLimit": "Limit-Order bestätigen",
       "confirming": "Wird bestätigt",

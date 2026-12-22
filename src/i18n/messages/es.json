@@ -116,6 +116,7 @@
       "gasFee": "Comisión de Gas de {chain}",
       "exchange": "Plataforma",
       "button": "Confirmar",
+      "buttonRetry": "Reintentar",
       "insufficientGas": "Necesitas {amount} {ticker} más para la comisión de red",
       "buttonLimit": "Confirmar orden límite",
       "confirming": "Confirmando",

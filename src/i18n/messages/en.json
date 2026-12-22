@@ -116,6 +116,7 @@
       "gasFee": "{chain} Gas Fee",
       "exchange": "Exchange",
       "button": "Confirm",
+      "buttonRetry": "Try Again",
       "insufficientGas": "Need {amount} more {ticker} for the network fee",
       "buttonLimit": "Confirm Limit Order",
       "confirming": "Confirming",

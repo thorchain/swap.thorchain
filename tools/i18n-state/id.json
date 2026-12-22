@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "Biaya gas {chain}"],
   "swap.confirm.exchange": ["Exchange", "Tukar"],
   "swap.confirm.button": ["Confirm", "Konfirmasi"],
+  "swap.confirm.buttonRetry": ["Try Again", "Coba lagi"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Butuh {amount} {ticker} lagi untuk biaya jaringan"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "Konfirmasi limit order"],
   "swap.confirm.confirming": ["Confirming", "Mengonfirmasi"],

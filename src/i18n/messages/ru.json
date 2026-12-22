@@ -116,6 +116,7 @@
       "gasFee": "Комиссия Gas в сети {chain}",
       "exchange": "Обмен",
       "button": "Подтвердить",
+      "buttonRetry": "Повторить",
       "insufficientGas": "Нужно ещё {amount} {ticker} для оплаты сетевой комиссии",
       "buttonLimit": "Подтвердить лимитный ордер",
       "confirming": "Подтверждение",

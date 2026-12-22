@@ -53,8 +53,11 @@ Callers use `getRate` and `getPreview` directly.
 - `signed_transaction` by signing the server's transaction (EVM and Solana through the SDK's `evm`/`solana` plugins, Tron by sign + broadcast, Stellar
   by the toolbox's `signAndBroadcastTransaction`).
 
-A token sell that names an `approvalSpender` (ERC-20, or TRC-20 on Tron) is approved first: `useSimulation` reads the allowance and the swap
-button signs the approval through the wallet's toolbox (`approve`/`isApproved` on both; the allowance read is `approvedAmount` on EVM,
+A token sell that names an `approvalSpender` (ERC-20, or TRC-20 on Tron) is approved first, on the confirm screen: `useApproval`
+reads the allowance for the previewed route and the dialog's button reads "Approve" until it is granted, then "Confirm" — so the exchange and the
+terms are on screen before anything is signed. A `signed_transaction` provider builds the swap for the sender at preview, and 1inch
+refuses to while the allowance is missing, so for those the confirm screen first shows the form's own quote with the addresses filled in (a `draft`
+`RecipientQuote`, never committed) and asks for the preview once the allowance is granted. The approval goes through the wallet's toolbox (`approve`/`isApproved` on both; the allowance read is `approvedAmount` on EVM,
 `getApprovedAmount` on Tron). With no wallet connected, `pickRoute` in `src/hooks/use-quote.ts` picks a deposit-address route when one exists,
 falling back to a wallet route so the form shows a price and asks for the wallet.
 

@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "{chain} ᚷᚨᛊ ᚠᛖᛖ"],
   "swap.confirm.exchange": ["Exchange", "ᛖᚲᛊᚲᚺᚨᛜᛖ"],
   "swap.confirm.button": ["Confirm", "ᚲᛟᚾᚠᛁᚱᛗ"],
+  "swap.confirm.buttonRetry": ["Try Again", "ᛏᚱᛁ ᚨᚷᚨᛁᚾ"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "ᚾᛖᛖᛞ {amount} ᛗᛟᚱᛖ {ticker} ᚠᛟᚱ ᚦᛖ ᚾᛖᛏᚹᛟᚱᚲ ᚠᛖᛖ"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "ᚲᛟᚾᚠᛁᚱᛗ ᛚᛁᛗᛁᛏ ᛟᚱᛞᛖᚱ"],
   "swap.confirm.confirming": ["Confirming", "ᚲᛟᚾᚠᛁᚱᛗᛁᛜ"],

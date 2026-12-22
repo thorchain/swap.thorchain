@@ -116,6 +116,7 @@
       "gasFee": "{chain} Gas Fee",
       "exchange": "Exchange",
       "button": "Confam",
+      "buttonRetry": "Try Again",
       "insufficientGas": "You need {amount} more {ticker} for di network fee",
       "buttonLimit": "Confam Limit Order",
       "confirming": "Dey confam",

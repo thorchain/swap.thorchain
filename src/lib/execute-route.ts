@@ -91,6 +91,6 @@ const sendTransaction = async (route: QuoteResponseRoute, tx: SignableTx, accoun
 
 // Whether a route's transaction can be signed by a wallet connected here, judged before a preview
 // exists: a signed_transaction is built for its sell chain, and only these kinds have a signer.
-// A token sold on an EVM chain or Tron is approved first (useSimulation, SwapButton).
+// A token sold on an EVM chain or Tron is approved first (useApproval, SwapDialog).
 export const canSignOn = (chain: Chain, isEvm: boolean): boolean =>
   isEvm || chain === Chain.Solana || chain === Chain.Stellar || chain === Chain.Tron

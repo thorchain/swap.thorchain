@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "{chain} Gas 수수료"],
   "swap.confirm.exchange": ["Exchange", "거래소"],
   "swap.confirm.button": ["Confirm", "확인"],
+  "swap.confirm.buttonRetry": ["Try Again", "다시 시도"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "네트워크 수수료를 위해 {amount} {ticker}이(가) 더 필요합니다"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "지정가 주문 확인"],
   "swap.confirm.confirming": ["Confirming", "확인 중"],

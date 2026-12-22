@@ -116,6 +116,7 @@
       "gasFee": "Taxa de Gas {chain}",
       "exchange": "Câmbio",
       "button": "Confirmar",
+      "buttonRetry": "Tentar novamente",
       "insufficientGas": "São necessários mais {amount} {ticker} para a taxa de rede",
       "buttonLimit": "Confirmar ordem limite",
       "confirming": "Confirmando",

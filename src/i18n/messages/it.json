@@ -116,6 +116,7 @@
       "gasFee": "Gas Fee",
       "exchange": "Scambia",
       "button": "Conferma",
+      "buttonRetry": "Riprova",
       "insufficientGas": "Servono altri {amount} {ticker} per la commissione di rete",
       "buttonLimit": "Conferma l'ordine limite",
       "confirming": "Conferma in corso",

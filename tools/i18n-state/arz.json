@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "رسوم الـ Gas لـ {chain}"],
   "swap.confirm.exchange": ["Exchange", "سعر الصرف"],
   "swap.confirm.button": ["Confirm", "تأكيد"],
+  "swap.confirm.buttonRetry": ["Try Again", "حاول تاني"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "محتاج {amount} {ticker} زيادة لرسوم الشبكة"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "تأكيد الأمر المحدد"],
   "swap.confirm.confirming": ["Confirming", "جاري التأكيد"],

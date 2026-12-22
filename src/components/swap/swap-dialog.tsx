@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Chain, getChainConfig, USwapNumber } from '@tcswap/core'
 import { ProviderName } from '@tcswap/helpers'
@@ -9,9 +9,11 @@ import { Credenza, CredenzaContent } from '@/components/ui/credenza'
 import { SwapConfirm } from '@/components/swap/swap-confirm'
 import { RecipientQuote, SwapRecipient } from '@/components/swap/swap-recipient'
 import { SwapAddressWarning } from '@/components/swap/swap-address-warning'
+import { SwapSteps } from '@/components/swap/swap-steps'
 import { GenericButton } from '@/components/generic-button'
 import { useBalance } from '@/hooks/use-balance'
 import { houdiniTxRates, useSwapRates } from '@/hooks/use-rates'
+import { useApproval } from '@/hooks/use-approval'
 import { useAssetFrom, useAssetTo, useSwap } from '@/hooks/use-swap'
 import { useTronGasShortfall } from '@/hooks/use-tron-gas'
 import { useSelectedAccount } from '@/hooks/use-wallets'
@@ -51,7 +53,7 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
     }
   }, [setReplacementOrder])
 
-  const [quote, setQuote] = useState<QuoteResponseRoute | undefined>(undefined)
+  const [quote, setQuote] = useState<RecipientQuote | undefined>(undefined)
   const [refreshQuote, setRefreshQuote] = useState<(() => Promise<RecipientQuote>) | undefined>(undefined)
   const [highPriceImpactAccepted, setHighPriceImpactAccepted] = useState(false)
   const [exchangeAcknowledged, setExchangeAcknowledged] = useState(false)
@@ -71,6 +73,49 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
     (priceImpactUnknown && !unknownPriceImpactAccepted) ||
     (requiresExchangeAcknowledgement && !exchangeAcknowledged) ||
     !!tronGasShortfall
+
+  // A token sell signs twice: the allowance first, then the swap. Both are asked for here, under the
+  // route's terms and its exchange, so nothing is approved for a spender the user has not been shown.
+  const { approveData, isChecking: isCheckingApproval, isApproving, approve } = useApproval(quote)
+
+  // Once asked for, the approval stays on screen as a finished step while the swap is confirmed.
+  const [approvalAsked, setApprovalAsked] = useState(false)
+  useEffect(() => {
+    if (approveData) setApprovalAsked(true)
+  }, [approveData])
+
+  // Asks for the preview of the swap on screen again: after an approval, which took its time to be mined,
+  // and in place of a draft (see RecipientQuote), which only stands in while its token is approved. A
+  // preview that fails to refresh stays, and a stale one is caught by the commit; a draft has nothing
+  // to fall back on, so the reason is shown and its button asks again.
+  //
+  // The answer is for the quote it was asked for: if the dialog has moved on meanwhile (an approval was
+  // being mined when the account changed, see `isForeignDraft`), it is dropped, not put on screen.
+  const quoteRef = useRef(quote)
+  quoteRef.current = quote
+  const preview = async () => {
+    if (!quote || !refreshQuote) return
+    const isCurrent = () => quoteRef.current === quote
+    if (!isCurrent()) return
+
+    setSubmitting(true)
+    await refreshQuote()
+      .then(next => isCurrent() && setQuote(next))
+      .catch(error => {
+        if (quote.draft && isCurrent()) toast.error(readableError(error, t('toast.errorSubmitting'), assetFrom?.chain))
+      })
+    setSubmitting(false)
+  }
+
+  const onApprove = async () => {
+    if (await approve()) await preview()
+  }
+
+  // A draft is built for the wallet that was connected: for another one, back to the address step.
+  const isForeignDraft = !!quote?.draft && quote.sourceAddress !== selectedAccount?.address
+  useEffect(() => {
+    if (isForeignDraft) setQuote(undefined)
+  }, [isForeignDraft])
 
   const onConfirm = () => {
     if (!quote || !assetFrom || !assetTo || !selectedAccount) return
@@ -154,6 +199,8 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
     })
   }
 
+  const busy = submitting || isApproving || isCheckingApproval
+
   return (
     <Credenza open={isOpen} onOpenChange={onOpenChange}>
       <CredenzaContent className="flex h-auto max-h-5/6 flex-col md:max-w-2xl">
@@ -183,16 +230,35 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
                   text={t('warning.unknownPriceImpact')}
                 />
               )}
-              <GenericButton colorType="3" size="large" className="w-full" onClick={() => onConfirm()} disabled={!quote || submitting || confirmBlocked}>
-                {submitting ? (
-                  <LoaderCircle size={20} className="animate-spin" />
+              {approvalAsked && assetFrom && (
+                <SwapSteps
+                  steps={[t('button.approve', { ticker: assetFrom.ticker }), isLimitSwap ? t('confirm.buttonLimit') : t('confirm.button')]}
+                  current={approveData ? 0 : 1}
+                  disabled={confirmBlocked}
+                />
+              )}
+              <GenericButton
+                colorType="3"
+                size="large"
+                className="w-full"
+                // A draft is never committed: its button, once the approval is in, asks for the preview.
+                onClick={() => (approveData ? onApprove() : quote.draft ? preview() : onConfirm())}
+                disabled={!quote || busy || confirmBlocked}
+              >
+                {busy ? (
+                  // my-0.5: as tall as the label's line, so the dialog does not reflow when the button turns busy.
+                  <LoaderCircle size={20} className="my-0.5 animate-spin" />
                 ) : (
                   <span>
                     {tronGasShortfall
                       ? t('confirm.insufficientGas', { amount: tronGasShortfall.toSignificant(6), ticker: 'TRX' })
-                      : isLimitSwap
-                        ? t('confirm.buttonLimit')
-                        : t('confirm.button')}
+                      : approveData && assetFrom
+                        ? t('button.approve', { ticker: assetFrom.ticker })
+                        : quote.draft
+                          ? t('confirm.buttonRetry')
+                          : isLimitSwap
+                            ? t('confirm.buttonLimit')
+                            : t('confirm.button')}
                   </span>
                 )}
               </GenericButton>

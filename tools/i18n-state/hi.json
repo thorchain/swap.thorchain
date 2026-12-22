@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "{chain} Gas शुल्क"],
   "swap.confirm.exchange": ["Exchange", "विनिमय"],
   "swap.confirm.button": ["Confirm", "पुष्टि करें"],
+  "swap.confirm.buttonRetry": ["Try Again", "पुनः प्रयास करें"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "नेटवर्क शुल्क के लिए {amount} {ticker} और चाहिए"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "लिमिट ऑर्डर की पुष्टि करें"],
   "swap.confirm.confirming": ["Confirming", "पुष्टि की जा रही है"],

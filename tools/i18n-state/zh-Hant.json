@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "{chain} Gas手續費"],
   "swap.confirm.exchange": ["Exchange", "交易所"],
   "swap.confirm.button": ["Confirm", "確認"],
+  "swap.confirm.buttonRetry": ["Try Again", "重試"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "還需要 {amount} {ticker} 支付網絡費用"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "確認限價訂單"],
   "swap.confirm.confirming": ["Confirming", "確認中"],

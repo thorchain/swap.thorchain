@@ -116,6 +116,7 @@
       "gasFee": "{chain} Gas शुल्क",
       "exchange": "विनिमय",
       "button": "पुष्टि करें",
+      "buttonRetry": "पुनः प्रयास करें",
       "insufficientGas": "नेटवर्क शुल्क के लिए {amount} {ticker} और चाहिए",
       "buttonLimit": "लिमिट ऑर्डर की पुष्टि करें",
       "confirming": "पुष्टि की जा रही है",

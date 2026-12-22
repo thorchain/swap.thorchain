@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Chain } from '@tcswap/core'
+import { Chain, USwapNumber } from '@tcswap/core'
 import { WalletIcon } from '@/components/wallet-icon'
 import { ProviderName, USwapError } from '@tcswap/helpers'
 import { QuoteResponseRoute, ZcashAddressRule } from '@tcswap/helpers/api'
@@ -23,6 +23,7 @@ import { AddressCheck, useValidAddress } from '@/hooks/use-valid-address'
 import { useAssetFrom, useAssetTo, useCustomInterval, useCustomQuantity, useSlippage, useSwap } from '@/hooks/use-swap'
 import { useAccounts, useSelectedAccount } from '@/hooks/use-wallets'
 import { useProviders } from '@/hooks/use-providers'
+import { readApproval } from '@/hooks/use-approval'
 import { useQuote } from '@/hooks/use-quote'
 import { getPreview, resolveSlippage, toWireProvider } from '@/lib/aggregator'
 import { resolveQuoteError } from '@/lib/errors'
@@ -48,7 +49,9 @@ interface SwapRecipientProps {
   onFetchQuote: (quote: RecipientQuote, refresh: () => Promise<RecipientQuote>) => void
 }
 
-export type RecipientQuote = QuoteResponseRoute & { destinationMemo?: string }
+// `draft`: the form's own quote with the addresses filled in, shown while the sell token is approved. It
+// cannot be committed; `refresh` gets the preview that can.
+export type RecipientQuote = QuoteResponseRoute & { destinationMemo?: string; draft?: boolean }
 
 export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) => {
   const t = useTranslations('swap')
@@ -177,10 +180,45 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
     })
   }
 
+  // A signed_transaction provider builds the swap for the sender at preview, and some (1inch) refuse to
+  // while the sell token is not approved for them. The approval is therefore offered on the form's quote,
+  // and the preview asked for once it is granted.
+  // The form's quote keeps refetching behind the dialog and can move to another provider or fail; the
+  // draft is built from the last one seen for the provider this dialog was opened with.
+  const quotedRoute = pricingQuote?.providers[0] === provider ? pricingQuote : undefined
+  const routeRef = useRef(quotedRoute)
+  if (quotedRoute) routeRef.current = quotedRoute
+
+  const approvalDraft = async (): Promise<RecipientQuote | undefined> => {
+    const route = routeRef.current
+    if (!selectedAccount || !route) return undefined
+    const wireProvider = toWireProvider(provider)
+    if ((await loadProvider(wireProvider))?.executionType !== 'signed_transaction') return undefined
+    if (!(await readApproval(route, selectedAccount).catch(() => null))) return undefined
+
+    // The form's quote is asked for at the setting as it is, the preview at what this provider takes
+    // (resolveSlippage). Where the two differ the quote's floor is not the swap's: the draft shows the one
+    // the preview's protection gives, which the preview then replaces with the provider's own.
+    const protection = resolveSlippage(slippage ?? 'none', wireProvider)
+    const minBuyAmount =
+      resolveSlippage(slippage ?? 'none') === protection
+        ? route.minBuyAmount
+        : new USwapNumber(route.expectedBuyAmount).mul(1 - protection / 100).toSignificant()
+
+    return {
+      ...route,
+      minBuyAmount,
+      sourceAddress: selectedAccount.address,
+      destinationAddress,
+      draft: true
+    }
+  }
+
   const fetchQuote = () => {
     setQuoting(true)
 
-    requestQuote()
+    approvalDraft()
+      .then(draft => draft ?? requestQuote())
       .then(quote => onFetchQuote(quote, requestQuote))
       .catch(error => {
         const resolved = error instanceof USwapError ? resolveQuoteError(error) : error

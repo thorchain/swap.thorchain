@@ -116,6 +116,7 @@
       "gasFee": "رسوم الـ Gas لـ {chain}",
       "exchange": "سعر الصرف",
       "button": "تأكيد",
+      "buttonRetry": "حاول تاني",
       "insufficientGas": "محتاج {amount} {ticker} زيادة لرسوم الشبكة",
       "buttonLimit": "تأكيد الأمر المحدد",
       "confirming": "جاري التأكيد",

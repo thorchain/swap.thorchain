@@ -116,6 +116,7 @@
       "gasFee": "کارمزد Gas شبکه {chain}",
       "exchange": "صرافی",
       "button": "تأیید",
+      "buttonRetry": "تلاش دوباره",
       "insufficientGas": "برای کارمزد شبکه به {amount} {ticker} بیشتر نیاز است",
       "buttonLimit": "تأیید سفارش حد",
       "confirming": "در حال تأیید",

@@ -94,6 +94,7 @@
   "swap.confirm.gasFee": ["{chain} Gas Fee", "Комиссия Gas в сети {chain}"],
   "swap.confirm.exchange": ["Exchange", "Биржа", "Обмен"],
   "swap.confirm.button": ["Confirm", "Подтвердить"],
+  "swap.confirm.buttonRetry": ["Try Again", "Повторить"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Нужно ещё {amount} {ticker} для оплаты сетевой комиссии"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "Подтвердить лимитный ордер"],
   "swap.confirm.confirming": ["Confirming", "Подтверждение"],
