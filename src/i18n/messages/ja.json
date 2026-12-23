@@ -144,6 +144,8 @@
       "sendDescriptionHoudini": "以下のアドレスに <b>{amount} {ticker}</b> を送金してください。",
       "qrCodeAlt": "QRコード",
       "expiresIn": "有効期限",
+      "deadlineTitle": "{duration}以内に送金",
+      "deadlineDescription": "{time}までに{ticker}を送金してください。それ以降は、この入金用に登録されたメモが失効し、入金が処理されない場合があります。",
       "memoRequired": "メモ（必須）",
       "tagRequired": "メモ / タグ / コメント（必須）",
       "xAddressLabel": "ウォレットにタグ欄がない場合は、代わりにこのアドレスへ送金してください - タグが組み込まれています",

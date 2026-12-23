@@ -118,6 +118,8 @@
   "swap.instant.sendDescriptionHoudini": ["Send <b>{amount} {ticker}</b> to the address below.", "नीचे दिए गए पते पर <b>{amount} {ticker}</b> भेजें।"],
   "swap.instant.qrCodeAlt": ["QR Code", "QR कोड"],
   "swap.instant.expiresIn": ["Expires in", "समाप्त होगा"],
+  "swap.instant.deadlineTitle": ["Send within {duration}", "{duration} के भीतर भेजें"],
+  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.", "अपना {ticker} {time} से पहले भेजें। उसके बाद इस जमा के लिए पंजीकृत मेमो की अवधि समाप्त हो जाती है और हो सकता है कि जमा संसाधित न हो।"],
   "swap.instant.memoRequired": ["Memo (required)", "मेमो (आवश्यक)"],
   "swap.instant.tagRequired": ["Memo / Tag / Comment (required)", "Memo / Tag / Comment (आवश्यक)"],
   "swap.instant.xAddressLabel": ["Wallet has no tag field? Send to this address instead - the tag is built in", "वॉलेट में टैग फ़ील्ड नहीं है? इसके बजाय इस पते पर भेजें - टैग इसमें शामिल है"],

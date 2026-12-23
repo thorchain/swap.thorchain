@@ -1,9 +1,9 @@
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Chain } from '@tcswap/core'
 import { formatDuration, intervalToDuration } from 'date-fns'
-import { CircleCheck, ClockFading, LoaderCircle } from 'lucide-react'
+import { CircleCheck, Clock, ClockFading, LoaderCircle } from 'lucide-react'
 import { CredenzaDescription, CredenzaHeader, CredenzaTitle } from '@/components/ui/credenza'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { CopyButton } from '@/components/button-copy'
@@ -15,6 +15,7 @@ import { Asset } from '@/components/swap/asset'
 import { DepositChannel } from '@/components/swap/instant-swap-dialog'
 import { SwapAddressWarning } from '@/components/swap/swap-address-warning'
 import { useSyncTransactions } from '@/hooks/use-sync-transactions'
+import { formatCountdown, formatDeadline } from '@/lib/deposit-deadline'
 import { isHoudiniProvider, toXrpXAddress } from '@/lib/swap-helpers'
 import { cn } from '@/lib/utils'
 import { hasDepositArrived, useTransaction } from '@/store/transaction-store'
@@ -40,9 +41,14 @@ export const InstantSwap = ({ assetFrom, assetTo, channel, onClose }: InstantSwa
   // by the local clock too - but a Houdini order still takes a deposit sent just before the deadline
   // (it reports that, or EXPIRED, itself), so its screen says "closed" and points to History, which
   // goes on tracking it; the screen itself stops polling once the window is over.
+  //
+  // A memoless channel has a send-by deadline at half of its real window. Past it the details are
+  // withdrawn the same way, so nobody sends into a window about to close, while a deposit already
+  // on its way still lands inside the real one: "closed", with History tracking it until then.
   const tx = useTransaction(channel.txUid)
   const depositArrived = !!tx && hasDepositArrived(tx)
   const lapsed = !!channel.expiration && channel.expiration * 1000 <= now
+  const deadlinePassed = !!channel.depositDeadline && channel.depositDeadline * 1000 <= now
   const status: DepositState | undefined = depositArrived
     ? 'arrived'
     : tx?.status === 'expired'
@@ -51,14 +57,19 @@ export const InstantSwap = ({ assetFrom, assetTo, channel, onClose }: InstantSwa
         ? isHoudiniProvider(channel.provider) && tx
           ? 'closed'
           : 'expired'
-        : undefined
+        : deadlinePassed
+          ? 'closed'
+          : undefined
   const showStatus = !!status
+  // Past the memoless send-by deadline the real window is still open: a deposit sent in time can
+  // yet be seen, so the screen keeps its clock and its polling until it arrives or the window ends.
+  const awaitingLateDeposit = status === 'closed' && !lapsed
 
   useEffect(() => {
-    if (!channel.expiration || status) return
+    if (!channel.expiration || (status && !awaitingLateDeposit)) return
     const interval = setInterval(() => setNow(Date.now()), 1000)
     return () => clearInterval(interval)
-  }, [channel.expiration, status])
+  }, [channel.expiration, status, awaitingLateDeposit])
 
   return (
     <>
@@ -78,7 +89,10 @@ export const InstantSwap = ({ assetFrom, assetTo, channel, onClose }: InstantSwa
       <ScrollArea className="flex min-h-0 flex-1 px-4 md:px-8" classNameViewport="flex-1 h-auto">
         <div className="flex flex-col gap-4 pb-8">
           {status ? (
-            <DepositStatus state={status} ticker={assetFrom.ticker} onClose={onClose} />
+            <>
+              <DepositStatus state={status} ticker={assetFrom.ticker} onClose={onClose} />
+              {awaitingLateDeposit && <DepositPoller />}
+            </>
           ) : (
             <DepositDetails assetFrom={assetFrom} assetTo={assetTo} channel={channel} isTracked={!!tx} now={now} />
           )}
@@ -107,6 +121,8 @@ const DepositDetails = ({ assetFrom, assetTo, channel, isTracked, now }: SwapMem
 
   return (
     <>
+      {channel.depositDeadline && <SendWithin deadline={channel.depositDeadline} now={now} ticker={assetFrom.ticker} />}
+
       {!isHoudini && (
         <SwapAddressWarning
           checked={warningChecked}
@@ -182,7 +198,7 @@ const DepositDetails = ({ assetFrom, assetTo, channel, isTracked, now }: SwapMem
           </div>
         )}
 
-        {channel.expiration && (
+        {channel.expiration && !channel.depositDeadline && (
           <div className="text-jacob text-xs font-semibold">
             {t('instant.expiresIn')} &nbsp;
             {formatDuration(
@@ -213,6 +229,29 @@ const WaitingForDeposit = () => {
       {t('instant.waitingForDeposit')}
     </div>
   )
+}
+
+// The time left to send a memoless deposit, counting down live.
+const SendWithin = ({ deadline, now, ticker }: { deadline: number; now: number; ticker: string }) => {
+  const t = useTranslations('swap')
+  const locale = useLocale()
+  const end = deadline * 1000
+
+  return (
+    <div className="border-jacob flex items-center gap-3 rounded-xl border p-4">
+      <Clock className="text-jacob size-5 shrink-0" />
+      <div className="space-y-1 text-sm">
+        <p className="text-txt-high-contrast font-semibold">{t('instant.deadlineTitle', { duration: formatCountdown(end - now) })}</p>
+        <p className="text-txt-label-small">{t('instant.deadlineDescription', { ticker, time: formatDeadline(end, locale) })}</p>
+      </div>
+    </div>
+  )
+}
+
+// Keeps the deposit tracked while the screen shows no details (see WaitingForDeposit).
+const DepositPoller = () => {
+  useSyncTransactions()
+  return null
 }
 
 type DepositState = 'arrived' | 'expired' | 'closed'

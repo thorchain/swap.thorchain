@@ -118,6 +118,8 @@
   "swap.instant.sendDescriptionHoudini": ["Send <b>{amount} {ticker}</b> to the address below.", "ابعت <b>{amount} {ticker}</b> على العنوان اللي تحت."],
   "swap.instant.qrCodeAlt": ["QR Code", "كود QR"],
   "swap.instant.expiresIn": ["Expires in", "ينتهي خلال"],
+  "swap.instant.deadlineTitle": ["Send within {duration}", "ابعت خلال {duration}"],
+  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.", "ابعت الـ{ticker} بتاعك قبل {time}. بعد كده الميمو المتسجّل للإيداع ده هينتهي وممكن الإيداع ما يتنفّذش."],
   "swap.instant.memoRequired": ["Memo (required)", "الميمو (مطلوب)"],
   "swap.instant.tagRequired": ["Memo / Tag / Comment (required)", "Memo / Tag / Comment (مطلوب)"],
   "swap.instant.xAddressLabel": ["Wallet has no tag field? Send to this address instead - the tag is built in", "المحفظة مفيهاش خانة tag؟ ابعت على العنوان ده بدل كده - الـ tag متضمّن جواه"],

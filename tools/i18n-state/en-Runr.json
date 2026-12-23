@@ -118,6 +118,8 @@
   "swap.instant.sendDescriptionHoudini": ["Send <b>{amount} {ticker}</b> to the address below.", "ᛊᛖᚾᛞ <b>{amount} {ticker}</b> ᛏᛟ ᚦᛖ ᚨᛞᛞᚱᛖᛊᛊ ᛒᛖᛚᛟᚹ."],
   "swap.instant.qrCodeAlt": ["QR Code", "ᚲᚱ ᚲᛟᛞᛖ"],
   "swap.instant.expiresIn": ["Expires in", "ᛖᚲᛊᛈᛁᚱᛖᛊ ᛁᚾ"],
+  "swap.instant.deadlineTitle": ["Send within {duration}", "ᛊᛖᚾᛞ ᚹᛁᚦᛁᚾ {duration}"],
+  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.", "ᛊᛖᚾᛞ ᛁᛟᚢᚱ {ticker} ᛒᛖᚠᛟᚱᛖ {time}. ᚨᚠᛏᛖᚱ ᚦᚨᛏ ᚦᛖ ᛗᛖᛗᛟ ᚱᛖᚷᛁᛊᛏᛖᚱᛖᛞ ᚠᛟᚱ ᚦᛁᛊ ᛞᛖᛈᛟᛊᛁᛏ ᛖᚲᛊᛈᛁᚱᛖᛊ ᚨᚾᛞ ᚦᛖ ᛞᛖᛈᛟᛊᛁᛏ ᛗᚨᛁ ᚾᛟᛏ ᛒᛖ ᛈᚱᛟᚲᛖᛊᛊᛖᛞ."],
   "swap.instant.memoRequired": ["Memo (required)", "ᛗᛖᛗᛟ (ᚱᛖᚲᚢᛁᚱᛖᛞ)"],
   "swap.instant.tagRequired": ["Memo / Tag / Comment (required)", "ᛗᛖᛗᛟ / ᛏᚨᚷ / ᚲᛟᛗᛗᛖᚾᛏ (ᚱᛖᚲᚢᛁᚱᛖᛞ)"],
   "swap.instant.xAddressLabel": ["Wallet has no tag field? Send to this address instead - the tag is built in", "ᚹᚨᛚᛚᛖᛏ ᚺᚨᛊ ᚾᛟ ᛏᚨᚷ ᚠᛁᛖᛚᛞ? ᛊᛖᚾᛞ ᛏᛟ ᚦᛁᛊ ᚨᛞᛞᚱᛖᛊᛊ ᛁᚾᛊᛏᛖᚨᛞ - ᚦᛖ ᛏᚨᚷ ᛁᛊ ᛒᚢᛁᛚᛏ ᛁᚾ"],

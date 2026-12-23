@@ -144,6 +144,8 @@
       "sendDescriptionHoudini": "أرسل <b>{amount} {ticker}</b> إلى العنوان أدناه.",
       "qrCodeAlt": "رمز QR",
       "expiresIn": "ينتهي خلال",
+      "deadlineTitle": "أرسل خلال {duration}",
+      "deadlineDescription": "أرسل {ticker} قبل {time}. بعد ذلك تنتهي صلاحية المذكّرة المسجّلة لهذا الإيداع وقد لا تتم معالجة الإيداع.",
       "memoRequired": "المذكّرة (مطلوبة)",
       "tagRequired": "المذكرة / الوسم / التعليق (مطلوب)",
       "xAddressLabel": "لا تحتوي محفظتك على حقل للوسم؟ أرسل إلى هذا العنوان بدلاً من ذلك - الوسم مضمَّن فيه",

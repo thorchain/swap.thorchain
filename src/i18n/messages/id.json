@@ -144,6 +144,8 @@
       "sendDescriptionHoudini": "Kirim <b>{amount} {ticker}</b> ke alamat di bawah ini.",
       "qrCodeAlt": "Kode QR",
       "expiresIn": "Kedaluwarsa dalam",
+      "deadlineTitle": "Kirim dalam {duration}",
+      "deadlineDescription": "Kirim {ticker} Anda sebelum {time}. Setelah itu, memo yang terdaftar untuk deposit ini kedaluwarsa dan deposit mungkin tidak diproses.",
       "memoRequired": "Memo (wajib)",
       "tagRequired": "Memo / Tag / Comment (wajib)",
       "xAddressLabel": "Dompet tidak punya kolom tag? Kirim ke alamat ini saja - tag sudah termasuk di dalamnya",

@@ -144,6 +144,8 @@
       "sendDescriptionHoudini": "ᛊᛖᚾᛞ <b>{amount} {ticker}</b> ᛏᛟ ᚦᛖ ᚨᛞᛞᚱᛖᛊᛊ ᛒᛖᛚᛟᚹ.",
       "qrCodeAlt": "ᚲᚱ ᚲᛟᛞᛖ",
       "expiresIn": "ᛖᚲᛊᛈᛁᚱᛖᛊ ᛁᚾ",
+      "deadlineTitle": "ᛊᛖᚾᛞ ᚹᛁᚦᛁᚾ {duration}",
+      "deadlineDescription": "ᛊᛖᚾᛞ ᛁᛟᚢᚱ {ticker} ᛒᛖᚠᛟᚱᛖ {time}. ᚨᚠᛏᛖᚱ ᚦᚨᛏ ᚦᛖ ᛗᛖᛗᛟ ᚱᛖᚷᛁᛊᛏᛖᚱᛖᛞ ᚠᛟᚱ ᚦᛁᛊ ᛞᛖᛈᛟᛊᛁᛏ ᛖᚲᛊᛈᛁᚱᛖᛊ ᚨᚾᛞ ᚦᛖ ᛞᛖᛈᛟᛊᛁᛏ ᛗᚨᛁ ᚾᛟᛏ ᛒᛖ ᛈᚱᛟᚲᛖᛊᛊᛖᛞ.",
       "memoRequired": "ᛗᛖᛗᛟ (ᚱᛖᚲᚢᛁᚱᛖᛞ)",
       "tagRequired": "ᛗᛖᛗᛟ / ᛏᚨᚷ / ᚲᛟᛗᛗᛖᚾᛏ (ᚱᛖᚲᚢᛁᚱᛖᛞ)",
       "xAddressLabel": "ᚹᚨᛚᛚᛖᛏ ᚺᚨᛊ ᚾᛟ ᛏᚨᚷ ᚠᛁᛖᛚᛞ? ᛊᛖᚾᛞ ᛏᛟ ᚦᛁᛊ ᚨᛞᛞᚱᛖᛊᛊ ᛁᚾᛊᛏᛖᚨᛞ - ᚦᛖ ᛏᚨᚷ ᛁᛊ ᛒᚢᛁᛚᛏ ᛁᚾ",

@@ -144,6 +144,8 @@
       "sendDescriptionHoudini": "Sende <b>{amount} {ticker}</b> an die untenstehende Adresse.",
       "qrCodeAlt": "QR-Code",
       "expiresIn": "Läuft ab in",
+      "deadlineTitle": "Innerhalb von {duration} senden",
+      "deadlineDescription": "Sende deine {ticker} vor {time}. Danach läuft das für diese Einzahlung registrierte Memo ab und die Einzahlung wird möglicherweise nicht verarbeitet.",
       "memoRequired": "Memo (erforderlich)",
       "tagRequired": "Memo / Tag / Kommentar (erforderlich)",
       "xAddressLabel": "Wallet hat kein Tag-Feld? Senden Sie stattdessen an diese Adresse – das Tag ist bereits enthalten",

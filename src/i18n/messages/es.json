@@ -144,6 +144,8 @@
       "sendDescriptionHoudini": "Envía <b>{amount} {ticker}</b> a la dirección de abajo.",
       "qrCodeAlt": "Código QR",
       "expiresIn": "Expira en",
+      "deadlineTitle": "Envía en {duration}",
+      "deadlineDescription": "Envía tus {ticker} antes de {time}. Después, el memo registrado para este depósito caduca y es posible que el depósito no se procese.",
       "memoRequired": "Memo (obligatorio)",
       "tagRequired": "Memo / Tag / Comentario (obligatorio)",
       "xAddressLabel": "¿Tu billetera no tiene campo de tag? Envía a esta dirección en su lugar: el tag va incluido",

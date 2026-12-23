@@ -144,6 +144,8 @@
       "sendDescriptionHoudini": "ابعت <b>{amount} {ticker}</b> على العنوان اللي تحت.",
       "qrCodeAlt": "كود QR",
       "expiresIn": "ينتهي خلال",
+      "deadlineTitle": "ابعت خلال {duration}",
+      "deadlineDescription": "ابعت الـ{ticker} بتاعك قبل {time}. بعد كده الميمو المتسجّل للإيداع ده هينتهي وممكن الإيداع ما يتنفّذش.",
       "memoRequired": "الميمو (مطلوب)",
       "tagRequired": "Memo / Tag / Comment (مطلوب)",
       "xAddressLabel": "المحفظة مفيهاش خانة tag؟ ابعت على العنوان ده بدل كده - الـ tag متضمّن جواه",

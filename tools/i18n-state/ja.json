@@ -118,6 +118,8 @@
   "swap.instant.sendDescriptionHoudini": ["Send <b>{amount} {ticker}</b> to the address below.", "以下のアドレスに <b>{amount} {ticker}</b> を送金してください。"],
   "swap.instant.qrCodeAlt": ["QR Code", "QRコード"],
   "swap.instant.expiresIn": ["Expires in", "有効期限"],
+  "swap.instant.deadlineTitle": ["Send within {duration}", "{duration}以内に送金"],
+  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.", "{time}までに{ticker}を送金してください。それ以降は、この入金用に登録されたメモが失効し、入金が処理されない場合があります。"],
   "swap.instant.memoRequired": ["Memo (required)", "メモ（必須）"],
   "swap.instant.tagRequired": ["Memo / Tag / Comment (required)", "メモ / タグ / コメント（必須）"],
   "swap.instant.xAddressLabel": ["Wallet has no tag field? Send to this address instead - the tag is built in", "ウォレットにタグ欄がない場合は、代わりにこのアドレスへ送金してください - タグが組み込まれています"],

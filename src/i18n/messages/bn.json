@@ -144,6 +144,8 @@
       "sendDescriptionHoudini": "নিচের ঠিকানায় <b>{amount} {ticker}</b> পাঠান।",
       "qrCodeAlt": "QR কোড",
       "expiresIn": "মেয়াদ শেষ হবে",
+      "deadlineTitle": "{duration}-এর মধ্যে পাঠান",
+      "deadlineDescription": "{time}-এর আগে আপনার {ticker} পাঠান। এরপর এই ডিপোজিটের জন্য নিবন্ধিত মেমোর মেয়াদ শেষ হয়ে যাবে এবং ডিপোজিটটি প্রক্রিয়া নাও হতে পারে।",
       "memoRequired": "মেমো (আবশ্যক)",
       "tagRequired": "Memo / Tag / Comment (আবশ্যক)",
       "xAddressLabel": "ওয়ালেটে ট্যাগ ফিল্ড নেই? পরিবর্তে এই ঠিকানায় পাঠান - ট্যাগ এতে অন্তর্ভুক্ত আছে",

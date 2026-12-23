@@ -118,6 +118,8 @@
   "swap.instant.sendDescriptionHoudini": ["Send <b>{amount} {ticker}</b> to the address below.", "아래 주소로 <b>{amount} {ticker}</b>을(를) 보내세요."],
   "swap.instant.qrCodeAlt": ["QR Code", "QR 코드"],
   "swap.instant.expiresIn": ["Expires in", "만료까지"],
+  "swap.instant.deadlineTitle": ["Send within {duration}", "{duration} 이내에 전송"],
+  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.", "{time} 전에 {ticker}을(를) 전송하세요. 그 이후에는 이 입금에 등록된 메모가 만료되어 입금이 처리되지 않을 수 있습니다."],
   "swap.instant.memoRequired": ["Memo (required)", "메모 (필수)"],
   "swap.instant.tagRequired": ["Memo / Tag / Comment (required)", "Memo / Tag / Comment (필수)"],
   "swap.instant.xAddressLabel": ["Wallet has no tag field? Send to this address instead - the tag is built in", "지갑에 태그 입력란이 없나요? 대신 이 주소로 보내세요 - 태그가 포함되어 있습니다"],

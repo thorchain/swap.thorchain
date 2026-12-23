@@ -43,7 +43,10 @@ interface BaseTransaction {
   qrCodeData?: string
   // A memo/tag the deposit must carry (a provider's deposit tag), shown with the QR code.
   depositMemo?: string
+  // When the deposit channel actually lapses (Unix seconds) - what tracking goes by.
   expiration?: number
+  // The earlier "send by" time shown to the user, when it differs from `expiration` (a memoless deposit).
+  depositDeadline?: number
   limitSwapMemo?: string
   limitPrice?: string
   // The provider's own id for the swap, when it tracks by one instead of by hash (Houdini order id).

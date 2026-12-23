@@ -12,7 +12,8 @@ import { SwapError } from '@/components/swap/swap-error'
 import { RecipientQuote, SwapRecipient } from '@/components/swap/swap-recipient'
 import { GenericButton } from '@/components/generic-button'
 import { houdiniTxRates, useSwapRates } from '@/hooks/use-rates'
-import { commitRoute, QuoteChangedError } from '@/lib/aggregator'
+import { commitRoute, isMemolessRoute, QuoteChangedError } from '@/lib/aggregator'
+import { memolessDepositDeadline } from '@/lib/deposit-deadline'
 import { useAssetFrom, useAssetTo } from '@/hooks/use-swap'
 import { isHoudiniProvider, needsExchangeAcknowledgement, providerLabel, resolvePriceImpact } from '@/lib/swap-helpers'
 import { generateId } from '@/lib/utils'
@@ -30,6 +31,8 @@ export interface DepositChannel {
   address: string
   value: string
   expiration?: number
+  // A memoless channel's "send by" time (Unix seconds), earlier than `expiration` - see memolessDepositDeadline.
+  depositDeadline?: number
   // A memo the deposit must carry (a provider's deposit tag); none for a plain transfer.
   memo?: string
   provider?: ProviderName
@@ -67,11 +70,13 @@ export const InstantSwapDialog = ({ provider, isOpen, onOpenChange }: InstantSwa
 
   const createChannel = (quote: QuoteResponseRoute & { uuid?: string }, qrCodeData: string | undefined, address: string, value: string, expiration?: number, memo?: string) => {
     const uid = generateId()
+    const depositDeadline = isMemolessRoute(quote) ? memolessDepositDeadline(expiration) : undefined
     setChannel({
       qrCodeData,
       address,
       value,
       expiration,
+      depositDeadline,
       memo,
       provider,
       txUid: uid
@@ -96,6 +101,7 @@ export const InstantSwapDialog = ({ provider, isOpen, onOpenChange }: InstantSwa
       qrCodeData,
       depositMemo: memo,
       expiration,
+      depositDeadline,
       providerSwapId: quote.meta?.houdini?.houdiniId,
       ...houdiniTxRates(quote)
     })

@@ -144,6 +144,8 @@
       "sendDescriptionHoudini": "Envie <b>{amount} {ticker}</b> para o endereço abaixo.",
       "qrCodeAlt": "QR Code",
       "expiresIn": "Expira em",
+      "deadlineTitle": "Envie no prazo de {duration}",
+      "deadlineDescription": "Envie os seus {ticker} antes de {time}. Depois disso, o memo registado para este depósito expira e o depósito pode não ser processado.",
       "memoRequired": "Memo (obrigatório)",
       "tagRequired": "Memo / Tag / Comentário (obrigatório)",
       "xAddressLabel": "A carteira não tem campo de tag? Envie antes para este endereço - a tag já está incluída",

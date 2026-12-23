@@ -167,6 +167,7 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
                   address: tx.addressDeposit,
                   value: tx.amountFrom,
                   expiration: tx.expiration,
+                  depositDeadline: tx.depositDeadline,
                   memo: tx.depositMemo,
                   provider: tx.provider,
                   txUid: tx.uid
@@ -178,6 +179,11 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
               // Once the deposit is in, the deposit details (and their countdown) have served their purpose.
               // Nor past the window's deadline, before the provider has reported on it: the screen would only say it closed.
               const windowLapsed = !!tx.expiration && tx.expiration * 1000 <= now.getTime()
+              // A memoless deposit has a send-by time earlier than its real expiry: past it the swap is still
+              // tracked (a late deposit may be on its way) and the row says the window closed, but the
+              // deposit details are no longer offered.
+              const depositDeadline = tx.depositDeadline ?? tx.expiration
+              const deadlinePassed = !!depositDeadline && depositDeadline * 1000 <= now.getTime()
               const showRQ = isDepositChannel(tx) && !hasDepositArrived(tx) && status !== 'expired' && !windowLapsed
               const showLimitSwapActions = !!tx.limitSwapMemo && isTxPending(status) && (!!orderAccount(tx) || isDepositChannel(tx))
 
@@ -288,15 +294,15 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
                         )}
                         {(showLimitSwapActions || showRQ) && (
                           <div className="flex items-center justify-end py-1">
-                            {showRQ && tx.expiration && (
+                            {showRQ && depositDeadline && (
                               <div className="text-txt-label-small flex-1 pl-1 text-xs font-semibold">
-                                {tx.expiration * 1000 > now.getTime() ? (
+                                {!deadlinePassed ? (
                                   <span>
                                     {t('expiresIn')} &nbsp;
                                     {formatDuration(
                                       intervalToDuration({
                                         start: now.getTime(),
-                                        end: tx.expiration * 1000
+                                        end: depositDeadline * 1000
                                       }),
                                       { format: ['hours', 'minutes'], zero: false }
                                     )}
@@ -306,7 +312,7 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
                                 )}
                               </div>
                             )}
-                            {showRQ && (
+                            {showRQ && !deadlinePassed && (
                               <GenericButton size="small" className="text-green-contrast h-8 bg-transparent" onClick={showQrCode}>
                                 {t('showQr')}
                               </GenericButton>

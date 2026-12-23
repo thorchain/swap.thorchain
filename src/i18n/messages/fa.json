@@ -144,6 +144,8 @@
       "sendDescriptionHoudini": "<b>{amount} {ticker}</b> را به آدرس زیر ارسال کنید.",
       "qrCodeAlt": "کد QR",
       "expiresIn": "انقضا در",
+      "deadlineTitle": "ظرف {duration} ارسال کنید",
+      "deadlineDescription": "{ticker} خود را قبل از {time} ارسال کنید. پس از آن، مموی ثبت‌شده برای این واریز منقضی می‌شود و ممکن است واریز پردازش نشود.",
       "memoRequired": "ممو (الزامی)",
       "tagRequired": "Memo / Tag / Comment (الزامی)",
       "xAddressLabel": "کیف پول شما فیلد تگ ندارد؟ به‌جای آن به این آدرس ارسال کنید - تگ در آن گنجانده شده است",

@@ -118,6 +118,8 @@
   "swap.instant.sendDescriptionHoudini": ["Send <b>{amount} {ticker}</b> to the address below.", "Gửi <b>{amount} {ticker}</b> đến địa chỉ bên dưới."],
   "swap.instant.qrCodeAlt": ["QR Code", "Mã QR"],
   "swap.instant.expiresIn": ["Expires in", "Hết hạn sau"],
+  "swap.instant.deadlineTitle": ["Send within {duration}", "Gửi trong vòng {duration}"],
+  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.", "Hãy gửi {ticker} của bạn trước {time}. Sau thời điểm đó, memo đã đăng ký cho khoản nạp này sẽ hết hạn và khoản nạp có thể không được xử lý."],
   "swap.instant.memoRequired": ["Memo (required)", "Memo (bắt buộc)"],
   "swap.instant.tagRequired": ["Memo / Tag / Comment (required)", "Memo / Tag / Comment (bắt buộc)"],
   "swap.instant.xAddressLabel": ["Wallet has no tag field? Send to this address instead - the tag is built in", "Ví không có trường tag? Hãy gửi đến địa chỉ này - tag đã được tích hợp sẵn"],

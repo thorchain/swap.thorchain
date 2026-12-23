@@ -118,6 +118,8 @@
   "swap.instant.sendDescriptionHoudini": ["Send <b>{amount} {ticker}</b> to the address below.", "將 <b>{amount} {ticker}</b> 傳送至下方地址。"],
   "swap.instant.qrCodeAlt": ["QR Code", "二維碼"],
   "swap.instant.expiresIn": ["Expires in", "剩餘時間"],
+  "swap.instant.deadlineTitle": ["Send within {duration}", "請在 {duration} 內發送"],
+  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.", "請在 {time} 前發送您的 {ticker}。此後，為該筆存入款項登記的 Memo 將過期，存入款項可能無法處理。"],
   "swap.instant.memoRequired": ["Memo (required)", "Memo（必填）"],
   "swap.instant.tagRequired": ["Memo / Tag / Comment (required)", "Memo / Tag / Comment（必填）"],
   "swap.instant.xAddressLabel": ["Wallet has no tag field? Send to this address instead - the tag is built in", "錢包沒有 tag 欄位？請改為發送至此地址 - 已內建 tag"],

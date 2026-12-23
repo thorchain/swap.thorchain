@@ -118,6 +118,8 @@
   "swap.instant.sendDescriptionHoudini": ["Send <b>{amount} {ticker}</b> to the address below.", "Kirim <b>{amount} {ticker}</b> ke alamat di bawah ini."],
   "swap.instant.qrCodeAlt": ["QR Code", "Kode QR"],
   "swap.instant.expiresIn": ["Expires in", "Kedaluwarsa dalam"],
+  "swap.instant.deadlineTitle": ["Send within {duration}", "Kirim dalam {duration}"],
+  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.", "Kirim {ticker} Anda sebelum {time}. Setelah itu, memo yang terdaftar untuk deposit ini kedaluwarsa dan deposit mungkin tidak diproses."],
   "swap.instant.memoRequired": ["Memo (required)", "Memo (wajib)"],
   "swap.instant.tagRequired": ["Memo / Tag / Comment (required)", "Memo / Tag / Comment (wajib)"],
   "swap.instant.xAddressLabel": ["Wallet has no tag field? Send to this address instead - the tag is built in", "Dompet tidak punya kolom tag? Kirim ke alamat ini saja - tag sudah termasuk di dalamnya"],

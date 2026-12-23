@@ -67,6 +67,10 @@ The aggregator's `THORCHAIN_MEMOLESS` provider, nothing else: native coins only,
 come from `commit`. Limit orders, and cancelling or modifying one, need a connected wallet — their memo is the app's own, which the memoless rail has
 no room for.
 
+THORChain keeps the registered memo for a few hours only (`meta.thorchain.memoless.registrationExpiresAt`, the order's `expiration`). The deposit
+screen shows half of what is left as a "Send within" countdown (`depositDeadline`, `src/lib/deposit-deadline.ts`) and withdraws the deposit details
+once it passes; tracking and the `expired` status go by the real `expiration`, so a deposit sent a little late is still followed in History.
+
 ## Assets, prices and tracking
 
 - Assets come from `/v3/tokens/all` (`useAssets`, which loads the provider list and the Robinhood token list alongside it); each token names the

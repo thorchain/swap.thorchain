@@ -144,6 +144,8 @@
       "sendDescriptionHoudini": "Send <b>{amount} {ticker}</b> to the address below.",
       "qrCodeAlt": "QR Code",
       "expiresIn": "Expires in",
+      "deadlineTitle": "Send within {duration}",
+      "deadlineDescription": "Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.",
       "memoRequired": "Memo (required)",
       "tagRequired": "Memo / Tag / Comment (required)",
       "xAddressLabel": "Wallet has no tag field? Send to this address instead - the tag is built in",
