@@ -95,6 +95,7 @@
   "swap.confirm.exchange": ["Exchange", "Échange"],
   "swap.confirm.button": ["Confirm", "Confirmer"],
   "swap.confirm.buttonRetry": ["Try Again", "Réessayer"],
+  "swap.confirm.stepApprove": ["Approve", "Approuver"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Il manque {amount} {ticker} pour les frais de réseau"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "Confirmer l'ordre limite"],
   "swap.confirm.confirming": ["Confirming", "Confirmation"],

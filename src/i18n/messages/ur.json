@@ -117,6 +117,7 @@
       "exchange": "ایکسچینج",
       "button": "تصدیق کریں",
       "buttonRetry": "دوبارہ کوشش کریں",
+      "stepApprove": "منظور کریں",
       "insufficientGas": "نیٹ ورک فیس کے لیے مزید {amount} {ticker} درکار ہیں",
       "buttonLimit": "Limit Order کی تصدیق کریں",
       "confirming": "تصدیق ہو رہی ہے",

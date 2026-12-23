@@ -117,6 +117,7 @@
       "exchange": "ایکسچینج",
       "button": "تصدیق کرو",
       "buttonRetry": "دوبارہ کوشش کرو",
+      "stepApprove": "منظور کرو",
       "insufficientGas": "نیٹ ورک فیس لئی {amount} {ticker} ہور چاہیدا اے",
       "buttonLimit": "Limit آرڈر دی تصدیق کرو",
       "confirming": "تصدیق پئی ہوندی اے",

@@ -117,6 +117,7 @@
       "exchange": "Scambia",
       "button": "Conferma",
       "buttonRetry": "Riprova",
+      "stepApprove": "Approva",
       "insufficientGas": "Servono altri {amount} {ticker} per la commissione di rete",
       "buttonLimit": "Conferma l'ordine limite",
       "confirming": "Conferma in corso",

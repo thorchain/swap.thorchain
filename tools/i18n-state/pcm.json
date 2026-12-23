@@ -95,6 +95,7 @@
   "swap.confirm.exchange": ["Exchange", "Exchange"],
   "swap.confirm.button": ["Confirm", "Confam"],
   "swap.confirm.buttonRetry": ["Try Again", "Try Again"],
+  "swap.confirm.stepApprove": ["Approve", "Approve"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "You need {amount} more {ticker} for di network fee"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "Confam Limit Order"],
   "swap.confirm.confirming": ["Confirming", "Dey confam"],

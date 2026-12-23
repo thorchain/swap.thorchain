@@ -95,6 +95,7 @@
   "swap.confirm.exchange": ["Exchange", "এক্সচেঞ্জ"],
   "swap.confirm.button": ["Confirm", "নিশ্চিত করুন"],
   "swap.confirm.buttonRetry": ["Try Again", "আবার চেষ্টা করুন"],
+  "swap.confirm.stepApprove": ["Approve", "অনুমোদন করুন"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "নেটওয়ার্ক ফি-র জন্য আরও {amount} {ticker} প্রয়োজন"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "লিমিট অর্ডার নিশ্চিত করুন"],
   "swap.confirm.confirming": ["Confirming", "নিশ্চিত করা হচ্ছে"],

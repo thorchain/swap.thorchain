@@ -117,6 +117,7 @@
       "exchange": "Sàn",
       "button": "Xác nhận",
       "buttonRetry": "Thử lại",
+      "stepApprove": "Phê duyệt",
       "insufficientGas": "Cần thêm {amount} {ticker} để trả phí mạng",
       "buttonLimit": "Xác nhận lệnh giới hạn",
       "confirming": "Đang xác nhận",

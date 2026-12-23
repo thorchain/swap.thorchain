@@ -117,6 +117,7 @@
       "exchange": "এক্সচেঞ্জ",
       "button": "নিশ্চিত করুন",
       "buttonRetry": "আবার চেষ্টা করুন",
+      "stepApprove": "অনুমোদন করুন",
       "insufficientGas": "নেটওয়ার্ক ফি-র জন্য আরও {amount} {ticker} প্রয়োজন",
       "buttonLimit": "লিমিট অর্ডার নিশ্চিত করুন",
       "confirming": "নিশ্চিত করা হচ্ছে",

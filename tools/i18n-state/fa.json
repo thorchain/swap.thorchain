@@ -95,6 +95,7 @@
   "swap.confirm.exchange": ["Exchange", "صرافی"],
   "swap.confirm.button": ["Confirm", "تأیید"],
   "swap.confirm.buttonRetry": ["Try Again", "تلاش دوباره"],
+  "swap.confirm.stepApprove": ["Approve", "تأیید"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "برای کارمزد شبکه به {amount} {ticker} بیشتر نیاز است"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "تأیید سفارش حد"],
   "swap.confirm.confirming": ["Confirming", "در حال تأیید"],

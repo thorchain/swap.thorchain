@@ -95,6 +95,7 @@
   "swap.confirm.exchange": ["Exchange", "交易所"],
   "swap.confirm.button": ["Confirm", "确认"],
   "swap.confirm.buttonRetry": ["Try Again", "重试"],
+  "swap.confirm.stepApprove": ["Approve", "授权"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "还需要 {amount} {ticker} 支付网络费用"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "确认限价订单"],
   "swap.confirm.confirming": ["Confirming", "确认中"],

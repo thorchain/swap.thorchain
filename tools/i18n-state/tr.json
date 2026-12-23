@@ -95,6 +95,7 @@
   "swap.confirm.exchange": ["Exchange", "Borsa"],
   "swap.confirm.button": ["Confirm", "Onayla"],
   "swap.confirm.buttonRetry": ["Try Again", "Tekrar Dene"],
+  "swap.confirm.stepApprove": ["Approve", "Onayla"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "Ağ ücreti için {amount} {ticker} daha gerekli"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "Limit Emrini Onayla"],
   "swap.confirm.confirming": ["Confirming", "Onaylanıyor"],

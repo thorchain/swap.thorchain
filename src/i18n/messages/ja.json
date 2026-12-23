@@ -117,6 +117,7 @@
       "exchange": "交換",
       "button": "確認",
       "buttonRetry": "再試行",
+      "stepApprove": "承認",
       "insufficientGas": "ネットワーク手数料にあと {amount} {ticker} 必要です",
       "buttonLimit": "指値注文を確認",
       "confirming": "確認中",

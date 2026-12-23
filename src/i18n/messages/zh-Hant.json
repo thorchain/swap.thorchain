@@ -117,6 +117,7 @@
       "exchange": "交易所",
       "button": "確認",
       "buttonRetry": "重試",
+      "stepApprove": "授權",
       "insufficientGas": "還需要 {amount} {ticker} 支付網絡費用",
       "buttonLimit": "確認限價訂單",
       "confirming": "確認中",

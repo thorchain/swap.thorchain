@@ -117,6 +117,7 @@
       "exchange": "Borsa",
       "button": "Onayla",
       "buttonRetry": "Tekrar Dene",
+      "stepApprove": "Onayla",
       "insufficientGas": "Ağ ücreti için {amount} {ticker} daha gerekli",
       "buttonLimit": "Limit Emrini Onayla",
       "confirming": "Onaylanıyor",

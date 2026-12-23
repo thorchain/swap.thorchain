@@ -117,6 +117,7 @@
       "exchange": "Plataforma",
       "button": "Confirmar",
       "buttonRetry": "Reintentar",
+      "stepApprove": "Aprobar",
       "insufficientGas": "Necesitas {amount} {ticker} más para la comisión de red",
       "buttonLimit": "Confirmar orden límite",
       "confirming": "Confirmando",

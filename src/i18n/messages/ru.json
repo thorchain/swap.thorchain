@@ -117,6 +117,7 @@
       "exchange": "Обмен",
       "button": "Подтвердить",
       "buttonRetry": "Повторить",
+      "stepApprove": "Одобрить",
       "insufficientGas": "Нужно ещё {amount} {ticker} для оплаты сетевой комиссии",
       "buttonLimit": "Подтвердить лимитный ордер",
       "confirming": "Подтверждение",

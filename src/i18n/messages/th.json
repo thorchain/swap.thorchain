@@ -117,6 +117,7 @@
       "exchange": "แลกเปลี่ยน",
       "button": "ยืนยัน",
       "buttonRetry": "ลองอีกครั้ง",
+      "stepApprove": "อนุมัติ",
       "insufficientGas": "ต้องการ {ticker} เพิ่มอีก {amount} สำหรับค่าธรรมเนียมเครือข่าย",
       "buttonLimit": "ยืนยันคำสั่ง Limit",
       "confirming": "กำลังยืนยัน",

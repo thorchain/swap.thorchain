@@ -117,6 +117,7 @@
       "exchange": "Tausch",
       "button": "Bestätigen",
       "buttonRetry": "Erneut versuchen",
+      "stepApprove": "Genehmigen",
       "insufficientGas": "{amount} {ticker} mehr für die Netzwerkgebühr erforderlich",
       "buttonLimit": "Limit-Order bestätigen",
       "confirming": "Wird bestätigt",

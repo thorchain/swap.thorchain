@@ -95,6 +95,7 @@
   "swap.confirm.exchange": ["Exchange", "交換"],
   "swap.confirm.button": ["Confirm", "確認"],
   "swap.confirm.buttonRetry": ["Try Again", "再試行"],
+  "swap.confirm.stepApprove": ["Approve", "承認"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "ネットワーク手数料にあと {amount} {ticker} 必要です"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "指値注文を確認"],
   "swap.confirm.confirming": ["Confirming", "確認中"],

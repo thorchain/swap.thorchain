@@ -117,6 +117,7 @@
       "exchange": "거래소",
       "button": "확인",
       "buttonRetry": "다시 시도",
+      "stepApprove": "승인",
       "insufficientGas": "네트워크 수수료를 위해 {amount} {ticker}이(가) 더 필요합니다",
       "buttonLimit": "지정가 주문 확인",
       "confirming": "확인 중",

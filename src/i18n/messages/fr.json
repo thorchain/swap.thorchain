@@ -117,6 +117,7 @@
       "exchange": "Échange",
       "button": "Confirmer",
       "buttonRetry": "Réessayer",
+      "stepApprove": "Approuver",
       "insufficientGas": "Il manque {amount} {ticker} pour les frais de réseau",
       "buttonLimit": "Confirmer l'ordre limite",
       "confirming": "Confirmation",

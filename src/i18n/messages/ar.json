@@ -117,6 +117,7 @@
       "exchange": "التبادل",
       "button": "تأكيد",
       "buttonRetry": "حاول مرة أخرى",
+      "stepApprove": "الموافقة",
       "insufficientGas": "تحتاج إلى {amount} {ticker} إضافية لرسوم الشبكة",
       "buttonLimit": "تأكيد الأمر المحدد",
       "confirming": "جارٍ التأكيد",

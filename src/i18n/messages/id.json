@@ -117,6 +117,7 @@
       "exchange": "Tukar",
       "button": "Konfirmasi",
       "buttonRetry": "Coba lagi",
+      "stepApprove": "Setujui",
       "insufficientGas": "Butuh {amount} {ticker} lagi untuk biaya jaringan",
       "buttonLimit": "Konfirmasi limit order",
       "confirming": "Mengonfirmasi",

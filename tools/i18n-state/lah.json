@@ -95,6 +95,7 @@
   "swap.confirm.exchange": ["Exchange", "ایکسچینج"],
   "swap.confirm.button": ["Confirm", "تصدیق کرو"],
   "swap.confirm.buttonRetry": ["Try Again", "دوبارہ کوشش کرو"],
+  "swap.confirm.stepApprove": ["Approve", "منظور کرو"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "نیٹ ورک فیس لئی {amount} {ticker} ہور چاہیدا اے"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "Limit آرڈر دی تصدیق کرو"],
   "swap.confirm.confirming": ["Confirming", "تصدیق پئی ہوندی اے"],

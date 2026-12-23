@@ -95,6 +95,7 @@
   "swap.confirm.exchange": ["Exchange", "แลกเปลี่ยน"],
   "swap.confirm.button": ["Confirm", "ยืนยัน"],
   "swap.confirm.buttonRetry": ["Try Again", "ลองอีกครั้ง"],
+  "swap.confirm.stepApprove": ["Approve", "อนุมัติ"],
   "swap.confirm.insufficientGas": ["Need {amount} more {ticker} for the network fee", "ต้องการ {ticker} เพิ่มอีก {amount} สำหรับค่าธรรมเนียมเครือข่าย"],
   "swap.confirm.buttonLimit": ["Confirm Limit Order", "ยืนยันคำสั่ง Limit"],
   "swap.confirm.confirming": ["Confirming", "กำลังยืนยัน"],

@@ -117,6 +117,7 @@
       "exchange": "Câmbio",
       "button": "Confirmar",
       "buttonRetry": "Tentar novamente",
+      "stepApprove": "Aprovar",
       "insufficientGas": "São necessários mais {amount} {ticker} para a taxa de rede",
       "buttonLimit": "Confirmar ordem limite",
       "confirming": "Confirmando",

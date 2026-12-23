@@ -20,7 +20,7 @@ import { useSelectedAccount } from '@/hooks/use-wallets'
 import { commitRoute, QuoteChangedError, reportSigned } from '@/lib/aggregator'
 import { readableError } from '@/lib/errors'
 import { executeRoute } from '@/lib/execute-route'
-import { isHoudiniProvider, needsExchangeAcknowledgement, providerLabel, resolvePriceImpact } from '@/lib/swap-helpers'
+import { isHoudiniProvider, isPrivateSend, needsExchangeAcknowledgement, providerLabel, resolvePriceImpact } from '@/lib/swap-helpers'
 import { generateId } from '@/lib/utils'
 import { useIsLimitSwap, useLimitSwapBuyAmount } from '@/store/limit-swap-store'
 import { useReplacementOrderStore, useSetReplacementOrder } from '@/store/replacement-order-store'
@@ -54,6 +54,7 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
   }, [setReplacementOrder])
 
   const [quote, setQuote] = useState<RecipientQuote | undefined>(undefined)
+  const isSend = !!quote && isPrivateSend(isHoudiniProvider(quote.providers[0]), assetFrom, assetTo)
   const [refreshQuote, setRefreshQuote] = useState<(() => Promise<RecipientQuote>) | undefined>(undefined)
   const [highPriceImpactAccepted, setHighPriceImpactAccepted] = useState(false)
   const [exchangeAcknowledged, setExchangeAcknowledged] = useState(false)
@@ -231,11 +232,7 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
                 />
               )}
               {approvalAsked && assetFrom && (
-                <SwapSteps
-                  steps={[t('button.approve', { ticker: assetFrom.ticker }), isLimitSwap ? t('confirm.buttonLimit') : t('confirm.button')]}
-                  current={approveData ? 0 : 1}
-                  disabled={confirmBlocked}
-                />
+                <SwapSteps steps={[t('confirm.stepApprove'), t('confirm.button')]} current={approveData ? 0 : 1} disabled={confirmBlocked} />
               )}
               <GenericButton
                 colorType="3"
@@ -258,7 +255,9 @@ export const SwapDialog = ({ provider, isOpen, onOpenChange }: SwapDialogProps) 
                           ? t('confirm.buttonRetry')
                           : isLimitSwap
                             ? t('confirm.buttonLimit')
-                            : t('confirm.button')}
+                            : isSend
+                              ? t('confirm.button')
+                              : t('confirm.titleSwap')}
                   </span>
                 )}
               </GenericButton>
