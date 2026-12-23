@@ -235,7 +235,7 @@ How agents authenticate against THORChain Swap (${base}): they do not.
 ## Which credential do I need?
 
 - **Reading quotes, pools, or network state** — nothing. Call [${CORE_MCP.endpoint}](${CORE_MCP.endpoint}) directly. No key, no token, no sign-in.
-- **Building a swap flow on the aggregator, earning affiliate fees, or embedding the widget** — an \`x-api-key\` for \`https://api.thorchain.org/v1\`, issued free through the affiliate program at [${AppConfig.affiliateLink}](${AppConfig.affiliateLink}) after a short review. Different system, different backend.
+- **Building a swap flow on the aggregator, earning affiliate fees, or embedding the widget** — an \`x-api-key\` for \`https://api.thorchain.org/v3\`, issued free through the affiliate program at [${AppConfig.affiliateLink}](${AppConfig.affiliateLink}) after a short review. Different system, different backend.
 
 ## Anonymous by design
 
@@ -255,13 +255,13 @@ claude mcp add --transport http thorchain ${CORE_MCP.endpoint}
 
 ## Partner API keys (the affiliate program)
 
-The swap aggregator that powers this interface — \`https://api.thorchain.org/v1\`, quotes and routing across every supported provider — is \`x-api-key\` gated. Keys are free:
+The swap aggregator that powers this interface — \`https://api.thorchain.org/v3\`, quotes and routing across every supported provider — is \`x-api-key\` gated. Keys are free:
 
 1. Register at [${AppConfig.affiliateLink}](${AppConfig.affiliateLink}) with your name, email, website, and Telegram, and verify the email.
 2. The account is reviewed; the API key is issued once it is approved.
 3. The same dashboard configures affiliate and service fee splits per provider, generates the embeddable swap widget, and reports earnings.
 
-Use that key with [\`@tcswap/sdk\`](${base}/developers/sdks), which takes it as the \`uSwap\` API key. The memoless API and the canonical core MCP server need no key at all.
+Send it as the \`x-api-key\` header to \`/v3\`. A swap is three calls: \`POST /v3/rate\` (compare routes), \`POST /v3/preview\` (the provider you picked, with addresses) and \`POST /v3/commit\` (create the order); \`POST /v3/track\` follows it and \`GET /v3/providers\` lists the providers. The contract is [API_V3.md](https://gitlab.com/thorchain/client/aggregator/-/blob/master/API_V3.md). Keys from the affiliate program are not valid on the older \`/v1\` API, which has no \`/v3\`-style endpoints and a separate key store. [\`@tcswap/sdk\`](${base}/developers/sdks) takes the same key as its \`uSwap\` API key. The memoless API and the canonical core MCP server need no key at all.
 
 ## Related
 
@@ -293,7 +293,7 @@ ${pkg.example}
 
 ## Which one
 
-\`@tcswap/sdk\` talks to the swap aggregator (\`https://api.thorchain.org/v1\`), which is \`x-api-key\` gated, and takes amounts as decimal strings. The Python and Go clients call the canonical core MCP endpoint for protocol data and this site for REST support endpoints. They need no key. Their quote helpers accept base-unit amount strings and convert them to the core MCP integer input. Helper method names remain stable, but pool and network payloads follow core schemas; see each SDK README for migration details. Pick the first to build a swap flow, the second to read quotes, pools, and network state.
+\`@tcswap/sdk\` is used with the swap aggregator (\`https://api.thorchain.org/v3\`), which is \`x-api-key\` gated and takes amounts as decimal strings. Call \`/v3\` over HTTP as in the example above: the SDK's own \`USwapApi.getSwapQuote\` helper targets the older \`/v1\` API, where affiliate keys are not valid. The Python and Go clients call the canonical core MCP endpoint for protocol data and this site for REST support endpoints. They need no key. Their quote helpers accept base-unit amount strings and convert them to the core MCP integer input. Helper method names remain stable, but pool and network payloads follow core schemas; see each SDK README for migration details. Pick the first to build a swap flow, the second to read quotes, pools, and network state.
 
 None of them hold keys, sign transactions, or submit swaps on a user's behalf: the user always signs in their own wallet or sends funds themselves through the memoless flow.
 

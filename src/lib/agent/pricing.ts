@@ -22,7 +22,7 @@ export const pricingPlans = [
   {
     name: 'Swap aggregator API',
     price: 'Free — issued through the affiliate program after review',
-    audience: 'Partners needing direct quote/routing access to api.thorchain.org/v1',
+    audience: 'Partners needing direct quote/routing access to api.thorchain.org/v3',
     limits: `Requires an x-api-key header; register at ${AppConfig.affiliateLink}`
   }
 ]

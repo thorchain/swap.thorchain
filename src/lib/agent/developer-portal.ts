@@ -107,7 +107,7 @@ THORChain Swap consists of two components:
 
 - **UI** — this web app. Users connect their own wallet and sign transactions locally, or swap without connecting a wallet via memoless ("instant") swaps.
 - **Backend API** — the THORChain/Maya Protocol swap aggregator:
-  - \`https://api.thorchain.org/v1\` — swap quotes and routes across THORChain and Maya Protocol providers. Requires an \`x-api-key\` header; keys are free through the affiliate program at ${AppConfig.affiliateLink} (register, verify your email, key issued on approval).
+  - \`https://api.thorchain.org/v3\` — swap quotes and routes across THORChain and Maya Protocol providers. Requires an \`x-api-key\` header; keys are free through the affiliate program at ${AppConfig.affiliateLink} (register, verify your email, key issued on approval).
   - \`https://api.thorchain.org/memoless/api/v1\` — memoless (instant) swaps. No API key required.
 
 The UI also reads protocol metadata (pools, network parameters, THORNames, balances, inbound addresses) directly from public THORNode and Midgard APIs. The keyless path for agents is the MCP server below, which serves THORChain data from THORNode and Midgard.
@@ -173,7 +173,7 @@ Browsing, quoting, the public MCP server, and the support APIs are anonymous; th
 
 This site runs no authorization server and issues no tokens: there is no \`/.well-known/oauth-protected-resource\` and no \`/.well-known/oauth-authorization-server\` to discover, so an MCP client that probes for authorization metadata finds none and connects directly. If a connector UI asks for an OAuth client ID or API key for \`${CORE_MCP.endpoint}\`, leave it blank.
 
-The aggregator quote API (\`https://api.thorchain.org/v1\`) is a different system: it takes an \`x-api-key\`, issued free through the affiliate program at ${AppConfig.affiliateLink} after a short review. That same account sets affiliate/service fee splits, generates the embeddable widget, and reports earnings.
+The aggregator quote API (\`https://api.thorchain.org/v3\`) is a different system: it takes an \`x-api-key\`, issued free through the affiliate program at ${AppConfig.affiliateLink} after a short review. That same account sets affiliate/service fee splits, generates the embeddable widget, and reports earnings.
 
 Details: ${AppConfig.baseUrl}/developers/auth and ${AppConfig.baseUrl}/auth.md
 

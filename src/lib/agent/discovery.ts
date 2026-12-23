@@ -55,7 +55,7 @@ The application consists of two components:
 
 - **UI** — this site (${AppConfig.baseUrl}).
 - **Backend API** — the THORChain/Maya Protocol swap aggregator, which the UI queries for swap quotes and routing:
-  - https://api.thorchain.org/v1 — swap quotes and routes across THORChain and Maya Protocol providers. Requires an \`x-api-key\` header; keys are free and issued through the affiliate program at ${AppConfig.affiliateLink} after review (see ${AppConfig.baseUrl}/auth.md).
+  - https://api.thorchain.org/v3 — swap quotes and routes across THORChain and Maya Protocol providers. Requires an \`x-api-key\` header; keys are free and issued through the affiliate program at ${AppConfig.affiliateLink} after review (see ${AppConfig.baseUrl}/auth.md).
   - https://api.thorchain.org/memoless/api/v1 — memoless ("instant") swaps without a connected wallet. No API key required.
 
 The UI additionally reads protocol metadata (pools, network parameters, balances, THORNames, inbound addresses) directly from public THORNode and Midgard APIs.
@@ -124,7 +124,7 @@ export const llmsTxt = `# THORChain Swap
 ## Architecture
 
 - UI: this site (${AppConfig.baseUrl})
-- Backend API: the THORChain/Maya swap aggregator — quotes and routing at https://api.thorchain.org/v1 (\`x-api-key\` gated; free keys via the affiliate program at ${AppConfig.affiliateLink}), memoless (instant) swaps at https://api.thorchain.org/memoless/api/v1 (no key required)
+- Backend API: the THORChain/Maya swap aggregator — quotes and routing at https://api.thorchain.org/v3 (\`x-api-key\` gated; free keys via the affiliate program at ${AppConfig.affiliateLink}), memoless (instant) swaps at https://api.thorchain.org/memoless/api/v1 (no key required)
 - Protocol metadata (pools, network, names, balances): public THORNode and Midgard APIs
 - Keyless agent access to quotes, pools, and network data: MCP server at ${CORE_MCP.endpoint}
 
@@ -193,7 +193,7 @@ The public web interface requires no account authentication for browsing. Wallet
 
 The canonical core MCP server at ${CORE_MCP.endpoint} and this site's public support APIs are anonymous. Support API rate limits are enforced by this site; core MCP limits belong to the core deployment. No credential issued by this site can move funds, sign a transaction, or read anything that is not already public.
 
-The swap aggregator backend that powers the UI (https://api.thorchain.org/v1) is separate: it requires an \`x-api-key\` header. Keys are free and issued through the affiliate program — register at ${AppConfig.affiliateLink} with your name, email, website, and Telegram, verify the email, and the key is issued once the account is approved. The same account sets affiliate/service fee splits, embeds the swap widget, and tracks earnings. The memoless API (https://api.thorchain.org/memoless/api/v1) requires no API key.
+The swap aggregator backend that powers the UI (https://api.thorchain.org/v3) is separate: it requires an \`x-api-key\` header. Keys are free and issued through the affiliate program — register at ${AppConfig.affiliateLink} with your name, email, website, and Telegram, verify the email, and the key is issued once the account is approved. The same account sets affiliate/service fee splits, embeds the swap widget, and tracks earnings. The memoless API (https://api.thorchain.org/memoless/api/v1) requires no API key.
 
 ## Which Credential Do I Need?
 
@@ -202,7 +202,7 @@ Two different things, often confused:
 | Want to | Need | How |
 | --- | --- | --- |
 | Read quotes, pools, network state | Nothing at all | Call ${CORE_MCP.endpoint} directly |
-| Build a swap flow on the aggregator, earn affiliate fees, embed the widget | An \`x-api-key\` for https://api.thorchain.org/v1 | Apply at ${AppConfig.affiliateLink} (free, reviewed) |
+| Build a swap flow on the aggregator, earn affiliate fees, embed the widget | An \`x-api-key\` for https://api.thorchain.org/v3 | Apply at ${AppConfig.affiliateLink} (free, reviewed) |
 
 ## No Authorization Server
 
@@ -218,7 +218,7 @@ If a client asks for an OAuth client ID, API key, or bearer token for ${CORE_MCP
 
 ## Partner API Keys
 
-The swap aggregator behind the UI (https://api.thorchain.org/v1) is a separate system and does take an \`x-api-key\`. Keys are free through the affiliate program: register at ${AppConfig.affiliateLink} with your name, email, website, and Telegram, verify the email, and the key is issued once the account is approved. That account also sets affiliate/service fee splits, generates the embeddable widget, and reports earnings. Nothing on this site issues or replaces that key.
+The swap aggregator behind the UI (https://api.thorchain.org/v3) is a separate system and does take an \`x-api-key\`. Keys are free through the affiliate program: register at ${AppConfig.affiliateLink} with your name, email, website, and Telegram, verify the email, and the key is issued once the account is approved. That account also sets affiliate/service fee splits, generates the embeddable widget, and reports earnings. Nothing on this site issues or replaces that key.
 
 ## Discovery Metadata
 
@@ -253,7 +253,7 @@ Not a fit for: fiat on/off-ramps, NFTs, derivatives, or custodial account manage
 Two components:
 
 - **UI** — ${AppConfig.baseUrl}
-- **Backend API** — the THORChain/Maya swap aggregator: https://api.thorchain.org/v1 for quotes and routing (requires an \`x-api-key\` header — free, via the affiliate program at ${AppConfig.affiliateLink}, issued after review) and https://api.thorchain.org/memoless/api/v1 for memoless swaps (no key).
+- **Backend API** — the THORChain/Maya swap aggregator: https://api.thorchain.org/v3 for quotes and routing (requires an \`x-api-key\` header — free, via the affiliate program at ${AppConfig.affiliateLink}, issued after review) and https://api.thorchain.org/memoless/api/v1 for memoless swaps (no key).
 
 Protocol metadata (pools, network parameters, THORNames, balances, inbound addresses) comes from public THORNode and Midgard APIs. Keyless agent access to quotes, pools, and network data: the MCP server below.
 
@@ -298,7 +298,7 @@ It is unauthenticated, rate limited per client (429 with Retry-After), and accep
 
 Browsing, quoting, and the support APIs are anonymous. Wallet connection and signing happen in user-controlled wallets in the browser; memoless swaps need no wallet.
 
-This site runs no authorization server and issues no tokens, so there is no \`/.well-known/oauth-protected-resource\` or \`/.well-known/oauth-authorization-server\` to discover — an MCP client that probes for them finds nothing and connects directly. The aggregator API (https://api.thorchain.org/v1) is separate and takes an \`x-api-key\` issued free through the affiliate program at ${AppConfig.affiliateLink}. Details: ${AppConfig.baseUrl}/auth.md.
+This site runs no authorization server and issues no tokens, so there is no \`/.well-known/oauth-protected-resource\` or \`/.well-known/oauth-authorization-server\` to discover — an MCP client that probes for them finds nothing and connects directly. The aggregator API (https://api.thorchain.org/v3) is separate and takes an \`x-api-key\` issued free through the affiliate program at ${AppConfig.affiliateLink}. Details: ${AppConfig.baseUrl}/auth.md.
 
 ## SDKs
 

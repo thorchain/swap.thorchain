@@ -57,7 +57,7 @@ const notSupported = [
   'Signing or submitting a swap from this site — it holds no keys and never submits transactions; the user signs in their own wallet.',
   'Fiat on/off-ramps, NFTs, derivatives, or custodial accounts.',
   'Any credential from this site — it issues none, and needs none.',
-  'Instant, unreviewed keys for the swap aggregator backend (https://api.thorchain.org/v1) — those come from the affiliate program after review.'
+  'Instant, unreviewed keys for the swap aggregator backend (https://api.thorchain.org/v3) — those come from the affiliate program after review.'
 ]
 
 const agentModeValue = {
@@ -70,7 +70,7 @@ const agentModeValue = {
   not_supported: notSupported,
   authentication: {
     model: 'anonymous',
-    summary: `Browsing, quoting, the MCP server, and the support APIs require no credentials, and this site runs no authorization server — clients that probe for OAuth metadata find none and connect directly. The swap aggregator backend (https://api.thorchain.org/v1) takes an x-api-key issued free through the affiliate program at ${AppConfig.affiliateLink} after review; the memoless API and the MCP server need no key.`,
+    summary: `Browsing, quoting, the MCP server, and the support APIs require no credentials, and this site runs no authorization server — clients that probe for OAuth metadata find none and connect directly. The swap aggregator backend (https://api.thorchain.org/v3) takes an x-api-key issued free through the affiliate program at ${AppConfig.affiliateLink} after review; the memoless API and the MCP server need no key.`,
     documentation: `${AppConfig.baseUrl}/auth.md`
   },
   endpoints: {
@@ -92,7 +92,7 @@ const agentModeValue = {
     })),
     openapi: `${AppConfig.baseUrl}/openapi.json`,
     upstream: {
-      aggregator: 'https://api.thorchain.org/v1',
+      aggregator: 'https://api.thorchain.org/v3',
       aggregatorKeys: AppConfig.affiliateLink,
       memoless: 'https://api.thorchain.org/memoless/api/v1'
     }
@@ -168,7 +168,7 @@ ${developerEndpoints.map(e => `- \`${e.method} ${AppConfig.baseUrl}${e.path}\` �
 
 OpenAPI description: ${AppConfig.baseUrl}/openapi.json
 
-Upstream swap APIs the UI itself uses: https://api.thorchain.org/v1 (quotes and routing, \`x-api-key\` gated — free keys via ${AppConfig.affiliateLink}) and https://api.thorchain.org/memoless/api/v1 (memoless swaps, no key).
+Upstream swap APIs the UI itself uses: https://api.thorchain.org/v3 (quotes and routing, \`x-api-key\` gated — free keys via ${AppConfig.affiliateLink}) and https://api.thorchain.org/memoless/api/v1 (memoless swaps, no key).
 
 ## Pricing
 

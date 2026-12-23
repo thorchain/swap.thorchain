@@ -19,17 +19,18 @@ export const SDK_PACKAGES = [
     status:
       'Published on npm. The full swap SDK — quotes and routing across THORChain and Maya, wallet connection, and transaction building — and the SDK this interface is itself built on.',
     exampleLanguage: 'ts',
-    example: `import { USwapApi, createUSwap } from '@tcswap/sdk'
+    example: `import { createUSwap } from '@tcswap/sdk'
 
-// Quotes and routes across every supported provider.
+// Rates across every supported provider, from the aggregator's /v3 API.
 // Amounts here are decimal strings, not 1e8 base units.
-const { routes } = await USwapApi.getSwapQuote({
-  sellAsset: 'BTC.BTC',
-  buyAsset: 'ETH.ETH',
-  sellAmount: '0.1',
-  destinationAddress: '0x...'
+const res = await fetch('https://api.thorchain.org/v3/rate', {
+  method: 'POST',
+  headers: { 'content-type': 'application/json', 'x-api-key': process.env.API_KEY },
+  body: JSON.stringify({ sellAsset: 'BTC.BTC', buyAsset: 'ETH.ETH', sellAmount: '0.1', slippage: 1 })
 })
+const { routes } = await res.json()
 
+// Then POST /v3/preview for the route you pick (with addresses) and POST /v3/commit to create the order.
 // Connect a wallet and sign locally; the SDK never holds keys for you.
 const uswap = createUSwap()`
   },

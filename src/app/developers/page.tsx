@@ -129,7 +129,7 @@ export default function DevelopersPage() {
               via memoless (&ldquo;instant&rdquo;) swaps.
             </li>
             <li>
-              <strong>Backend API</strong> — the THORChain/Maya Protocol swap aggregator: <code>https://api.thorchain.org/v1</code> for swap quotes
+              <strong>Backend API</strong> — the THORChain/Maya Protocol swap aggregator: <code>https://api.thorchain.org/v3</code> for swap quotes
               and routes (requires an <code>x-api-key</code> header; keys are free through the{' '}
               <a className="underline" href={AppConfig.affiliateLink} rel="noopener noreferrer" target="_blank">
                 affiliate program
@@ -273,7 +273,7 @@ export default function DevelopersPage() {
             connects directly. If a connector UI asks for an OAuth client ID or an API key for <code>{CORE_MCP.endpoint}</code>, leave it blank.
           </p>
           <p>
-            The aggregator quote API (<code>https://api.thorchain.org/v1</code>) is a different system: it takes an <code>x-api-key</code>, issued
+            The aggregator quote API (<code>https://api.thorchain.org/v3</code>) is a different system: it takes an <code>x-api-key</code>, issued
             free through the{' '}
             <a className="underline" href={AppConfig.affiliateLink} rel="noopener noreferrer" target="_blank">
               affiliate program
