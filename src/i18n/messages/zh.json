@@ -145,7 +145,7 @@
       "qrCodeAlt": "二维码",
       "expiresIn": "剩余时间",
       "deadlineTitle": "请在 {duration} 内发送",
-      "deadlineDescription": "请在 {time} 前发送您的 {ticker}。此后，为该笔存入登记的备注将过期，存入可能无法处理。",
+      "deadlineDescription": "请在 {time} 前发送您的 {ticker}。此后，为该笔存入登记的备注将过期，存入可能会丢失。",
       "memoRequired": "备注（必填）",
       "tagRequired": "Memo / Tag / Comment（必填）",
       "xAddressLabel": "钱包没有标签字段？请改为发送到此地址——标签已内置其中",

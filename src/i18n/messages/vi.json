@@ -145,7 +145,7 @@
       "qrCodeAlt": "Mã QR",
       "expiresIn": "Hết hạn sau",
       "deadlineTitle": "Gửi trong vòng {duration}",
-      "deadlineDescription": "Hãy gửi {ticker} của bạn trước {time}. Sau thời điểm đó, memo đã đăng ký cho khoản nạp này sẽ hết hạn và khoản nạp có thể không được xử lý.",
+      "deadlineDescription": "Hãy gửi {ticker} của bạn trước {time}. Sau thời điểm đó, memo đã đăng ký cho khoản nạp này sẽ hết hạn và khoản nạp có thể bị mất.",
       "memoRequired": "Memo (bắt buộc)",
       "tagRequired": "Memo / Tag / Comment (bắt buộc)",
       "xAddressLabel": "Ví không có trường tag? Hãy gửi đến địa chỉ này - tag đã được tích hợp sẵn",

@@ -145,7 +145,7 @@
       "qrCodeAlt": "Codice QR",
       "expiresIn": "Scade tra",
       "deadlineTitle": "Invia entro {duration}",
-      "deadlineDescription": "Invia i tuoi {ticker} prima di {time}. Dopo, il memo registrato per questo deposito scade e il deposito potrebbe non essere elaborato.",
+      "deadlineDescription": "Invia i tuoi {ticker} prima di {time}. Dopo, il memo registrato per questo deposito scade e il deposito potrebbe andare perso.",
       "memoRequired": "Memo (obbligatorio)",
       "tagRequired": "Memo / Tag / Comment (obbligatorio)",
       "xAddressLabel": "Il tuo wallet non ha un campo tag? Invia invece a questo indirizzo - il tag è già incluso",

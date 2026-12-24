@@ -119,7 +119,7 @@
   "swap.instant.qrCodeAlt": ["QR Code", "QR Code"],
   "swap.instant.expiresIn": ["Expires in", "E go expire in"],
   "swap.instant.deadlineTitle": ["Send within {duration}", "Send am inside {duration}"],
-  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.", "Send your {ticker} before {time}. After dat, di memo wey dem register for dis deposit go expire and dem fit no process di deposit."],
+  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may be lost.", "Send your {ticker} before {time}. After dat, di memo wey dem register for dis deposit go expire and you fit lose di deposit."],
   "swap.instant.memoRequired": ["Memo (required)", "Memo (compulsory)"],
   "swap.instant.tagRequired": ["Memo / Tag / Comment (required)", "Memo / Tag / Comment (you must put am)"],
   "swap.instant.xAddressLabel": ["Wallet has no tag field? Send to this address instead - the tag is built in", "Your wallet no get tag field? Send go dis address instead - di tag don dey inside"],

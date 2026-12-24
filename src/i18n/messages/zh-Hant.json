@@ -145,7 +145,7 @@
       "qrCodeAlt": "二維碼",
       "expiresIn": "剩餘時間",
       "deadlineTitle": "請在 {duration} 內發送",
-      "deadlineDescription": "請在 {time} 前發送您的 {ticker}。此後，為該筆存入款項登記的 Memo 將過期，存入款項可能無法處理。",
+      "deadlineDescription": "請在 {time} 前發送您的 {ticker}。此後，為該筆存入款項登記的 Memo 將過期，存入款項可能會遺失。",
       "memoRequired": "Memo（必填）",
       "tagRequired": "Memo / Tag / Comment（必填）",
       "xAddressLabel": "錢包沒有 tag 欄位？請改為發送至此地址 - 已內建 tag",

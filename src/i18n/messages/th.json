@@ -145,7 +145,7 @@
       "qrCodeAlt": "QR Code",
       "expiresIn": "หมดอายุใน",
       "deadlineTitle": "ส่งภายใน {duration}",
-      "deadlineDescription": "ส่ง {ticker} ของคุณก่อน {time} หลังจากนั้น Memo ที่ลงทะเบียนไว้สำหรับการฝากนี้จะหมดอายุ และการฝากอาจไม่ได้รับการดำเนินการ",
+      "deadlineDescription": "ส่ง {ticker} ของคุณก่อน {time} หลังจากนั้น Memo ที่ลงทะเบียนไว้สำหรับการฝากนี้จะหมดอายุ และเงินฝากอาจสูญหาย",
       "memoRequired": "Memo (จำเป็น)",
       "tagRequired": "Memo / Tag / Comment (จำเป็น)",
       "xAddressLabel": "กระเป๋าของคุณไม่มีช่อง tag ใช่ไหม? ส่งไปยังที่อยู่นี้แทน - มี tag ฝังอยู่แล้ว",

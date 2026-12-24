@@ -145,7 +145,7 @@
       "qrCodeAlt": "QR Code",
       "expiresIn": "Expires in",
       "deadlineTitle": "Send within {duration}",
-      "deadlineDescription": "Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.",
+      "deadlineDescription": "Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may be lost.",
       "memoRequired": "Memo (required)",
       "tagRequired": "Memo / Tag / Comment (required)",
       "xAddressLabel": "Wallet has no tag field? Send to this address instead - the tag is built in",

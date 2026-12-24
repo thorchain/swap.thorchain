@@ -145,7 +145,7 @@
       "qrCodeAlt": "QR Code",
       "expiresIn": "Expire dans",
       "deadlineTitle": "Envoyez sous {duration}",
-      "deadlineDescription": "Envoyez vos {ticker} avant {time}. Passé ce délai, le mémo enregistré pour ce dépôt expire et le dépôt risque de ne pas être traité.",
+      "deadlineDescription": "Envoyez vos {ticker} avant {time}. Passé ce délai, le mémo enregistré pour ce dépôt expire et le dépôt risque d'être perdu.",
       "memoRequired": "Mémo (requis)",
       "tagRequired": "Memo / Tag / Commentaire (requis)",
       "xAddressLabel": "Votre portefeuille n'a pas de champ tag ? Envoyez plutôt à cette adresse - le tag y est intégré",

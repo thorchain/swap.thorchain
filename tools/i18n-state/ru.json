@@ -119,7 +119,7 @@
   "swap.instant.qrCodeAlt": ["QR Code", "QR-код"],
   "swap.instant.expiresIn": ["Expires in", "Истекает через"],
   "swap.instant.deadlineTitle": ["Send within {duration}", "Отправьте в течение {duration}"],
-  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.", "Отправьте {ticker} до {time}. После этого мемо, зарегистрированное для этого депозита, истечёт, и депозит может быть не обработан."],
+  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may be lost.", "Отправьте {ticker} до {time}. После этого мемо, зарегистрированное для этого депозита, истечёт, и депозит может быть потерян."],
   "swap.instant.memoRequired": ["Memo (required)", "Мемо (обязательно)"],
   "swap.instant.tagRequired": ["Memo / Tag / Comment (required)", "Memo / Tag / Comment (обязательно)"],
   "swap.instant.xAddressLabel": ["Wallet has no tag field? Send to this address instead - the tag is built in", "В кошельке нет поля для тега? Отправьте на этот адрес - тег уже встроен"],

@@ -145,7 +145,7 @@
       "qrCodeAlt": "QR Kodu",
       "expiresIn": "Sona erme",
       "deadlineTitle": "{duration} içinde gönderin",
-      "deadlineDescription": "{ticker} varlığınızı {time} öncesinde gönderin. Sonrasında bu yatırma için kaydedilen memonun süresi dolar ve yatırma işlenmeyebilir.",
+      "deadlineDescription": "{ticker} varlığınızı {time} öncesinde gönderin. Sonrasında bu yatırma için kaydedilen memonun süresi dolar ve yatırma kaybedilebilir.",
       "memoRequired": "Memo (zorunlu)",
       "tagRequired": "Memo / Tag / Comment (zorunlu)",
       "xAddressLabel": "Cüzdanınızda tag alanı yok mu? Bunun yerine bu adrese gönderin - tag adresin içinde yer alır",

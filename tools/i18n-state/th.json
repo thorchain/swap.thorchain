@@ -119,7 +119,7 @@
   "swap.instant.qrCodeAlt": ["QR Code", "QR Code"],
   "swap.instant.expiresIn": ["Expires in", "หมดอายุใน"],
   "swap.instant.deadlineTitle": ["Send within {duration}", "ส่งภายใน {duration}"],
-  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.", "ส่ง {ticker} ของคุณก่อน {time} หลังจากนั้น Memo ที่ลงทะเบียนไว้สำหรับการฝากนี้จะหมดอายุ และการฝากอาจไม่ได้รับการดำเนินการ"],
+  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may be lost.", "ส่ง {ticker} ของคุณก่อน {time} หลังจากนั้น Memo ที่ลงทะเบียนไว้สำหรับการฝากนี้จะหมดอายุ และเงินฝากอาจสูญหาย"],
   "swap.instant.memoRequired": ["Memo (required)", "Memo (จำเป็น)"],
   "swap.instant.tagRequired": ["Memo / Tag / Comment (required)", "Memo / Tag / Comment (จำเป็น)"],
   "swap.instant.xAddressLabel": ["Wallet has no tag field? Send to this address instead - the tag is built in", "กระเป๋าของคุณไม่มีช่อง tag ใช่ไหม? ส่งไปยังที่อยู่นี้แทน - มี tag ฝังอยู่แล้ว"],

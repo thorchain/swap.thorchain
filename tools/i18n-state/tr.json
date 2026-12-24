@@ -119,7 +119,7 @@
   "swap.instant.qrCodeAlt": ["QR Code", "QR Kodu"],
   "swap.instant.expiresIn": ["Expires in", "Sona erme"],
   "swap.instant.deadlineTitle": ["Send within {duration}", "{duration} içinde gönderin"],
-  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.", "{ticker} varlığınızı {time} öncesinde gönderin. Sonrasında bu yatırma için kaydedilen memonun süresi dolar ve yatırma işlenmeyebilir."],
+  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may be lost.", "{ticker} varlığınızı {time} öncesinde gönderin. Sonrasında bu yatırma için kaydedilen memonun süresi dolar ve yatırma kaybedilebilir."],
   "swap.instant.memoRequired": ["Memo (required)", "Memo (zorunlu)"],
   "swap.instant.tagRequired": ["Memo / Tag / Comment (required)", "Memo / Tag / Comment (zorunlu)"],
   "swap.instant.xAddressLabel": ["Wallet has no tag field? Send to this address instead - the tag is built in", "Cüzdanınızda tag alanı yok mu? Bunun yerine bu adrese gönderin - tag adresin içinde yer alır"],

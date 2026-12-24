@@ -119,7 +119,7 @@
   "swap.instant.qrCodeAlt": ["QR Code", "کد QR"],
   "swap.instant.expiresIn": ["Expires in", "انقضا در"],
   "swap.instant.deadlineTitle": ["Send within {duration}", "ظرف {duration} ارسال کنید"],
-  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may not be processed.", "{ticker} خود را قبل از {time} ارسال کنید. پس از آن، مموی ثبت‌شده برای این واریز منقضی می‌شود و ممکن است واریز پردازش نشود."],
+  "swap.instant.deadlineDescription": ["Send your {ticker} before {time}. After that the memo registered for this deposit expires and the deposit may be lost.", "{ticker} خود را قبل از {time} ارسال کنید. پس از آن، مموی ثبت‌شده برای این واریز منقضی می‌شود و ممکن است واریز از دست برود."],
   "swap.instant.memoRequired": ["Memo (required)", "ممو (الزامی)"],
   "swap.instant.tagRequired": ["Memo / Tag / Comment (required)", "Memo / Tag / Comment (الزامی)"],
   "swap.instant.xAddressLabel": ["Wallet has no tag field? Send to this address instead - the tag is built in", "کیف پول شما فیلد تگ ندارد؟ به‌جای آن به این آدرس ارسال کنید - تگ در آن گنجانده شده است"],
