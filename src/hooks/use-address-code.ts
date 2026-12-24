@@ -8,6 +8,9 @@ const DELEGATION_DESIGNATOR = '0xef0100'
 
 const NO_CODE = '0x'
 
+// A public RPC that hangs must not hold the form: past this the address reads as a plain account.
+const CODE_TIMEOUT_MS = 8000
+
 export interface AddressCodeCheck {
   /** An EIP-7702 delegated account: an EOA that runs another contract's code. */
   isDelegated: boolean
@@ -39,9 +42,29 @@ export const useAddressCode = (address: string, chain: Chain, enabled = true): A
     let cancelled = false
     const done = (code: string) => !cancelled && setChecked({ key, code: code.toLowerCase() })
 
-    getProvider(chain as EVMChain)
-      .then(provider => provider.getCode(value))
+    let provider: Awaited<ReturnType<typeof getProvider>> | undefined
+    let timer: ReturnType<typeof setTimeout> | undefined
+    let settled = false
+    const read = getProvider(chain as EVMChain).then(p => {
+      provider = p
+      // The timer already won (getProvider probes each RPC URL for up to 3s): close it, never start the request.
+      if (settled) {
+        p.destroy()
+        return NO_CODE
+      }
+      return p.getCode(value)
+    })
+    const timeout = new Promise<string>((_, reject) => {
+      timer = setTimeout(() => reject(new Error('timeout')), CODE_TIMEOUT_MS)
+    })
+    Promise.race([read, timeout])
       .then(done, () => done(NO_CODE))
+      .finally(() => {
+        settled = true
+        clearTimeout(timer)
+        // Stops ethers' network-detection retries against an RPC that is down.
+        provider?.destroy()
+      })
 
     return () => {
       cancelled = true

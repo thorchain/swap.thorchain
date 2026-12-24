@@ -47,26 +47,38 @@ export const ConnectWallet = ({ isOpen, onOpenChange, chain }: ConnectWalletProp
   const walletGroups = useMemo(() => {
     const sortByLabel = (a: WalletParams, b: WalletParams) => a.label.localeCompare(b.label)
 
+    // Opened for a chain (the swap button names the one being sold): the wallets that can sign on it lead
+    // their group, so the ones that cannot - dimmed below - sit after them. The order is set when the dialog
+    // opens; picking another chain inside it changes only which rows are dimmed.
+    const supportsChain = (w: WalletParams) => !chain || w.supportedChains.includes(chain)
+    const isReady = (w: WalletParams) => supportsChain(w) && isInstalled(w.option)
+
     // Installed wallets first, the ones still to install after, each half alphabetical.
     const sortGroup = (type: WalletType) => {
-      const group = WALLETS.filter(w => w.type === type)
-      const installed = group.filter(w => isInstalled(w.option)).sort(sortByLabel)
-      const others = group.filter(w => !isInstalled(w.option)).sort(sortByLabel)
-      return [...installed, ...others]
+      // Opened for a chain, a device or an extension comes before typing a secret into the page.
+      const keystoreLast = (w: WalletParams) => (chain && w.option === WalletOption.KEYSTORE ? 0.5 : 0)
+      const rank = (w: WalletParams) => (supportsChain(w) ? 0 : 2) + (isInstalled(w.option) ? 0 : 1) + keystoreLast(w)
+      return WALLETS.filter(w => w.type === type).sort((a, b) => rank(a) - rank(b) || sortByLabel(a, b))
     }
 
     // WalletConnect stays on top of the mobile list regardless of the alphabet.
     const isWC = (w: WalletParams) => w.option === WalletOption.WALLETCONNECT
     const mobile = sortGroup(WalletType.mobile).sort((a, b) => Number(isWC(b)) - Number(isWC(a)))
 
-    return [
+    const groups = [
       { key: 'browser', label: t('browser'), wallets: sortGroup(WalletType.browser) },
       { key: 'hardware', label: t('hardware'), wallets: sortGroup(WalletType.hardware) },
       { key: 'mobile', label: t('mobile'), wallets: mobile }
     ].filter(group => group.wallets.length > 0)
+
+    // A group holding a wallet that is ready to sign on that chain leads the list: for a RUNE sell with no
+    // THORChain browser wallet installed, Ledger is the first screen and not below a dozen dimmed rows.
+    // The sort is stable, so groups that tie keep the usual order.
+    if (!chain) return groups
+    return groups.sort((a, b) => Number(b.wallets.some(isReady)) - Number(a.wallets.some(isReady)))
     // `isInstalled` changes only with Freighter's answer.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [t, freighterInstalled])
+  }, [t, freighterInstalled, chain])
 
   const onSelectWallet = (wallet: WalletParams) => {
     setSelectedWallet(prev => (prev === wallet ? undefined : wallet))
