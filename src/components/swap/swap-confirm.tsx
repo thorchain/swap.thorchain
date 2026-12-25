@@ -92,7 +92,9 @@ export const SwapConfirm = ({ quote, priceImpact }: SwapConfirmProps) => {
         <CredenzaTitle>{isLimitSwap ? t('confirm.titleLimit') : isSend ? t('confirm.titlePrivateSend') : t('confirm.titleSwap')}</CredenzaTitle>
       </CredenzaHeader>
 
-      <ScrollArea className="relative flex min-h-0 flex-1 px-4 md:px-8" classNameViewport="flex-1 h-auto">
+      {/* type="auto": the scrollbar stays on screen whenever the details overflow, so the rows below the fold
+          (Exchange is the last one) are not mistaken for missing. */}
+      <ScrollArea type="auto" className="relative flex min-h-0 flex-1 px-4 md:px-8" classNameViewport="flex-1 h-auto">
         <div className="bg-sub-container-modal mb-2 rounded-xl border px-4 py-3">
           <div className="flex items-center gap-2 py-3">
             <div className="flex items-center gap-3">
