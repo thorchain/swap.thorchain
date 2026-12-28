@@ -11,6 +11,7 @@ import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/u
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Switch } from '@/components/ui/switch'
 import { useIsMemolessHalted } from '@/hooks/use-mimir'
+import { useOutsideAssets } from '@/hooks/use-assets'
 import { useWalletBalances } from '@/hooks/use-wallet-balances'
 import { WalletProviderGroup, WalletSortBy } from '@/components/wallet-sidebar/wallet-provider-group'
 import { useAccounts, useConnectedWallets, useDisconnect, useExternalWalletMode, useSetExternalWalletMode } from '@/hooks/use-wallets'
@@ -38,6 +39,9 @@ export function WalletSidebar({ isOpen, onOpenChange }: WalletSidebarProps) {
   const disconnect = useDisconnect()
   const { openDialog } = useDialog()
   const { walletData, isLoading } = useWalletBalances()
+  // The tokens outside the catalog are loaded as the sidebar opens on a connected wallet, so a row
+  // for one has its Sell and Buy by the time it is shown (`WalletToken`).
+  useOutsideAssets(isOpen && walletData.length > 0)
 
   const [expandedChains, setExpandedChains] = useState<Set<string>>(new Set())
   const [sortBy, setSortBy] = useState<WalletSortBy>('name')
