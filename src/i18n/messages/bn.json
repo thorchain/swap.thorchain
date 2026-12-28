@@ -644,7 +644,9 @@
     "sell": "বিক্রি",
     "sellToken": "{ticker} বিক্রি করুন",
     "buy": "ক্রয়",
-    "buyToken": "{ticker} কিনুন"
+    "buyToken": "{ticker} কিনুন",
+    "oathMobile": "iPhone · WalletConnect",
+    "oathConnectionFailed": "Oath সংযুক্ত করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
   },
   "common": {
     "close": "বন্ধ করুন"

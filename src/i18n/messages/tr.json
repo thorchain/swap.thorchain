@@ -644,7 +644,9 @@
     "sell": "Sat",
     "sellToken": "{ticker} Sat",
     "buy": "Al",
-    "buyToken": "{ticker} Al"
+    "buyToken": "{ticker} Al",
+    "oathMobile": "iPhone · WalletConnect",
+    "oathConnectionFailed": "Oath bağlanamadı. Lütfen tekrar deneyin."
   },
   "common": {
     "close": "Kapat"

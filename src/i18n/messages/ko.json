@@ -644,7 +644,9 @@
     "sell": "판매",
     "sellToken": "{ticker} 판매",
     "buy": "구매",
-    "buyToken": "{ticker} 구매"
+    "buyToken": "{ticker} 구매",
+    "oathMobile": "iPhone · WalletConnect",
+    "oathConnectionFailed": "Oath를 연결하지 못했습니다. 다시 시도해 주세요."
   },
   "common": {
     "close": "닫기"

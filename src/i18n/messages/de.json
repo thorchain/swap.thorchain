@@ -644,7 +644,9 @@
     "sell": "Verkaufen",
     "sellToken": "{ticker} verkaufen",
     "buy": "Kaufen",
-    "buyToken": "{ticker} kaufen"
+    "buyToken": "{ticker} kaufen",
+    "oathMobile": "iPhone · WalletConnect",
+    "oathConnectionFailed": "Verbindung mit Oath fehlgeschlagen. Bitte versuche es erneut."
   },
   "common": {
     "close": "Schließen"

@@ -30,5 +30,13 @@ Wallet connectors come from the TCSwap SDK (`@tcswap/wallets/*`, source in [TCSw
   (`restoreOnly`), and a session ended from the phone removes its chains (`onWalletconnectDisconnect`, then
   `disconnectWallet(WALLETCONNECT, chains)`). The connect dialog calls `preloadWalletconnect` when it opens, so the QR modal opens at once, and
   `isWalletconnectDismissed` tells a closed QR modal from a real error.
+- **Oath Wallet** — not a connector of its own: a second row in the Mobile group (`key: 'oath'`) that connects through WalletConnect
+  (`WalletOption.WALLETCONNECT`, `@tcswap/wallets` 4.3.40 or later), so it is listed under the same project-ID condition and its accounts are
+  WalletConnect accounts for signing, restoring and disconnecting. Clicking the row closes the connect dialog and connects at once with
+  `{ walletKey: 'oath' }`, which `connectWallet` turns into the SDK's `targetWallet` (`oathWalletconnectTarget`, plus the local icon
+  `/wallets/oath.svg`): the SDK then skips the wallet list and any reusable session, and starts a fresh pairing in Oath's own view — a hand-off to
+  the app on iOS, a QR code to scan with Oath elsewhere. Oath is an iOS app. Its chain list is narrower than WalletConnect's (Arbitrum, Avalanche,
+  Base, BNB Smart Chain, Ethereum, THORChain, less any the connector lacks), so match on the row's `key` and its own `supportedChains`, never on
+  `option`, which it shares with the generic WalletConnect row.
 - **Freighter** (Stellar) — `@tcswap/wallets/freighter` (`connectFreighter`). It injects no global, so the connect dialog detects it asynchronously
   (`useFreighterInstalled`); a reload restores it with `silent: true`, which never opens the extension's popup.

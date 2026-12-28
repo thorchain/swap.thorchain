@@ -644,7 +644,9 @@
     "sell": "فروش",
     "sellToken": "فروش {ticker}",
     "buy": "خرید",
-    "buyToken": "خرید {ticker}"
+    "buyToken": "خرید {ticker}",
+    "oathMobile": "iPhone · WalletConnect",
+    "oathConnectionFailed": "اتصال به Oath ممکن نشد. لطفاً دوباره تلاش کنید."
   },
   "common": {
     "close": "بستن"

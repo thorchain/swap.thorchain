@@ -644,7 +644,9 @@
     "sell": "Jual",
     "sellToken": "Jual {ticker}",
     "buy": "Beli",
-    "buyToken": "Beli {ticker}"
+    "buyToken": "Beli {ticker}",
+    "oathMobile": "iPhone · WalletConnect",
+    "oathConnectionFailed": "Tidak dapat menghubungkan Oath. Silakan coba lagi."
   },
   "common": {
     "close": "Tutup"

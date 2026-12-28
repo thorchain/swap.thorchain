@@ -540,6 +540,8 @@
   "wallet.sellToken": ["Sell {ticker}", "{ticker} বিক্রি করুন"],
   "wallet.buy": ["Buy", "ক্রয়"],
   "wallet.buyToken": ["Buy {ticker}", "{ticker} কিনুন"],
+  "wallet.oathMobile": ["iPhone · WalletConnect", "iPhone · WalletConnect"],
+  "wallet.oathConnectionFailed": ["Could not connect Oath. Please try again.", "Oath সংযুক্ত করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"],
   "common.close": ["Close", "বন্ধ করুন"],
   "tx.title": ["History", "ইতিহাস"],
   "tx.today": ["Today", "আজ"],

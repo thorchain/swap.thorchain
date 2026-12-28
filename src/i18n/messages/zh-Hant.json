@@ -644,7 +644,9 @@
     "sell": "賣出",
     "sellToken": "賣出{ticker}",
     "buy": "買入",
-    "buyToken": "買入{ticker}"
+    "buyToken": "買入{ticker}",
+    "oathMobile": "iPhone · WalletConnect",
+    "oathConnectionFailed": "無法連接 Oath，請再試一次。"
   },
   "common": {
     "close": "關閉"

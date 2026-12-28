@@ -540,6 +540,8 @@
   "wallet.sellToken": ["Sell {ticker}", "{ticker} बेचें"],
   "wallet.buy": ["Buy", "खरीदें"],
   "wallet.buyToken": ["Buy {ticker}", "{ticker} खरीदें"],
+  "wallet.oathMobile": ["iPhone · WalletConnect", "iPhone · WalletConnect"],
+  "wallet.oathConnectionFailed": ["Could not connect Oath. Please try again.", "Oath कनेक्ट नहीं हो सका। कृपया पुनः प्रयास करें।"],
   "common.close": ["Close", "बंद करें"],
   "tx.title": ["History", "इतिहास"],
   "tx.today": ["Today", "आज"],

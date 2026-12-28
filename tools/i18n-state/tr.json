@@ -540,6 +540,8 @@
   "wallet.sellToken": ["Sell {ticker}", "{ticker} Sat"],
   "wallet.buy": ["Buy", "Al"],
   "wallet.buyToken": ["Buy {ticker}", "{ticker} Al"],
+  "wallet.oathMobile": ["iPhone · WalletConnect", "iPhone · WalletConnect"],
+  "wallet.oathConnectionFailed": ["Could not connect Oath. Please try again.", "Oath bağlanamadı. Lütfen tekrar deneyin."],
   "common.close": ["Close", "Kapat"],
   "tx.title": ["History", "Geçmiş"],
   "tx.today": ["Today", "Bugün"],
