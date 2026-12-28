@@ -55,6 +55,29 @@ enum Filter {
 
 type FilterChain = Chain | Filter
 
+type Row = { asset: Asset; ticker: string; name: string; identifier: string; chain: string; featured: boolean }
+
+// Each asset with what a search reads from it, lower-cased. A query runs over tens of thousands of
+// rows, so these strings are built once per asset and kept for the visit: the picker is mounted
+// anew every time it opens, and building them on each opening (or each keystroke) made it lag.
+const rows = new WeakMap<Asset, Row>()
+
+const rowOf = (asset: Asset): Row => {
+  let row = rows.get(asset)
+  if (!row) {
+    row = {
+      asset,
+      ticker: asset.ticker.toLowerCase(),
+      name: (asset.name || '').toLowerCase(),
+      identifier: asset.identifier.toLowerCase(),
+      chain: chainLabel(asset.chain).toLowerCase(),
+      featured: FEATURED_ASSETS.includes(asset.identifier)
+    }
+    rows.set(asset, row)
+  }
+  return row
+}
+
 export const SwapSelectAsset = ({ isOpen, onOpenChange, selected, onSelectAsset }: SwapSelectAssetProps) => {
   const t = useTranslations('swap')
   const isMobile = useIsMobile()
@@ -80,28 +103,30 @@ export const SwapSelectAsset = ({ isOpen, onOpenChange, selected, onSelectAsset 
   // A halted chain or paused pool stops the native protocols; a private swap never touches them.
   const isHalted = (asset: Asset) => !isPrivateSwap && isAssetHalted(asset, mimir, mayaMimir, haltedPools)
 
-  const chainMap: Map<FilterChain, Asset[]> = useMemo(() => {
+  const chainMap: Map<FilterChain, Row[]> = useMemo(() => {
     if (!assets?.length) return new Map()
 
-    const chainMap: Map<FilterChain, Asset[]> = new Map()
-    const allAssets: Asset[] = []
+    const chainMap: Map<FilterChain, Row[]> = new Map()
+    const allRows: Row[] = []
 
     for (const asset of assets) {
       if (asset.isSecuredAsset && !showSecuredAssets) continue
       // The widget has no wallet, so it lists only what a memoless deposit can pay for.
       if (isWidget && !isMemolessCoin(asset)) continue
 
-      allAssets.push(asset)
+      const row = rowOf(asset)
 
-      const chainAssets = chainMap.get(asset.chain)
-      if (chainAssets) {
-        chainAssets.push(asset)
+      allRows.push(row)
+
+      const chainRows = chainMap.get(asset.chain)
+      if (chainRows) {
+        chainRows.push(row)
       } else {
-        chainMap.set(asset.chain, [asset])
+        chainMap.set(asset.chain, [row])
       }
     }
 
-    chainMap.set(Filter.All, allAssets)
+    chainMap.set(Filter.All, allRows)
 
     return chainMap
   }, [assets, showSecuredAssets, isWidget])
@@ -118,82 +143,44 @@ export const SwapSelectAsset = ({ isOpen, onOpenChange, selected, onSelectAsset 
   const query = useDeferredValue(searchQuery).toLowerCase()
 
   const chainAssets = useMemo(() => {
-    const assets = chainMap.get(selectedChain) || []
+    const rows = chainMap.get(selectedChain) || []
 
-    const filteredAssets = () => {
-      if (!query) {
-        if (selectedChain === Filter.All) {
-          return assets.filter(asset => FEATURED_ASSETS.includes(asset.identifier))
-        } else {
-          return assets
-        }
-      }
-
-      return assets.filter(asset => {
-        const ticker = asset.ticker.toLowerCase()
-        if (ticker.includes(query)) {
-          return true
-        }
-
-        const name = (asset.name || '').toLowerCase()
-        if (name.includes(query)) {
-          return true
-        }
-
-        const identifier = asset.identifier.toLowerCase()
-        if (identifier.includes(query)) {
-          return true
-        }
-
-        if ((query === 'secured' || query === 'secure') && asset.isSecuredAsset) return true
-        if (query === 'trade' && asset.isTradeAsset) return true
-
-        const chain = chainLabel(asset.chain).toLowerCase()
-        return chain.includes(query)
-      })
+    const matches = (row: Row) => {
+      if (!query) return selectedChain !== Filter.All || row.featured
+      if (row.ticker.includes(query) || row.name.includes(query) || row.identifier.includes(query)) return true
+      if ((query === 'secured' || query === 'secure') && row.asset.isSecuredAsset) return true
+      if (query === 'trade' && row.asset.isTradeAsset) return true
+      return row.chain.includes(query)
     }
 
-    return filteredAssets().sort((a, b) => {
-      const aTickerLower = a.ticker.toLowerCase()
-      const bTickerLower = b.ticker.toLowerCase()
-
-      const getPriority = (asset: Asset) => {
-        if (query) {
-          const ticker = asset.ticker.toLowerCase()
-
-          if (ticker === query) return 1
-          if (ticker.startsWith(query)) return 2
-          if (ticker.includes(query)) return 3
-
-          const name = (asset.name || '').toLowerCase()
-
-          if (name.startsWith(query)) return 4
-          if (name.includes(query)) return 5
-        }
-
-        const isFeatured = FEATURED_ASSETS.includes(asset.identifier)
-
-        if (isFeatured) return 6
-
-        return 7
+    // How well a row answers the query, worked out once per row and not once per comparison.
+    const priorityOf = (row: Row) => {
+      if (query) {
+        if (row.ticker === query) return 1
+        if (row.ticker.startsWith(query)) return 2
+        if (row.ticker.includes(query)) return 3
+        if (row.name.startsWith(query)) return 4
+        if (row.name.includes(query)) return 5
       }
+      return row.featured ? 6 : 7
+    }
 
-      const aPriority = getPriority(a)
-      const bPriority = getPriority(b)
+    return rows
+      .filter(matches)
+      .map(row => ({ row, priority: priorityOf(row) }))
+      .sort((a, b) => {
+        if (a.priority !== b.priority) return a.priority - b.priority
 
-      if (aPriority !== bPriority) {
-        return aPriority - bPriority
-      }
+        // Of several that match alike (every chain's "SOL"), the featured coin first, then the
+        // catalog's own token before an unlisted one, and of those a verified one before the rest.
+        if (a.row.featured !== b.row.featured) return a.row.featured ? -1 : 1
+        if (!a.row.asset.unlisted !== !b.row.asset.unlisted) return a.row.asset.unlisted ? 1 : -1
+        if (!a.row.asset.unverified !== !b.row.asset.unverified) return a.row.asset.unverified ? 1 : -1
 
-      // Of several that match alike (every chain's "SOL"), the featured coin first, then the
-      // catalog's own token before an unlisted one, and of those a verified one before the rest.
-      const aFeatured = FEATURED_ASSETS.includes(a.identifier)
-      if (aFeatured !== FEATURED_ASSETS.includes(b.identifier)) return aFeatured ? -1 : 1
-      if (!a.unlisted !== !b.unlisted) return a.unlisted ? 1 : -1
-      if (!a.unverified !== !b.unverified) return a.unverified ? 1 : -1
-
-      return aTickerLower.localeCompare(bTickerLower)
-    })
+        if (a.row.ticker === b.row.ticker) return 0
+        return a.row.ticker < b.row.ticker ? -1 : 1
+      })
+      .map(({ row }) => row.asset)
   }, [chainMap, selectedChain, query])
 
   const handleChainSelect = (chain: FilterChain) => {
