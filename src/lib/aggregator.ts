@@ -2,7 +2,6 @@ import axios, { AxiosError } from 'axios'
 import { Chain, ProviderName, USwapConfig } from '@tcswap/helpers'
 import { flattenSwapRoute, PreviewRequest, QuoteResponseRoute, RateRequest, SwapExecutionMethod } from '@tcswap/helpers/api'
 import { bestProviderError, unwrapProviderError } from '@/lib/errors'
-import { extraTokenChain } from '@/lib/extra-tokens'
 import { referralHeaders } from '@/lib/referral'
 import { isRobinhoodChain, toAggregatorIdentifier } from '@/lib/robinhood/asset-list'
 import { AggregatorProvider, CatalogToken } from '@/types'
@@ -84,7 +83,7 @@ export const isMemolessRoute = (route?: QuoteResponseRoute) => !!(route?.meta as
 // Robinhood Chain has no registry on the server at all: it knows those assets by contract alone and
 // echoes them back as `ROBINHOOD.UNKNOWN-0X...`, the gas asset included, so the asked-for one is kept.
 //
-// A token outside the catalog (src/lib/extra-tokens.ts) comes back by its contract alone, with no
+// A token outside the catalog (`getOutsideTokens`) comes back by its contract alone, with no
 // ticker (`ETH.0X9634...`, `SOL.<mint>`): the same contract on the same chain is the asset asked for.
 const requestCase = (returned: string, requested: string) =>
   returned &&
@@ -213,23 +212,28 @@ export const resolveSlippage = (slippage: number | 'none' | undefined, provider?
 // token address ("Invalid address, Unknown token symbol"). The case it destroys is put back on the
 // returned route by `requestCase`, so the SDK and TronWeb still build from the real base58 address.
 //
-// A token the catalog does not list goes out by its contract alone (`SOL.<mint>`, `OP.0X...`): with a
-// ticker in front the server looks a Solana identifier up, finds nothing and refuses it ("Unsupported
-// Solana asset"), and cannot read an EVM one whose ticker has a dot in it (`OP.USDC.E-0X...`). The
-// bare contract is taken as it is, and its decimals are read from the chain. A listed one keeps its
-// identifier, which also names its decimals.
+// A token the catalog does not list goes out by its contract alone (`SOL.<mint>`, `OP.0X...`,
+// `TRON.<contract>` in its real case), which is the server's own name for it: with a ticker in front
+// the server looks the identifier up, finds nothing and refuses it ("Unsupported Solana asset"), and
+// cannot read an EVM one whose ticker has a dot in it (`OP.USDC.E-0X...`). A catalog token keeps its
+// identifier: by contract alone it would lose the providers that know it by name (THORChain).
 // Listed means listed for the request's own rail. A token the catalog carries for the private rail
-// alone is unlisted to every other provider - and must be: the entry's decimals are that rail's, and
-// are not always the chain's (PYTH is 6 on Solana and 8 in the catalog, a hundredfold on the amount).
+// alone is unlisted to every other provider: by contract its decimals are read from the chain, and
+// the catalog entry's are that rail's, which have not always been the chain's (PYTH was 8 there and
+// is 6 on Solana, a hundredfold on the amount). A PRIVATE request is never respelled.
 const wireIdentifier = async (identifier: string, isPrivate: boolean) => {
-  if (identifier.startsWith(`${Chain.Tron}.`)) return identifier.toUpperCase()
+  const dot = identifier.indexOf('.')
+  const dash = identifier.lastIndexOf('-')
+  const chain = identifier.slice(0, dot)
+  const contract = identifier.slice(dash + 1)
 
-  const chain = identifier.slice(0, identifier.indexOf('.'))
-  if (!isPrivate && extraTokenChain(chain) && identifier.includes('-')) {
-    const contract = identifier.slice(identifier.lastIndexOf('-') + 1)
+  // The chains whose tokens are contracts: every EVM one, Solana and Tron.
+  if (!isPrivate && dot > 0 && dash > dot && (contract.toLowerCase().startsWith('0x') || chain === Chain.Solana || chain === Chain.Tron)) {
     const listed = await catalogContracts()
     if (listed && !listed.has(`${chain}:${contract}`.toLowerCase())) return `${chain}.${contract}`
   }
+
+  if (chain === Chain.Tron) return identifier.toUpperCase()
 
   return toAggregatorIdentifier(identifier)
 }
@@ -250,10 +254,10 @@ const fetchCatalog = () => {
   return request
 }
 
-// The contracts the catalog lists for a public provider, as `chain:address`, lower-cased: an
-// identifier saved before Solana mints were rebuilt in their real case (a limit order in the history)
-// carries the catalog's upper-cased mint, and is still the listed token. Undefined when the catalog
-// cannot be had, and then no identifier is respelled on a guess.
+// The contracts the catalog lists for a public provider, as `chain:address`, lower-cased: an identifier saved before
+// Solana mints were rebuilt in their real case (a limit order in the history) carries the catalog's
+// upper-cased mint, and is still the listed token. Undefined when the catalog cannot be had, and
+// then no identifier is respelled on a guess.
 const catalogContracts = (): Promise<Set<string> | undefined> =>
   (catalog ?? fetchCatalog())
     .then(
@@ -389,15 +393,26 @@ export const getSwapStatus = async (uuid: string, hash?: string) => {
   return client.post('/track', body).then(res => ({ ...res.data, status: toTxStatus(res.data.status) }))
 }
 
-// Every catalog token, one entry per asset, with the providers that list it. The body is several
-// hundred KB and only changes when the server restarts; it carries an ETag, so the browser's cache
-// revalidates it with If-None-Match and a repeat visit downloads nothing.
-export const getAllTokens = async (): Promise<CatalogToken[]> => {
-  const data = await fetchCatalog()
+const toCatalogToken = (token: RawCatalogToken): CatalogToken => ({
+  ...token,
+  // The memoless twin of THORChain's list adds nothing: it is THORChain here.
+  providers: token.providers.filter(provider => provider !== ProviderName.THORCHAIN_MEMOLESS).map(fromWireProvider)
+})
 
-  return data.map(token => ({
-    ...token,
-    // The memoless twin of THORChain's list adds nothing: it is THORChain here.
-    providers: token.providers.filter(provider => provider !== ProviderName.THORCHAIN_MEMOLESS).map(fromWireProvider)
-  }))
+// The catalog: the tokens a provider lists, one entry per asset, each naming the providers that
+// list it, the default answer. A few hundred KB, loaded with the page. Like the full list below, it
+// carries an ETag and no lifetime, so the browser revalidates it with If-None-Match and a repeat
+// visit downloads nothing.
+export const getAllTokens = async (): Promise<CatalogToken[]> => (await fetchCatalog()).map(toCatalogToken)
+
+// Every other token the aggregator can quote: the ones no provider lists, which the providers
+// without a list of their own (1inch, Uniswap, LI.FI, Jupiter...) take by contract. They come only
+// with the full list (`?scope=all`) - tens of thousands of rows, megabytes even compressed - so this
+// is asked for when something needs it (the picker, a link, a wallet's token), never with the page. Each row
+// names the providers that serve its chain, and where the token was taken from (`source`). A server
+// from before these tokens were added answers with the catalog alone and no `source`: nothing in
+// that answer is an outside token.
+export const getOutsideTokens = async (signal?: AbortSignal): Promise<CatalogToken[]> => {
+  const { data } = await client.get<RawCatalogToken[]>('/tokens/all', { params: { scope: 'all' }, signal })
+  return data.filter(token => token.source && token.source !== 'catalog' && token.address).map(toCatalogToken)
 }

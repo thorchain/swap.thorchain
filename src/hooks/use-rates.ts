@@ -32,7 +32,18 @@ const POOL_PRICES_KEY = ['thorchain-pool-prices']
 const poolKey = (key: string) => (key === ROBINHOOD_NATIVE_IDENTIFIER.toLowerCase() ? 'eth.eth' : key)
 
 // DexScreener's name for the chains whose unlisted tokens it prices here.
-const DEXSCREENER_CHAINS: Record<string, string> = { BSC: 'bsc', BASE: 'base', ARB: 'arbitrum', POL: 'polygon', OP: 'optimism', AVAX: 'avalanche' }
+const DEXSCREENER_CHAINS: Record<string, string> = {
+  BSC: 'bsc',
+  BASE: 'base',
+  ARB: 'arbitrum',
+  POL: 'polygon',
+  OP: 'optimism',
+  AVAX: 'avalanche',
+  MONAD: 'monad',
+  BERA: 'berachain',
+  UNI: 'unichain',
+  TRON: 'tron'
+}
 
 // How long a price is used before it is fetched again.
 const PRICE_TTL = 3 * 60_000
@@ -228,7 +239,7 @@ export const useRates = (identifiers: string[], provider?: ProviderName): { rate
     retry: false
   })
 
-  // A token outside the catalog on one of these chains (src/lib/extra-tokens.ts) has no pool, and
+  // A token outside the catalog on one of these chains (`useOutsideAssets`) has no pool, and
   // DexScreener is its only price. Asked for whatever the token, as Ethereum and Solana are above: a
   // CoinGecko id is no promise of a price (the catalog gives many tokens the id `not-matched`), and
   // a price from the pools or the market is used first where there is one.

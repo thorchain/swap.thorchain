@@ -39,4 +39,7 @@ export type CatalogToken = {
   ticker: string
   // The app's ids of the providers that list the token, in the aggregator's order.
   providers: ProviderName[]
+  // Where the full list took the token from: "catalog", or for a token outside it "lifi" (LI.FI
+  // verified it) or "coingecko" (nobody did). The catalog scope does not say.
+  source?: string
 }

@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { Chain } from '@tcswap/core'
@@ -10,9 +10,7 @@ import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
 import { AssetIcon } from '@/components/asset-icon'
 import { chainLabel } from '@/components/connect-wallet/config'
 import { Asset } from '@/components/swap/asset'
-import { useModeAssets } from '@/hooks/use-assets'
-import { useDebouncedValue } from '@/hooks/use-debounced-value'
-import { useChainExtraAssets, useExtraAssetSearch } from '@/hooks/use-extra-assets'
+import { useModeAssets, useOutsideAssets } from '@/hooks/use-assets'
 import { useHaltedPools } from '@/hooks/use-halted-pools'
 import { useIsWidget } from '@/hooks/use-is-widget'
 import { useMimir } from '@/hooks/use-mimir'
@@ -60,15 +58,24 @@ type FilterChain = Chain | Filter
 export const SwapSelectAsset = ({ isOpen, onOpenChange, selected, onSelectAsset }: SwapSelectAssetProps) => {
   const t = useTranslations('swap')
   const isMobile = useIsMobile()
-  const isWidget = useIsWidget()
   const [selectedChain, setSelectedChain] = useState<FilterChain>(Filter.All)
   const [searchQuery, setSearchQuery] = useState('')
   const [showSecuredAssets, setShowSecuredAssets] = useState(false)
 
-  const { assets } = useModeAssets()
+  const { assets: listedAssets } = useModeAssets()
   const { mimir, mayaMimir } = useMimir()
   const haltedPools = useHaltedPools()
   const isPrivateSwap = useIsPrivateSwap()
+  const isWidget = useIsWidget()
+
+  // The tokens outside the catalog join the list once the picker has been opened (`useOutsideAssets`).
+  // Not on the PRIVATE tab, whose provider quotes its own list alone, nor in the widget, which takes
+  // native coins only.
+  const { assets: outsideAssets } = useOutsideAssets(isOpen && !isPrivateSwap && !isWidget)
+  const assets = useMemo(
+    () => (listedAssets && outsideAssets.length && !isPrivateSwap && !isWidget ? [...listedAssets, ...outsideAssets] : listedAssets),
+    [listedAssets, outsideAssets, isPrivateSwap, isWidget]
+  )
 
   // A halted chain or paused pool stops the native protocols; a private swap never touches them.
   const isHalted = (asset: Asset) => !isPrivateSwap && isAssetHalted(asset, mimir, mayaMimir, haltedPools)
@@ -107,23 +114,14 @@ export const SwapSelectAsset = ({ isOpen, onOpenChange, selected, onSelectAsset 
     })
   }, [chainMap])
 
-  // Tokens the aggregator quotes without listing (src/lib/extra-tokens.ts): a chain's own when that
-  // chain is opened, and across chains whatever a search on "All Chains" names. Not on the PRIVATE
-  // tab, whose provider quotes its own list alone, nor in the widget, which takes native coins only.
-  const offersUnlisted = !isPrivateSwap && !isWidget
-  const { assets: chainExtraAssets } = useChainExtraAssets(offersUnlisted && selectedChain !== Filter.All ? selectedChain : undefined)
-  const debouncedQuery = useDebouncedValue(searchQuery, 300)
-  const { assets: foundExtraAssets } = useExtraAssetSearch(debouncedQuery, offersUnlisted && selectedChain === Filter.All && !!searchQuery)
+  // Typing is not held up by the list: thousands of rows are filtered and sorted for each query.
+  const query = useDeferredValue(searchQuery).toLowerCase()
 
   const chainAssets = useMemo(() => {
-    const listed = chainMap.get(selectedChain) || []
-    // The search answer is for the debounced query; the filter below holds it to what is typed now.
-    const extra = selectedChain === Filter.All ? (searchQuery ? foundExtraAssets : []) : chainExtraAssets
-    const assets = extra.length ? [...listed, ...extra] : listed
-    const query = searchQuery.toLowerCase()
+    const assets = chainMap.get(selectedChain) || []
 
     const filteredAssets = () => {
-      if (!searchQuery) {
+      if (!query) {
         if (selectedChain === Filter.All) {
           return assets.filter(asset => FEATURED_ASSETS.includes(asset.identifier))
         } else {
@@ -188,14 +186,15 @@ export const SwapSelectAsset = ({ isOpen, onOpenChange, selected, onSelectAsset 
       }
 
       // Of several that match alike (every chain's "SOL"), the featured coin first, then the
-      // catalog's own token before an unlisted one.
+      // catalog's own token before an unlisted one, and of those a verified one before the rest.
       const aFeatured = FEATURED_ASSETS.includes(a.identifier)
       if (aFeatured !== FEATURED_ASSETS.includes(b.identifier)) return aFeatured ? -1 : 1
       if (!a.unlisted !== !b.unlisted) return a.unlisted ? 1 : -1
+      if (!a.unverified !== !b.unverified) return a.unverified ? 1 : -1
 
       return aTickerLower.localeCompare(bTickerLower)
     })
-  }, [chainMap, selectedChain, searchQuery, chainExtraAssets, foundExtraAssets])
+  }, [chainMap, selectedChain, query])
 
   const handleChainSelect = (chain: FilterChain) => {
     setSelectedChain(chain)

@@ -5,8 +5,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 import { Asset } from '@/components/swap/asset'
-import { isAssetInMode, useAssets } from '@/hooks/use-assets'
-import { useExtraAssetsByIdentifier } from '@/hooks/use-extra-assets'
+import { isAssetInMode, useAssets, useOutsideAssets } from '@/hooks/use-assets'
+import { PRIVATE_PROVIDER } from '@/lib/aggregator'
 import { linkAssetLabel, parseLinkAmount } from '@/lib/swap-link'
 import { useIsPrivateSend, useIsPrivateSwap, useSetIsPrivateSwap } from '@/store/private-swap-store'
 import { useSwapStore } from '@/store/swap-store'
@@ -27,6 +27,9 @@ const toSlug = (asset: Asset) => {
   const { address, identifier } = asset
   // An unlisted token is one of many with its ticker, and is found again only by its contract.
   if (asset.unlisted) return identifier
+  // So is a token only the private rail lists: that list repeats tickers (two USDS on Ethereum),
+  // and the ticker alone would bring back whichever comes first.
+  if (asset.listedBy?.length && asset.listedBy.every(provider => provider === PRIVATE_PROVIDER)) return identifier
   if (isNativeAsset(asset)) return asset.ticker
   if (!address) return identifier
   const suffix = `-${address.toLowerCase()}`
@@ -76,20 +79,22 @@ export const useUrlParams = () => {
   const isWidget = pathname.startsWith('/widget')
   // Every listed asset, not just this tab's: a link may name one that only the other tab offers.
   const { assets: listedAssets } = useAssets()
-  // A link can also name a token outside the list, by its whole identifier (see `toSlug`): those are
-  // looked up before the pair is applied, so a reload or a shared link keeps the token it names.
-  const linked = useMemo(() => {
-    if (!listedAssets?.length) return []
+  // A link can also name a token outside the list, by its whole identifier (see `toSlug`). The
+  // outside tokens are loaded for it, and the pair waits for them, so a reload or a shared link
+  // keeps the token it names. Only for a name that carries a contract: nothing else can be one.
+  const namesOutsideToken = useMemo(() => {
+    if (!listedAssets?.length) return false
     const { sell, buy } = readPair(pathname, searchParams)
-    // Also one the list carries for the PRIVATE tab alone: on SWAP the same identifier is the token as
-    // the open providers quote it (see `useExtraAssetBuilder`), and a reload there must find that one.
-    const swapAssets = listedAssets.filter(asset => isAssetInMode(asset, false))
-    return [sell, buy].filter((token): token is string => !!token && !findAsset(swapAssets, token))
+    return [sell, buy].some(
+      token => !!token && token.indexOf('.') > 0 && token.lastIndexOf('-') > token.indexOf('.') && !findAsset(listedAssets, token)
+    )
   }, [listedAssets, pathname, searchParams])
-  const { assets: linkedAssets, isLoading: linkedLoading } = useExtraAssetsByIdentifier(linked)
+  const { assets: outsideAssets, isLoading: outsideLoading } = useOutsideAssets(namesOutsideToken)
+  // The picker loads the same list for itself. Only a link that names one of its tokens waits for it.
+  const linkedLoading = namesOutsideToken && outsideLoading
   const assets = useMemo(
-    () => (listedAssets && linkedAssets.length ? [...listedAssets, ...linkedAssets] : listedAssets),
-    [listedAssets, linkedAssets]
+    () => (listedAssets && namesOutsideToken && outsideAssets.length ? [...listedAssets, ...outsideAssets] : listedAssets),
+    [listedAssets, namesOutsideToken, outsideAssets]
   )
   const { assetFrom, assetTo, hasHydrated, setAssetFrom, setAssetTo, setAmountFrom } = useSwapStore()
   const isPrivateSwap = useIsPrivateSwap()

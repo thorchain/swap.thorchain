@@ -239,7 +239,9 @@ const isHaltedOnEveryProvider = (asset: Asset, haltedOn: Partial<Record<Provider
   // `providers` can be absent on an asset restored from an older persisted store. Only the native
   // protocols raise halt flags, so an asset another public provider lists too is still swappable
   // through it. The private rail is a different tab: its listing neither halts nor un-halts.
-  const providers = (asset.providers ?? []).filter(provider => provider !== ProviderName.HOUDINI_PRIVATE)
+  // The providers that take any token on a chain (`listedBy` leaves them out) do not count either:
+  // they cannot carry a native pair, so a THORChain token would read as swappable through a halt.
+  const providers = (asset.listedBy ?? asset.providers ?? []).filter(provider => provider !== ProviderName.HOUDINI_PRIVATE)
 
   return providers.length > 0 && providers.every(provider => haltedOn[provider])
 }

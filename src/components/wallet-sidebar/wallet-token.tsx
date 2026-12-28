@@ -5,7 +5,7 @@ import { Send } from '@/components/send/send'
 import { DecimalText } from '@/components/decimal/decimal-text'
 import { assetIdentifierStr } from '@/components/send/send-helpers'
 import { Asset } from '@/components/swap/asset'
-import { isAssetInMode, useAssets } from '@/hooks/use-assets'
+import { contractKey, isAssetInMode, useAssets, useOutsideAssets } from '@/hooks/use-assets'
 import { isSwapPath, swapPath } from '@/hooks/use-url-params'
 import { TokenBalance } from '@/hooks/use-wallet-balances'
 import { cn, toCurrencyFixed } from '@/lib/utils'
@@ -66,9 +66,13 @@ export function WalletToken({ token, bordered, account }: TokenRowProps) {
   const { balance, usdValue, logoURI } = token
   const iconUrl = logoURI
 
-  // Undefined for a token the swap asset list does not carry: it gets no Sell / Buy
+  // Undefined for a token the aggregator cannot swap: it gets no Sell / Buy. A token outside the
+  // catalog is looked up by its contract among the outside tokens, which a wallet holding one loads.
   const tokenId = assetIdentifierStr(balance).toLowerCase()
-  const asset = assets?.find(a => a.identifier.toLowerCase() === tokenId)
+  const listed = assets?.find(a => a.identifier.toLowerCase() === tokenId)
+  const isOutside = !!assets && !listed && !!balance.address
+  const { byContract } = useOutsideAssets(isOutside)
+  const asset = listed ?? (isOutside ? byContract.get(contractKey(balance.chain, balance.address!)) : undefined)
 
   return (
     <div tabIndex={0} className={cn('group flex items-center gap-3 px-4 py-2 outline-none', { 'border-b': bordered })}>
