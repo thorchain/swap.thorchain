@@ -121,8 +121,6 @@ const DepositDetails = ({ assetFrom, assetTo, channel, isTracked, now }: SwapMem
 
   return (
     <>
-      {channel.depositDeadline && <SendWithin deadline={channel.depositDeadline} now={now} ticker={assetFrom.ticker} />}
-
       {!isHoudini && (
         <SwapAddressWarning
           checked={warningChecked}
@@ -149,12 +147,16 @@ const DepositDetails = ({ assetFrom, assetTo, channel, isTracked, now }: SwapMem
           textAccent={t('warning.lossOfFunds')}
         />
       )}
+
+      {/* Below the acknowledgements, which are what has to be read first; dimmed with the rest until they are ticked. */}
+      {channel.depositDeadline && <SendWithin deadline={channel.depositDeadline} now={now} ticker={assetFrom.ticker} dimmed={isBlurred} />}
+
       <div className="flex flex-col items-center space-y-4 rounded-xl border p-4 md:p-6">
-        <div className="flex items-center gap-2">
+        <div className={cn('flex items-center gap-2', { 'opacity-40': isBlurred })}>
           <span className="text-txt-high-contrast text-xl font-semibold">
             {channel.value} {assetFrom.ticker}
           </span>
-          <CopyButton text={channel.value} />
+          {!isBlurred && <CopyButton text={channel.value} />}
         </div>
 
         <div className="flex flex-col items-center gap-2">
@@ -232,13 +234,13 @@ const WaitingForDeposit = () => {
 }
 
 // The time left to send a memoless deposit, counting down live.
-const SendWithin = ({ deadline, now, ticker }: { deadline: number; now: number; ticker: string }) => {
+const SendWithin = ({ deadline, now, ticker, dimmed }: { deadline: number; now: number; ticker: string; dimmed: boolean }) => {
   const t = useTranslations('swap')
   const locale = useLocale()
   const end = deadline * 1000
 
   return (
-    <div className="border-jacob flex items-center gap-3 rounded-xl border p-4">
+    <div className={cn('border-jacob flex items-center gap-3 rounded-xl border p-4', { 'opacity-40': dimmed })}>
       <Clock className="text-jacob size-5 shrink-0" />
       <div className="space-y-1 text-sm">
         <p className="text-txt-high-contrast font-semibold">{t('instant.deadlineTitle', { duration: formatCountdown(end - now) })}</p>
