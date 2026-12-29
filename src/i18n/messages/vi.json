@@ -645,7 +645,6 @@
     "sellToken": "Bán {ticker}",
     "buy": "Mua",
     "buyToken": "Mua {ticker}",
-    "oathMobile": "iPhone · WalletConnect",
     "oathConnectionFailed": "Không thể kết nối Oath. Vui lòng thử lại."
   },
   "common": {

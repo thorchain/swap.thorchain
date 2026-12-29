@@ -540,7 +540,6 @@
   "wallet.sellToken": ["Sell {ticker}", "{ticker} を売却"],
   "wallet.buy": ["Buy", "購入"],
   "wallet.buyToken": ["Buy {ticker}", "{ticker} を購入"],
-  "wallet.oathMobile": ["iPhone · WalletConnect", "iPhone · WalletConnect"],
   "wallet.oathConnectionFailed": ["Could not connect Oath. Please try again.", "Oath に接続できませんでした。もう一度お試しください。"],
   "common.close": ["Close", "閉じる"],
   "tx.title": ["History", "履歴"],

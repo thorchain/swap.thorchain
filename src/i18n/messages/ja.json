@@ -645,7 +645,6 @@
     "sellToken": "{ticker} を売却",
     "buy": "購入",
     "buyToken": "{ticker} を購入",
-    "oathMobile": "iPhone · WalletConnect",
     "oathConnectionFailed": "Oath に接続できませんでした。もう一度お試しください。"
   },
   "common": {

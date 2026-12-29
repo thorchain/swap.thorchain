@@ -645,7 +645,6 @@
     "sellToken": "ᛊᛖᛚᛚ {ticker}",
     "buy": "ᛒᚢᛁ",
     "buyToken": "ᛒᚢᛁ {ticker}",
-    "oathMobile": "ᛁᛈᚺᛟᚾᛖ · ᚹᚨᛚᛚᛖᛏᚲᛟᚾᚾᛖᚲᛏ",
     "oathConnectionFailed": "ᚲᛟᚢᛚᛞ ᚾᛟᛏ ᚲᛟᚾᚾᛖᚲᛏ ᛟᚨᚦ. ᛈᛚᛖᚨᛊᛖ ᛏᚱᛁ ᚨᚷᚨᛁᚾ."
   },
   "common": {

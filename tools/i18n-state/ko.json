@@ -540,7 +540,6 @@
   "wallet.sellToken": ["Sell {ticker}", "{ticker} 판매"],
   "wallet.buy": ["Buy", "구매"],
   "wallet.buyToken": ["Buy {ticker}", "{ticker} 구매"],
-  "wallet.oathMobile": ["iPhone · WalletConnect", "iPhone · WalletConnect"],
   "wallet.oathConnectionFailed": ["Could not connect Oath. Please try again.", "Oath를 연결하지 못했습니다. 다시 시도해 주세요."],
   "common.close": ["Close", "닫기"],
   "tx.title": ["History", "내역"],

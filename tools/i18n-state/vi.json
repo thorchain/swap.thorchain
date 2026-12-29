@@ -540,7 +540,6 @@
   "wallet.sellToken": ["Sell {ticker}", "Bán {ticker}"],
   "wallet.buy": ["Buy", "Mua"],
   "wallet.buyToken": ["Buy {ticker}", "Mua {ticker}"],
-  "wallet.oathMobile": ["iPhone · WalletConnect", "iPhone · WalletConnect"],
   "wallet.oathConnectionFailed": ["Could not connect Oath. Please try again.", "Không thể kết nối Oath. Vui lòng thử lại."],
   "common.close": ["Close", "Đóng"],
   "tx.title": ["History", "Lịch sử"],

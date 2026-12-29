@@ -645,7 +645,6 @@
     "sellToken": "{ticker} ویچو",
     "buy": "خریدو",
     "buyToken": "{ticker} خریدو",
-    "oathMobile": "iPhone · WalletConnect",
     "oathConnectionFailed": "Oath کنکٹ نئیں ہو سکیا۔ مہربانی کر کے ولدا کوشش کرو۔"
   },
   "common": {

@@ -645,7 +645,6 @@
     "sellToken": "Vendre {ticker}",
     "buy": "Acheter",
     "buyToken": "Acheter {ticker}",
-    "oathMobile": "iPhone · WalletConnect",
     "oathConnectionFailed": "Impossible de connecter Oath. Veuillez réessayer."
   },
   "common": {

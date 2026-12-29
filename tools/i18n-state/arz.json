@@ -540,7 +540,6 @@
   "wallet.sellToken": ["Sell {ticker}", "بيع {ticker}"],
   "wallet.buy": ["Buy", "شراء"],
   "wallet.buyToken": ["Buy {ticker}", "شراء {ticker}"],
-  "wallet.oathMobile": ["iPhone · WalletConnect", "iPhone · WalletConnect"],
   "wallet.oathConnectionFailed": ["Could not connect Oath. Please try again.", "ماقدرناش نوصّل Oath. حاول تاني من فضلك."],
   "common.close": ["Close", "إغلاق"],
   "tx.title": ["History", "السجل"],
