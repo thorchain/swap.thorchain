@@ -48,7 +48,7 @@ export const useWallets = () => {
 }
 
 // The connect dialog's row a connected provider shows as. A WalletConnect session paired from another
-// row (Oath) shares the provider, so it is told apart by the key stored when it connected.
+// row (Oath, Unstoppable) shares the provider, so it is told apart by the key stored when it connected.
 export const useWalletInfo = () => {
   const walletConnectKey = useWalletStore(s => s.walletConnectKey)
 

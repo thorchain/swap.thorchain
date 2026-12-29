@@ -19,7 +19,7 @@ interface WalletState {
   connectedWallets: WalletOption[]
   hasHydrated: boolean
   externalWalletMode: boolean
-  // The wallet a WalletConnect session was paired as (`'oath'`), unset for the generic row: the provider
+  // The wallet a WalletConnect session was paired as (`'oath'`, `'unstoppable'`), unset for the generic row: the provider
   // alone says only WalletConnect. Every WalletConnect connect rewrites it, so it never outlives its session.
   walletConnectKey?: string
 
@@ -57,8 +57,8 @@ export const useWalletStore = create<WalletState>()(
 
           const isWalletConnect = wallet === WalletOption.WALLETCONNECT
           const replacedChains = new Set(newAccounts.map(a => a.network))
-          // One key names every WalletConnect account, so a wallet paired by name (Oath) takes over from whichever
-          // was connected before: chains the other one still signs would read as its own.
+          // One key names every WalletConnect account, so a wallet paired by name (Oath, Unstoppable) takes over from
+          // whichever was connected before: chains the other one still signs would read as its own.
           const { accounts: current, walletConnectKey } = get()
           const takenOver =
             isWalletConnect && config?.walletKey && config.walletKey !== walletConnectKey

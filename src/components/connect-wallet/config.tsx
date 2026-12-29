@@ -2,8 +2,7 @@ import { Chain, getEIP6963Provider, getMetaMaskProvider, okxMobileEnabled, RABBY
 import { getChainConfig } from '@tcswap/helpers'
 import { getBinanceBitcoinProvider, getBinanceEVMProvider } from '@tcswap/wallets/binance'
 import { getBraveEVMProvider, getBraveSolanaProvider } from '@tcswap/wallets/brave'
-import { supportedChains, walletConnectEnabled } from '@/lib/wallets'
-import { oathWalletconnectTarget } from '@tcswap/wallets/walletconnect'
+import { supportedChains, WALLETCONNECT_TARGETS, walletConnectEnabled } from '@/lib/wallets'
 
 export enum WalletType {
   browser,
@@ -152,17 +151,23 @@ export const WALLETS: WalletParams[] = [
           link: 'https://walletconnect.network',
           supportedChains: supportedChains[WalletOption.WALLETCONNECT]
         },
-        {
-          key: 'oath',
-          type: WalletType.mobile,
-          label: oathWalletconnectTarget.name,
-          option: WalletOption.WALLETCONNECT,
-          link: oathWalletconnectTarget.app.ios,
-          // Intersection of Oath's WC signing support and this SDK's connector.
-          supportedChains: [Chain.Arbitrum, Chain.Avalanche, Chain.Base, Chain.BinanceSmartChain, Chain.Ethereum, Chain.THORChain].filter(chain =>
-            (supportedChains[WalletOption.WALLETCONNECT] as Chain[]).includes(chain)
-          )
-        }
+        // Each lists the chains the wallet signs over WalletConnect, less any the SDK's connector lacks.
+        walletConnectTarget('oath', WALLETCONNECT_TARGETS.oath.app.ios, [
+          Chain.Arbitrum,
+          Chain.Avalanche,
+          Chain.Base,
+          Chain.BinanceSmartChain,
+          Chain.Ethereum,
+          Chain.THORChain
+        ]),
+        // Unstoppable also signs Solana and Stellar over WalletConnect, which the connector does not offer yet.
+        walletConnectTarget('unstoppable', WALLETCONNECT_TARGETS.unstoppable.homepage ?? 'https://unstoppable.money', [
+          Chain.Arbitrum,
+          Chain.Avalanche,
+          Chain.Base,
+          Chain.BinanceSmartChain,
+          Chain.Ethereum
+        ])
       ]
     : []),
   {
@@ -190,6 +195,21 @@ export const WALLETS: WalletParams[] = [
     supportedChains: supportedChains[WalletOption.KEYSTORE]
   }
 ]
+
+// A wallet with its own row that pairs through WalletConnect (`WALLETCONNECT_TARGETS`): it shares
+// `WalletOption.WALLETCONNECT` with the generic row, so tell the rows apart by `key`, never by `option`.
+function walletConnectTarget(key: string, link: string, chains: Chain[]): WalletParams {
+  return {
+    key,
+    type: WalletType.mobile,
+    label: WALLETCONNECT_TARGETS[key].name,
+    option: WalletOption.WALLETCONNECT,
+    link,
+    supportedChains: chains.filter(chain => (supportedChains[WalletOption.WALLETCONNECT] as Chain[]).includes(chain))
+  }
+}
+
+export const isWalletConnectTarget = (wallet: WalletParams) => wallet.key in WALLETCONNECT_TARGETS
 
 export const wallet = (option: WalletOption) => {
   return WALLETS.find(w => w.option === option)

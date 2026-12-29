@@ -15,7 +15,13 @@ import { phantomWallet } from '@tcswap/wallets/phantom'
 import { trezorWallet } from '@tcswap/wallets/trezor'
 import { tronlinkWallet } from '@/lib/tronlink'
 import { vultisigWallet } from '@tcswap/wallets/vultisig'
-import { oathWalletconnectTarget, preloadWalletconnect, walletconnectWallet } from '@tcswap/wallets/walletconnect'
+import {
+  oathWalletconnectTarget,
+  preloadWalletconnect,
+  unstoppableWalletconnectTarget,
+  type WalletconnectTarget,
+  walletconnectWallet
+} from '@tcswap/wallets/walletconnect'
 import { AppConfig } from '@/config'
 import { useWalletStore } from '@/store/wallets-store'
 import { BTC_PURPOSE_ADDRESS_TYPE, btcAddressType } from '@/lib/swap-helpers'
@@ -102,7 +108,7 @@ export function getUSwap() {
         trezor: trezorManifest
       },
       envs: {
-        apiUrl: process.env.NEXT_PUBLIC_USWAP_API_URL,
+        apiUrl: process.env.NEXT_PUBLIC_USWAP_API_URL
         // blockchairApiUrl: blockchairProxyUrl()
       }
     }
@@ -171,7 +177,7 @@ export async function connectWallet(option: WalletOption, chains: Chain[], confi
       return uSwap.connectWalletconnect(chains, {
         metadata: walletConnectMetadata,
         restoreOnly: config?.restoreOnly,
-        targetWallet: config?.walletKey === 'oath' ? { ...oathWalletconnectTarget, iconUrl: '/wallets/oath.svg' } : undefined
+        targetWallet: config?.walletKey ? WALLETCONNECT_TARGETS[config.walletKey] : undefined
       })
     case WalletOption.KEYSTORE:
       return uSwap.connectKeystore(chains, config?.phrase, config?.derivationPath)
@@ -303,6 +309,13 @@ function btcPathMismatch(chain: Chain, address: string, derivationPath?: number[
 }
 
 export const walletConnectEnabled = () => !!process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID
+
+// Wallets with a row of their own in the connect dialog that pair through WalletConnect, by the row's key.
+// The SDK opens the pairing in the wallet's own view: a hand-off to the app on iOS, a QR code elsewhere.
+export const WALLETCONNECT_TARGETS: Record<string, WalletconnectTarget> = {
+  oath: { ...oathWalletconnectTarget, iconUrl: '/wallets/oath.svg' },
+  unstoppable: { ...unstoppableWalletconnectTarget, iconUrl: '/wallets/unstoppable.svg', name: 'Unstoppable' }
+}
 
 // What the wallet shows on its approval screen; the SDK's default names TCSwap and fills in the page's origin as `url`.
 const walletConnectMetadata = {

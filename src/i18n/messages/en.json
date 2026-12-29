@@ -645,7 +645,7 @@
     "sellToken": "Sell {ticker}",
     "buy": "Buy",
     "buyToken": "Buy {ticker}",
-    "oathConnectionFailed": "Could not connect Oath. Please try again."
+    "walletConnectionFailed": "Could not connect {name}. Please try again."
   },
   "common": {
     "close": "Close"

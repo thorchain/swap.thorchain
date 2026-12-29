@@ -6,7 +6,16 @@ import { toast } from 'sonner'
 import { Credenza, CredenzaContent, CredenzaHeader, CredenzaTitle } from '@/components/ui/credenza'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { BrowserWallet } from '@/components/connect-wallet/browser-wallet'
-import { ALL_CHAINS, chainLabel, COMING_SOON_CHAINS, isWalletAvailable, WalletParams, WALLETS, WalletType } from '@/components/connect-wallet/config'
+import {
+  ALL_CHAINS,
+  chainLabel,
+  COMING_SOON_CHAINS,
+  isWalletAvailable,
+  isWalletConnectTarget,
+  WalletParams,
+  WALLETS,
+  WalletType
+} from '@/components/connect-wallet/config'
 import { Keystore } from '@/components/connect-wallet/keystore/keystore'
 import { Ledger } from '@/components/connect-wallet/ledger'
 import { Trezor } from '@/components/connect-wallet/trezor'
@@ -31,20 +40,23 @@ export const ConnectWallet = ({ isOpen, onOpenChange, chain }: ConnectWalletProp
   const { accounts, connectedWallets, connect } = useWallets()
   const isHydrated = useHasHydrated()
   const walletConnectKey = useWalletStore(state => state.walletConnectKey)
-  const connectingOath = useRef(false)
+  const connectingTarget = useRef(false)
 
-  const connectOath = async (wallet: WalletParams) => {
-    if (connectingOath.current || !isHydrated) return
-    connectingOath.current = true
+  // A wallet with its own WalletConnect row (Oath, Unstoppable) has no chain step: it pairs at once.
+  const connectTarget = async (wallet: WalletParams) => {
+    if (connectingTarget.current || !isHydrated) return
+    connectingTarget.current = true
     // Close the selector so it cannot block the SDK's QR modal or iOS handoff.
     onOpenChange(false)
     const requested = selectedChain ? [selectedChain] : wallet.supportedChains
     try {
-      const accounts = await connect(WalletOption.WALLETCONNECT, requested, { walletKey: 'oath' }, () => t('oathConnectionFailed'))
+      const accounts = await connect(WalletOption.WALLETCONNECT, requested, { walletKey: wallet.key }, () =>
+        t('walletConnectionFailed', { name: wallet.label })
+      )
       const missing = accounts.length ? requested.filter(chain => !accounts.some(account => account.network === chain)) : []
       if (missing.length) toast.warning(t('chainsNotConnected', { name: wallet.label, chains: missing.map(chainLabel).join(', ') }))
     } finally {
-      connectingOath.current = false
+      connectingTarget.current = false
     }
   }
 
@@ -89,8 +101,8 @@ export const ConnectWallet = ({ isOpen, onOpenChange, chain }: ConnectWalletProp
   }, [t, freighterInstalled])
 
   const onSelectWallet = (wallet: WalletParams) => {
-    if (wallet.key === 'oath') {
-      void connectOath(wallet)
+    if (isWalletConnectTarget(wallet)) {
+      void connectTarget(wallet)
       return
     }
     setSelectedWallet(prev => (prev === wallet ? undefined : wallet))
@@ -105,20 +117,20 @@ export const ConnectWallet = ({ isOpen, onOpenChange, chain }: ConnectWalletProp
 
   const walletList = (wallets: WalletParams[]) => {
     return wallets.map(wallet => {
-      const isOath = wallet.key === 'oath'
-      // Oath shares WalletConnect with the generic row: it is connected only when the session was paired as Oath.
-      const isConnected = connectedWallets.includes(wallet.option) && (!isOath || walletConnectKey === 'oath')
-      // Oath connects at once for the chain the dialog was opened for, so it stays clickable until that chain is in.
-      const oathLacksChain =
-        isOath && !!selectedChain && !accounts.some(a => a.provider === WalletOption.WALLETCONNECT && a.network === selectedChain)
+      const isTarget = isWalletConnectTarget(wallet)
+      // These rows share WalletConnect with the generic one: each is connected only when the session was paired as it.
+      const isConnected = connectedWallets.includes(wallet.option) && (!isTarget || walletConnectKey === wallet.key)
+      // They connect at once for the chain the dialog was opened for, so they stay clickable until that chain is in.
+      const targetLacksChain =
+        isTarget && !!selectedChain && !accounts.some(a => a.provider === WalletOption.WALLETCONNECT && a.network === selectedChain)
       const isWalletInstalled = isInstalled(wallet.option)
       const isSelected = wallet === selectedWallet
       const isHighlighted = isWalletHighlighted(wallet)
       const isClickable =
         isWalletInstalled &&
         isHighlighted &&
-        (!isOath || isHydrated) &&
-        (!isConnected || oathLacksChain || wallet.option === WalletOption.LEDGER || wallet.option === WalletOption.TREZOR)
+        (!isTarget || isHydrated) &&
+        (!isConnected || targetLacksChain || wallet.option === WalletOption.LEDGER || wallet.option === WalletOption.TREZOR)
 
       return (
         <div
