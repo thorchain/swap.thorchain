@@ -1,10 +1,9 @@
 import { Chain } from '@tcswap/core'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { wallet } from '@/components/connect-wallet/config'
 import { WalletIcon } from '@/components/wallet-icon'
 import { DropdownWalletButton } from '@/components/dropdown-wallet-button'
 import { useAssetFrom } from '@/hooks/use-swap'
-import { useAccounts, useSelectAccount, useSelectedAccount } from '@/hooks/use-wallets'
+import { useAccounts, useSelectAccount, useSelectedAccount, useWalletInfo } from '@/hooks/use-wallets'
 import { cn, truncate } from '@/lib/utils'
 
 type SwapAddressFromProps = {
@@ -18,6 +17,7 @@ export const SwapAddressFrom = ({ minOptions = 2, chain, showAddress = true }: S
   const selectedAccount = useSelectedAccount()
   const selectAccount = useSelectAccount()
   const assetFrom = useAssetFrom()
+  const walletInfoOf = useWalletInfo()
 
   const network = chain ?? assetFrom?.chain
   const options = accounts.filter(a => a.network === network)
@@ -29,7 +29,7 @@ export const SwapAddressFrom = ({ minOptions = 2, chain, showAddress = true }: S
       <DropdownMenuTrigger asChild>
         <DropdownWalletButton>
           <span className="flex items-center gap-1">
-            <WalletIcon walletKey={selectedAccount.provider.toLowerCase()} width={18} height={18} />
+            <WalletIcon walletKey={walletInfoOf(selectedAccount.provider)?.key ?? selectedAccount.provider.toLowerCase()} width={18} height={18} />
             {showAddress && truncate(selectedAccount.address)}
           </span>
         </DropdownWalletButton>
@@ -43,8 +43,8 @@ export const SwapAddressFrom = ({ minOptions = 2, chain, showAddress = true }: S
               onSelect={() => selectAccount(account)}
             >
               <div className="flex items-center gap-4">
-                <WalletIcon walletKey={account.provider.toLowerCase()} width={20} height={20} />
-                <span className="text-txt-label-small text-xs font-semibold">{wallet(account.provider)?.label}</span>
+                <WalletIcon walletKey={walletInfoOf(account.provider)?.key ?? account.provider.toLowerCase()} width={20} height={20} />
+                <span className="text-txt-label-small text-xs font-semibold">{walletInfoOf(account.provider)?.label}</span>
               </div>
               <span
                 className={cn('ms-5 text-xs font-semibold', {

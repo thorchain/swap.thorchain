@@ -19,6 +19,9 @@ interface WalletState {
   connectedWallets: WalletOption[]
   hasHydrated: boolean
   externalWalletMode: boolean
+  // The wallet a WalletConnect session was paired as (`'oath'`), unset for the generic row: the provider
+  // alone says only WalletConnect. Every WalletConnect connect rewrites it, so it never outlives its session.
+  walletConnectKey?: string
 
   select: (account?: WalletAccount) => void
   // Resolves with the accounts connected, none when it failed (the error is toasted, as `describeError` words it).
@@ -52,14 +55,27 @@ export const useWalletStore = create<WalletState>()(
             throw new Error(`Failed to get addresses for ${wallet}`)
           }
 
+          const isWalletConnect = wallet === WalletOption.WALLETCONNECT
+          const replacedChains = new Set(newAccounts.map(a => a.network))
+          // One key names every WalletConnect account, so a wallet paired by name (Oath) takes over from whichever
+          // was connected before: chains the other one still signs would read as its own.
+          const { accounts: current, walletConnectKey } = get()
+          const takenOver =
+            isWalletConnect && config?.walletKey && config.walletKey !== walletConnectKey
+              ? current.filter(acc => acc.provider === wallet && !replacedChains.has(acc.network)).map(acc => acc.network)
+              : []
+          if (takenOver.length) getUSwap().disconnectWallet(wallet, takenOver)
+
           set(state => {
-            const replacedChains = new Set(newAccounts.map(a => a.network))
-            const filtered = state.accounts.filter(acc => acc.provider !== wallet || !replacedChains.has(acc.network))
+            const filtered = state.accounts.filter(
+              acc => acc.provider !== wallet || (!replacedChains.has(acc.network) && !takenOver.includes(acc.network))
+            )
             const accounts = [...filtered, ...newAccounts]
 
             return {
               accounts,
-              connectedWallets: Array.from(new Set([...state.connectedWallets, wallet]))
+              connectedWallets: Array.from(new Set([...state.connectedWallets, wallet])),
+              ...(isWalletConnect ? { walletConnectKey: config?.walletKey } : {})
             }
           })
 
@@ -84,7 +100,8 @@ export const useWalletStore = create<WalletState>()(
 
           return {
             accounts,
-            connectedWallets: wallets
+            connectedWallets: wallets,
+            ...(wallet === WalletOption.WALLETCONNECT ? { walletConnectKey: undefined } : {})
           }
         })
       }
@@ -95,7 +112,8 @@ export const useWalletStore = create<WalletState>()(
       skipHydration: true, // Rehydrate on the client to avoid an import-cycle TDZ.
       partialize: state => ({
         selected: state.selected,
-        externalWalletMode: state.externalWalletMode
+        externalWalletMode: state.externalWalletMode,
+        walletConnectKey: state.walletConnectKey
       }),
       onRehydrateStorage: () => async (_state, error) => {
         if (error) console.log(error)

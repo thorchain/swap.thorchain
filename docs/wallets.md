@@ -37,6 +37,10 @@ Wallet connectors come from the TCSwap SDK (`@tcswap/wallets/*`, source in [TCSw
   `/wallets/oath.svg`): the SDK then skips the wallet list and any reusable session, and starts a fresh pairing in Oath's own view — a hand-off to
   the app on iOS, a QR code to scan with Oath elsewhere. Oath is an iOS app. Its chain list is narrower than WalletConnect's (Arbitrum, Avalanche,
   Base, BNB Smart Chain, Ethereum, THORChain, less any the connector lacks), so match on the row's `key` and its own `supportedChains`, never on
-  `option`, which it shares with the generic WalletConnect row.
+  `option`, which it shares with the generic WalletConnect row. Once connected, the provider alone says only WalletConnect, so the store keeps
+  the row's key (`walletConnectKey`, persisted, rewritten by every WalletConnect connect) and `useWalletInfo` (`src/hooks/use-wallets.ts`)
+  resolves the name and icon from it — use that, not `wallet(provider)`, wherever a connected wallet is named. One key names every WalletConnect
+  account, so pairing Oath while another WalletConnect wallet is connected disconnects that wallet's remaining chains, and the generic row is not
+  clickable while any WalletConnect session is up (a connect from it would reuse Oath's session and drop the name).
 - **Freighter** (Stellar) — `@tcswap/wallets/freighter` (`connectFreighter`). It injects no global, so the connect dialog detects it asynchronously
   (`useFreighterInstalled`); a reload restores it with `silent: true`, which never opens the extension's popup.

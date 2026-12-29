@@ -15,6 +15,7 @@ import { Icon } from '@/components/icons'
 import { useFreighterInstalled } from '@/hooks/use-freighter'
 import { useHasHydrated, useWallets } from '@/hooks/use-wallets'
 import { cn } from '@/lib/utils'
+import { useWalletStore } from '@/store/wallets-store'
 import { preloadWalletConnect, walletConnectEnabled } from '@/lib/wallets'
 
 interface ConnectWalletProps {
@@ -27,8 +28,9 @@ export const ConnectWallet = ({ isOpen, onOpenChange, chain }: ConnectWalletProp
   const t = useTranslations('wallet')
   const [selectedWallet, setSelectedWallet] = useState<WalletParams | undefined>(undefined)
   const [selectedChain, setSelectedChain] = useState<Chain | undefined>(chain)
-  const { connectedWallets, connect } = useWallets()
+  const { accounts, connectedWallets, connect } = useWallets()
   const isHydrated = useHasHydrated()
+  const walletConnectKey = useWalletStore(state => state.walletConnectKey)
   const connectingOath = useRef(false)
 
   const connectOath = async (wallet: WalletParams) => {
@@ -104,7 +106,11 @@ export const ConnectWallet = ({ isOpen, onOpenChange, chain }: ConnectWalletProp
   const walletList = (wallets: WalletParams[]) => {
     return wallets.map(wallet => {
       const isOath = wallet.key === 'oath'
-      const isConnected = !isOath && connectedWallets.includes(wallet.option)
+      // Oath shares WalletConnect with the generic row: it is connected only when the session was paired as Oath.
+      const isConnected = connectedWallets.includes(wallet.option) && (!isOath || walletConnectKey === 'oath')
+      // Oath connects at once for the chain the dialog was opened for, so it stays clickable until that chain is in.
+      const oathLacksChain =
+        isOath && !!selectedChain && !accounts.some(a => a.provider === WalletOption.WALLETCONNECT && a.network === selectedChain)
       const isWalletInstalled = isInstalled(wallet.option)
       const isSelected = wallet === selectedWallet
       const isHighlighted = isWalletHighlighted(wallet)
@@ -112,7 +118,7 @@ export const ConnectWallet = ({ isOpen, onOpenChange, chain }: ConnectWalletProp
         isWalletInstalled &&
         isHighlighted &&
         (!isOath || isHydrated) &&
-        (!isConnected || wallet.option === WalletOption.LEDGER || wallet.option === WalletOption.TREZOR)
+        (!isConnected || oathLacksChain || wallet.option === WalletOption.LEDGER || wallet.option === WalletOption.TREZOR)
 
       return (
         <div
@@ -141,9 +147,7 @@ export const ConnectWallet = ({ isOpen, onOpenChange, chain }: ConnectWalletProp
           <div className="flex-1">
             <div className="text-txt-high-contrast font-medium">{wallet.label}</div>
             <div className="text-xs">
-              {isOath ? (
-                <span>{t('oathMobile')}</span>
-              ) : isWalletInstalled ? (
+              {isWalletInstalled ? (
                 isConnected ? (
                   <span className="text-green-contrast">{t('connected')}</span>
                 ) : (

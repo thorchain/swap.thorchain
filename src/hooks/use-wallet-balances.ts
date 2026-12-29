@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQueries, useQueryClient } from '@tanstack/react-query'
 import { AssetValue, Chain, USwapNumber } from '@tcswap/core'
 import { useAssets } from '@/hooks/use-assets'
 import { useRates } from '@/hooks/use-rates'
@@ -23,6 +23,9 @@ const MIN_UNCURATED_USD_VALUE = 1
 const SCAM_TOKEN_ADDRESSES = new Set([
   '0x6051c1354ccc51b4d561e43b02735deae64768b8' // ETH.YRISE
 ])
+
+const NO_BALANCES: AssetValue[] = []
+const NO_LOGOS = new Map<string, string>()
 
 const isScamToken = (b: AssetValue): boolean => {
   const address = b.address?.toLowerCase()
@@ -69,87 +72,86 @@ export const useWalletBalances = () => {
     return { iconMap, curatedIdentifiers }
   }, [assets])
 
-  const queryKey = accounts.map(a => `${a.provider}-${a.network}-${a.address}`).join(',')
-
-  const { data: allBalances, isLoading } = useQuery({
-    queryKey: ['wallet-all-balances', queryKey],
-    queryFn: async () => {
-      const results = await Promise.allSettled(
-        accounts.map(async account => {
-          // Robinhood Chain balances come from its own RPC: the aggregator's /balance does not serve the chain.
-          if (isRobinhoodChain(account.network)) {
-            const balances: AssetValue[] = await queryClient.ensureQueryData({
-              queryKey: ['account-balance', account.network, account.address],
-              queryFn: () => getRobinhoodAccountBalances(account.address),
-              staleTime: 30_000
-            })
-            return { account, balances, alchemyLogoMap: new Map<string, string>() }
-          }
-
-          const wallet = uSwap.getWallet(account.provider, account.network)
-          if (!wallet || !('getBalance' in wallet)) return { account, balances: [] as AssetValue[], alchemyLogoMap: new Map<string, string>() }
-          const rawBalances = await queryClient.fetchQuery({
+  // One query per account, so a chain's row shows its balance as soon as it has one: a single query for
+  // them all kept every row spinning until the slowest chain answered or ran out of retries.
+  const { allBalances, isLoading } = useQueries({
+    queries: accounts.map(account => ({
+      queryKey: ['wallet-all-balances', account.provider, account.network, account.address],
+      queryFn: async () => {
+        // Robinhood Chain balances come from its own RPC: the aggregator's /balance does not serve the chain.
+        if (isRobinhoodChain(account.network)) {
+          const balances: AssetValue[] = await queryClient.ensureQueryData({
             queryKey: ['account-balance', account.network, account.address],
-            queryFn: () => (wallet as any).getBalance(wallet.address, false),
+            queryFn: () => getRobinhoodAccountBalances(account.address),
             staleTime: 30_000
           })
-          let balances: AssetValue[] = rawBalances ? [...rawBalances] : []
+          return { balances, alchemyLogoMap: new Map<string, string>() }
+        }
 
-          // For THORChain, also pull bank-module balances directly so Secured Asset denoms
-          // (btc-btc, eth-usdc-0x…) and pool-less natives (sTCY, LQDY…) are always surfaced.
-          // On collisions the bank entry wins.
-          if (account.network === Chain.THORChain) {
-            const bankBalances = await getThorBankBalances(account.address)
-            const bankKeys = new Set(bankBalances.map(thorBalanceKey))
-            balances = [...balances.filter(b => !bankKeys.has(thorBalanceKey(b))), ...bankBalances]
-          }
+        const wallet = uSwap.getWallet(account.provider, account.network)
+        if (!wallet || !('getBalance' in wallet)) return { balances: [] as AssetValue[], alchemyLogoMap: new Map<string, string>() }
+        const rawBalances = await queryClient.fetchQuery({
+          queryKey: ['account-balance', account.network, account.address],
+          queryFn: () => (wallet as any).getBalance(wallet.address, false),
+          staleTime: 30_000
+        })
+        let balances: AssetValue[] = rawBalances ? [...rawBalances] : []
 
-          // For Ethereum, supplement with Alchemy to discover meme coins not in the curated API list
-          const alchemyLogoMap = new Map<string, string>()
-          if (account.network === Chain.Ethereum) {
-            const alchemyBalances = await getAlchemyTokenBalances(wallet.address, ETH_RPC_URL)
-            const existingAddresses = new Set(
-              balances.map(b => b.address?.toLowerCase()).filter(Boolean)
-            )
-            for (const t of alchemyBalances) {
-              const addr = t.contractAddress.toLowerCase()
-              if (t.logo) alchemyLogoMap.set(addr, t.logo)
-              if (existingAddresses.has(addr)) continue
-              if (SCAM_TOKEN_ADDRESSES.has(addr)) continue
-              if (t.symbol && ETH_SCAM_TICKERS.has(t.symbol.toUpperCase())) continue
-              const value = BigInt(t.tokenBalance).toString()
-              try {
-                const av = AssetValue.from({
-                  asset: `ETH.${t.symbol}-${t.contractAddress}`,
-                  fromBaseDecimal: t.decimals,
-                  value
-                })
-                balances.push(av)
-              } catch {
-                // skip tokens that can't be parsed
-              }
+        // For THORChain, also pull bank-module balances directly so Secured Asset denoms
+        // (btc-btc, eth-usdc-0x…) and pool-less natives (sTCY, LQDY…) are always surfaced.
+        // On collisions the bank entry wins.
+        if (account.network === Chain.THORChain) {
+          const bankBalances = await getThorBankBalances(account.address)
+          const bankKeys = new Set(bankBalances.map(thorBalanceKey))
+          balances = [...balances.filter(b => !bankKeys.has(thorBalanceKey(b))), ...bankBalances]
+        }
+
+        // For Ethereum, supplement with Alchemy to discover meme coins not in the curated API list
+        const alchemyLogoMap = new Map<string, string>()
+        if (account.network === Chain.Ethereum) {
+          const alchemyBalances = await getAlchemyTokenBalances(wallet.address, ETH_RPC_URL)
+          const existingAddresses = new Set(balances.map(b => b.address?.toLowerCase()).filter(Boolean))
+          for (const t of alchemyBalances) {
+            const addr = t.contractAddress.toLowerCase()
+            if (t.logo) alchemyLogoMap.set(addr, t.logo)
+            if (existingAddresses.has(addr)) continue
+            if (SCAM_TOKEN_ADDRESSES.has(addr)) continue
+            if (t.symbol && ETH_SCAM_TICKERS.has(t.symbol.toUpperCase())) continue
+            const value = BigInt(t.tokenBalance).toString()
+            try {
+              const av = AssetValue.from({
+                asset: `ETH.${t.symbol}-${t.contractAddress}`,
+                fromBaseDecimal: t.decimals,
+                value
+              })
+              balances.push(av)
+            } catch {
+              // skip tokens that can't be parsed
             }
           }
+        }
 
-          return { account, balances: balances.filter(b => !isScamToken(b)), alchemyLogoMap }
-        })
-      )
-      return results.map((r, i) => ({
+        return { balances: balances.filter(b => !isScamToken(b)), alchemyLogoMap }
+      },
+      // Not gated on hasHydrated — rehydration can hang (e.g. a hardware wallet waiting on the
+      // device) and accounts connected in the meantime must still fetch.
+      staleTime: 30_000,
+      retry: false,
+      refetchOnMount: false
+    })),
+    // A chain whose balance failed reads as empty, like one with nothing on it.
+    combine: results => ({
+      allBalances: results.map((r, i) => ({
         account: accounts[i],
-        balances: r.status === 'fulfilled' ? r.value.balances : ([] as AssetValue[]),
-        alchemyLogoMap: r.status === 'fulfilled' ? r.value.alchemyLogoMap : new Map<string, string>()
-      }))
-    },
-    // Not gated on hasHydrated — rehydration can hang (e.g. a hardware wallet waiting on the
-    // device) and accounts connected in the meantime must still fetch.
-    enabled: accounts.length > 0,
-    staleTime: 30_000,
-    retry: false,
-    refetchOnMount: false
+        balances: r.data?.balances ?? NO_BALANCES,
+        alchemyLogoMap: r.data?.alchemyLogoMap ?? NO_LOGOS,
+        isLoading: r.isLoading
+      })),
+      isLoading: results.some(r => r.isLoading)
+    })
   })
 
   const tokenIdentifiers = useMemo(() => {
-    if (!allBalances) return []
     const ids = new Set<string>()
     for (const { balances } of allBalances) {
       for (const b of balances) {
@@ -162,11 +164,7 @@ export const useWalletBalances = () => {
   const { rates, logos: dexScreenerLogos } = useRates(tokenIdentifiers)
 
   const walletData: ChainWalletData[] = useMemo(() => {
-    if (!allBalances) {
-      return accounts.map(account => ({ account, tokens: [], totalUsd: undefined, isLoading }))
-    }
-
-    return allBalances.map(({ account, balances, alchemyLogoMap }) => {
+    return allBalances.map(({ account, balances, alchemyLogoMap, isLoading }) => {
       const tokens: TokenBalance[] = balances
         .filter(b => b.ticker && b.ticker.toLowerCase() !== 'unknown')
         .map(b => {
@@ -189,9 +187,9 @@ export const useWalletBalances = () => {
       const pricedTokens = tokens.filter(t => t.usdValue !== undefined)
       const totalUsd = pricedTokens.length > 0 ? pricedTokens.slice(1).reduce((sum, t) => sum.add(t.usdValue!), pricedTokens[0].usdValue!) : undefined
 
-      return { account, tokens, totalUsd, isLoading: false }
+      return { account, tokens, totalUsd, isLoading }
     })
-  }, [allBalances, rates, accounts, iconMap, curatedIdentifiers, dexScreenerLogos, isLoading])
+  }, [allBalances, rates, iconMap, curatedIdentifiers, dexScreenerLogos])
 
   return { walletData, isLoading }
 }

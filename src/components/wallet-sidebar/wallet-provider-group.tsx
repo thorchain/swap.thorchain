@@ -3,7 +3,8 @@ import { Power } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { WalletIcon } from '@/components/wallet-icon'
 import { WalletOption } from '@tcswap/core'
-import { chainLabel, wallet, WALLETS } from '@/components/connect-wallet/config'
+import { chainLabel } from '@/components/connect-wallet/config'
+import { useWalletInfo } from '@/hooks/use-wallets'
 import { ChainWalletData } from '@/hooks/use-wallet-balances'
 import { WalletChain } from '@/components/wallet-sidebar/wallet-chain'
 import { cn } from '@/lib/utils'
@@ -22,7 +23,7 @@ export interface WalletProviderGroupProps {
 
 export function WalletProviderGroup({ provider, chainDataList, expandedChains, onToggleChain, onDisconnect, disabled, sortBy }: WalletProviderGroupProps) {
   const t = useTranslations('wallet')
-  const walletInfo = wallet(provider) || WALLETS.find(w => w.option === provider)
+  const walletInfo = useWalletInfo()(provider)
   const walletKey = walletInfo?.key || provider.toLowerCase()
   const walletName = walletInfo?.label || provider
 

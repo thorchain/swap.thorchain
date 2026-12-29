@@ -1,3 +1,6 @@
+import { useCallback } from 'react'
+import { WalletOption } from '@tcswap/core'
+import { WALLETS, wallet } from '@/components/connect-wallet/config'
 import { useIsMemolessHalted } from '@/hooks/use-mimir'
 import { useWalletStore } from '@/store/wallets-store'
 
@@ -42,4 +45,16 @@ export const useWallets = () => {
     connect,
     disconnect
   }
+}
+
+// The connect dialog's row a connected provider shows as. A WalletConnect session paired from another
+// row (Oath) shares the provider, so it is told apart by the key stored when it connected.
+export const useWalletInfo = () => {
+  const walletConnectKey = useWalletStore(s => s.walletConnectKey)
+
+  return useCallback(
+    (provider: WalletOption) =>
+      (provider === WalletOption.WALLETCONNECT && walletConnectKey ? WALLETS.find(w => w.key === walletConnectKey) : undefined) ?? wallet(provider),
+    [walletConnectKey]
+  )
 }
