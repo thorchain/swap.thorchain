@@ -14,7 +14,6 @@ Wallet connectors come from the TCSwap SDK (`@tcswap/wallets/*`, source in [TCSw
 ## Connectors with quirks
 
 - **TronLink** — `src/lib/tronlink.ts`, the one connector the SDK does not ship; registered in `wallets.ts` like any `@tcswap/wallets/*` one.
-- **Exodus** — `@tcswap/wallets/exodus`, the browser extension. Exodus's unrelated Passkeys wallet is `@tcswap/wallets/passkeys`.
 - **Brave** — `@tcswap/wallets/brave` (`connectBrave`): reaches both of Brave's accounts, EVM and Solana, through Brave's own providers, where
   `connectEVMWallet` with `WalletOption.BRAVE` gets the EVM account only, from whichever extension owns `window.ethereum`.
 - **Rabby** — `WalletOption.RABBY` on the SDK's `connectEVMWallet`, which uses the provider Rabby announces over EIP-6963 (rdns `io.rabby`) rather

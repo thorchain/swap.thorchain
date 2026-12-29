@@ -5,7 +5,6 @@ import { MayachainPlugin, ThorchainPlugin } from '@tcswap/plugins/thorchain'
 import { binanceWallet } from '@tcswap/wallets/binance'
 import { braveWallet, getBraveEVMProvider, getBraveSolanaProvider, watchBraveAccounts } from '@tcswap/wallets/brave'
 import { evmWallet } from '@tcswap/wallets/evm-extensions'
-import { exodusWallet } from '@tcswap/wallets/exodus'
 import { freighterWallet } from '@tcswap/wallets/freighter'
 import { keplrWallet } from '@tcswap/wallets/keplr'
 import { keystoreWallet } from '@tcswap/wallets/keystore'
@@ -37,7 +36,6 @@ const defaultWallets = {
   ...binanceWallet,
   ...braveWallet,
   ...evmWallet,
-  ...exodusWallet,
   ...freighterWallet,
   ...keplrWallet,
   ...keystoreWallet,
@@ -167,8 +165,6 @@ export async function connectWallet(option: WalletOption, chains: Chain[], confi
       })
     case WalletOption.TRONLINK:
       return connectEach(c => uSwap.connectTronLink(c))
-    case WalletOption.EXODUS:
-      return uSwap.connectExodus(chains)
     case WalletOption.FREIGHTER:
       // `silent` restores a session on page load without opening the extension's popup.
       return uSwap.connectFreighter(chains, { silent: config?.silent })
@@ -268,7 +264,7 @@ export async function getAccounts(
     .map(chain => {
       // Scoped to this provider rather than `getAddress(chain)`, which answers from the chain slot —
       // last connect wins. When one chain of a multi-chain connect fails, that files the wallet
-      // already on it under this provider: MetaMask's Ethereum address in an Exodus row, which then
+      // already on it under this provider: MetaMask's Ethereum address in an OKX row, which then
       // reads an empty balance and cannot sign, since every path here resolves the wallet by provider.
       const wallet = uSwap.getWallet(option, chain)
       const raw = wallet?.address
@@ -345,7 +341,6 @@ export const supportedChains = {
   [WalletOption.BRAVE]: braveWallet.connectBrave.supportedChains,
   [WalletOption.COINBASE_WEB]: evmWallet.connectEVMWallet.supportedChains,
   [WalletOption.EIP6963]: evmWallet.connectEVMWallet.supportedChains,
-  [WalletOption.EXODUS]: exodusWallet.connectExodus.supportedChains,
   [WalletOption.FREIGHTER]: freighterWallet.connectFreighter.supportedChains,
   [WalletOption.KEPLR]: keplrWallet.connectKeplr.supportedChains,
   [WalletOption.KEYSTORE]: keystoreWallet.connectKeystore.supportedChains,

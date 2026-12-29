@@ -101,14 +101,6 @@ export const WALLETS: WalletParams[] = [
     supportedChains: supportedChains[WalletOption.RABBY]
   },
   {
-    key: 'exodus',
-    type: WalletType.browser,
-    label: 'Exodus',
-    option: WalletOption.EXODUS,
-    link: 'https://www.exodus.com/browser-extension',
-    supportedChains: supportedChains[WalletOption.EXODUS]
-  },
-  {
     key: 'freighter',
     type: WalletType.browser,
     label: 'Freighter',
@@ -226,7 +218,6 @@ export const isWalletAvailable = (option: WalletOption) => {
     // Some Binance builds publish only the shared `window.unisat`/`window.ethereum` slots, flagged `isBinance`.
     case WalletOption.BINANCE: return window?.binancew3w || getBinanceEVMProvider() || getBinanceBitcoinProvider()
     case WalletOption.TRONLINK: return window?.tronLink || window?.tronWeb
-    case WalletOption.EXODUS: return window?.exodus || window?.ethereum?.isExodus
     // Rabby's own announcement, since `window.ethereum` is MetaMask's unless Rabby is the default wallet.
     case WalletOption.RABBY: return getEIP6963Provider(RABBY_RDNS) || window?.ethereum?.isRabby
     case WalletOption.LEDGER:
