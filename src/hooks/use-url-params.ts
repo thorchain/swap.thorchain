@@ -8,6 +8,7 @@ import { Asset } from '@/components/swap/asset'
 import { isAssetInMode, useAssets, useOutsideAssets } from '@/hooks/use-assets'
 import { PRIVATE_PROVIDER } from '@/lib/aggregator'
 import { linkAssetLabel, parseLinkAmount } from '@/lib/swap-link'
+import { useLinkArrivalStore } from '@/store/link-arrival-store'
 import { useIsPrivateSend, useIsPrivateSwap, useSetIsPrivateSwap } from '@/store/private-swap-store'
 import { useSwapStore } from '@/store/swap-store'
 
@@ -184,7 +185,11 @@ export const useUrlParams = () => {
       buyAsset?.identifier === buyLinked.identifier
     ) {
       const amount = parseLinkAmount(linkAmount.current, sellLinked.decimals)
-      if (amount) setAmountFrom(amount)
+      if (amount) {
+        setAmountFrom(amount)
+        // The widget is embedded in someone else's page: it never opens a dialog by itself.
+        if (!isWidget) useLinkArrivalStore.getState().mark()
+      }
     }
 
     initialized.current = true

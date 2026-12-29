@@ -171,13 +171,27 @@ export const Ledger = ({ wallet }: { wallet: WalletParams; onConnect: () => void
     setPath(pathOptions?.[0])
   }, [pathOptions])
 
+  // The app that has to be open on the device for the chain picked.
+  const ledgerApp = EVM_CHAINS.includes(selectedChain as Chain)
+    ? 'Ethereum'
+    : selectedChain
+      ? chainLabel(selectedChain as Chain)
+      : t('correspondingApp')
+
   const handleConnect = async () => {
     const chains = [selectedChain]
     const derivationPath = path ? DERIVATION_PATHS[path as keyof typeof DERIVATION_PATHS].path(index) : undefined
 
     setConnecting(true)
 
-    connect(WalletOption.LEDGER, chains as Chain[], { derivationPath })
+    // The store reports every device that cannot be read with one generic error, fixed the same way, so the toast
+    // says what to check. Any other error (the Bitcoin app's path check) already says what to do and keeps its words.
+    const describeError = (error: unknown) =>
+      error instanceof Error && error.message === `Failed to get addresses for ${WalletOption.LEDGER}`
+        ? t('ledgerConnectFailed', { app: ledgerApp })
+        : undefined
+
+    connect(WalletOption.LEDGER, chains as Chain[], { derivationPath }, describeError)
       .catch(err => {
         console.log(err)
       })
@@ -262,11 +276,7 @@ export const Ledger = ({ wallet }: { wallet: WalletParams; onConnect: () => void
 
       <div className="text-txt-label-small flex items-start gap-2 px-8 pt-1 pb-3 text-xs">
         <Info className="mt-0.5 size-4 shrink-0" />
-        <span>
-          {t('ledgerUnlockHint', {
-            app: EVM_CHAINS.includes(selectedChain as Chain) ? 'Ethereum' : selectedChain ? chainLabel(selectedChain as Chain) : t('correspondingApp')
-          })}
-        </span>
+        <span>{t('ledgerUnlockHint', { app: ledgerApp })}</span>
       </div>
 
       <div className="flex p-4 md:justify-end md:px-8 md:pt-0 md:pb-8">

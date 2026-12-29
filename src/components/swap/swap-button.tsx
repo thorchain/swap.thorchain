@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Chain } from '@tcswap/core'
 import { QuoteResponseRoute } from '@tcswap/helpers/api'
 import { useTranslations } from 'next-intl'
@@ -12,9 +13,10 @@ import { useBalance } from '@/hooks/use-balance'
 import { useIsLimitSwapPaused, useIsMemolessHalted, useMimir } from '@/hooks/use-mimir'
 import { useQuote } from '@/hooks/use-quote'
 import { useAssetFrom, useAssetTo, useSwap } from '@/hooks/use-swap'
-import { useExternalWalletMode, useSelectedAccount, useSetExternalWalletMode } from '@/hooks/use-wallets'
+import { useExternalWalletMode, useHasHydrated, useSelectedAccount, useSetExternalWalletMode } from '@/hooks/use-wallets'
 import { isDepositOnlyPrivateSell, isMayaProvider, isPrivateSend, isTaprootAddress } from '@/lib/swap-helpers'
 import { useIsLimitSwap, useLimitSwapBuyAmount } from '@/store/limit-swap-store'
+import { useLinkArrivalStore } from '@/store/link-arrival-store'
 import { useIsPrivateSwap, usePrivateSwapAcknowledged } from '@/store/private-swap-store'
 
 interface SwapButtonProps {
@@ -43,7 +45,7 @@ export const SwapButton = ({ instantSwapSupported, instantSwapAvailable }: SwapB
   const isMemolessHalted = useIsMemolessHalted()
   const setExternalWalletMode = useSetExternalWalletMode()
   const { valueFrom } = useSwap()
-  const { quote, isLoading: isQuoting } = useQuote()
+  const { quote, isLoading: isQuoting, error: quoteError } = useQuote()
   const { balance, isLoading: isBalanceLoading } = useBalance()
   const { mimir } = useMimir()
   const isLimitSwapPaused = useIsLimitSwapPaused()
@@ -56,6 +58,33 @@ export const SwapButton = ({ instantSwapSupported, instantSwapAvailable }: SwapB
       : t('button.swap')
 
   const { openDialog } = useDialog()
+
+  // Opened from a swap link with a pair and an amount (an agent, a partner, a shared quote), and the swap needs
+  // a wallet that is not connected: once the first quote is in, show the wallet dialog for the chain being sold,
+  // exactly as the button below would on a click. It is the site's own dialog - no wallet is asked for anything
+  // until the user picks one - and it happens once per visit, never on a plain visit to the site.
+  const walletsHydrated = useHasHydrated()
+  const sellChain = assetFrom?.chain
+  // External wallet mode means the user chose to pay from outside; only a click on the button turns it off.
+  const needsWallet =
+    !selectedAccount &&
+    !externalWalletMode &&
+    !instantSwapSupported &&
+    !isDepositOnlyPrivateSell(isPrivateSwap, sellChain) &&
+    !(isLimitSwap && isLimitSwapDisabled)
+  const hasQuote = !!quote
+  const arrivedFromLink = useLinkArrivalStore(state => state.arrived)
+  const takeLinkArrival = useLinkArrivalStore(state => state.take)
+  useEffect(() => {
+    if (!arrivedFromLink || !walletsHydrated || !sellChain) return
+    // The link's own quote failed: drop the arrival, so a quote the user asks for later never opens a dialog.
+    if (quoteError) return takeLinkArrival()
+    if (!hasQuote) return
+    // Taken whether or not a dialog follows, so a wallet disconnected later in the visit does not open one.
+    takeLinkArrival()
+    // Never on top of another dialog the user already has open.
+    if (needsWallet && !useDialog.getState().dialogs.length) openDialog(ConnectWallet, { chain: sellChain })
+  }, [arrivedFromLink, hasQuote, quoteError, walletsHydrated, sellChain, needsWallet, openDialog, takeLinkArrival])
 
   const onSwap = (quote: QuoteResponseRoute) => {
     openDialog(SwapDialog, { provider: quote.providers[0] })
