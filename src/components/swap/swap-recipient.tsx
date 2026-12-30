@@ -42,6 +42,7 @@ import { useIsLimitSwapPaused, useLimitSwapMaxAge } from '@/hooks/use-mimir'
 import { useIsLimitSwap, useLimitSwapBuyAmount, useLimitSwapExpiry } from '@/store/limit-swap-store'
 import { useReplacementOrder } from '@/store/replacement-order-store'
 import { WalletAccount } from '@/store/wallets-store'
+import { pasteText } from '@/lib/clipboard'
 
 interface SwapRecipientProps {
   provider: ProviderName
@@ -335,9 +336,7 @@ export const SwapRecipient = ({ provider, onFetchQuote }: SwapRecipientProps) =>
                 size="small"
                 className="hidden md:block"
                 onClick={() => {
-                  navigator.clipboard.readText().then(text => {
-                    setAddress(text)
-                  })
+                  pasteText(setAddress)
                 }}
               >
                 {t('recipient.paste')}

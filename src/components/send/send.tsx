@@ -52,6 +52,7 @@ import { Transaction, useSetTransaction } from '@/store/transaction-store'
 import { WalletAccount } from '@/store/wallets-store'
 import { DecimalText } from '@/components/decimal/decimal-text'
 import { cn, generateId, toCurrencyFixed, truncate } from '@/lib/utils'
+import { pasteText } from '@/lib/clipboard'
 
 export interface SendDialogProps {
   isOpen: boolean
@@ -483,9 +484,7 @@ export function Send({ isOpen, onOpenChange, initialToken, account }: SendDialog
                     size="small"
                     className="hidden md:block"
                     onClick={() => {
-                      navigator.clipboard.readText().then(text => {
-                        setRecipient(text)
-                      })
+                      pasteText(setRecipient)
                     }}
                   >
                     {t('paste')}

@@ -34,6 +34,7 @@ import { getUSwap } from '@/lib/wallets'
 import { WalletAccount } from '@/store/wallets-store'
 import { cn, toCurrencyFixed } from '@/lib/utils'
 import { BOND_HOST, BOND_PATH_TABS, BOND_TABS, BondTab } from '@/config'
+import { pasteText } from '@/lib/clipboard'
 
 const RUNE_IDENTIFIER = 'THOR.RUNE'
 const RATE_IDS = [RUNE_IDENTIFIER]
@@ -623,7 +624,7 @@ function AddressField({
         <GenericButton
           size="small"
           className="absolute end-3 top-3 shrink-0"
-          onClick={() => navigator.clipboard.readText().then(text => onChange(text.trim()))}
+          onClick={() => pasteText(text => onChange(text.trim()))}
         >
           {t('paste')}
         </GenericButton>

@@ -20,6 +20,7 @@ import { useResolveAccount } from '@/hooks/use-resolve-account'
 import { blockHeightToDate } from '@/components/send-memo/send-memo-helpers'
 import { WalletAccount } from '@/store/wallets-store'
 import { truncate } from '@/lib/utils'
+import { pasteText } from '@/lib/clipboard'
 
 export function ThornameView({ config }: { config: ThornameConfig }) {
   const t = useTranslations('send')
@@ -73,7 +74,7 @@ export function ThornameView({ config }: { config: ThornameConfig }) {
           <GenericButton
             size="small"
             className="absolute end-3 top-1/2 -translate-y-1/2"
-            onClick={() => navigator.clipboard.readText().then(text => setSearch(text.trim().toLowerCase()))}
+            onClick={() => pasteText(text => setSearch(text.trim().toLowerCase()))}
           >
             {t('paste')}
           </GenericButton>

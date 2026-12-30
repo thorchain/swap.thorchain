@@ -23,6 +23,7 @@ import { useAccounts } from '@/hooks/use-wallets'
 import { useRates } from '@/hooks/use-rates'
 import { getUSwap } from '@/lib/wallets'
 import { cn, toCurrencyFixed } from '@/lib/utils'
+import { pasteText } from '@/lib/clipboard'
 
 export function SendMemo() {
   const t = useTranslations('send')
@@ -141,7 +142,7 @@ export function SendMemo() {
             <GenericButton
               size="small"
               className="absolute end-3 top-3"
-              onClick={() => navigator.clipboard.readText().then(text => setMemo(text.slice(0, 250)))}
+              onClick={() => pasteText(text => setMemo(text.slice(0, 250)))}
             >
               {t('paste')}
             </GenericButton>

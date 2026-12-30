@@ -8,6 +8,7 @@ import { GenericButton } from '@/components/generic-button'
 import { Tooltip } from '@/components/tooltip'
 import { WalletAccount } from '@/store/wallets-store'
 import { cn, truncate } from '@/lib/utils'
+import { pasteText } from '@/lib/clipboard'
 
 interface AddressInputProps {
   value: string
@@ -57,7 +58,7 @@ export function AddressInput({ value, onChange, options = [], placeholder, inval
               />
             </Tooltip>
           ))}
-          <GenericButton size="small" onClick={() => navigator.clipboard.readText().then(text => onChange(text.trim()))}>
+          <GenericButton size="small" onClick={() => pasteText(text => onChange(text.trim()))}>
             {t('paste')}
           </GenericButton>
         </div>
