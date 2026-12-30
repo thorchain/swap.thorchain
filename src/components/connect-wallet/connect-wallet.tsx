@@ -73,7 +73,7 @@ export const ConnectWallet = ({ isOpen, onOpenChange, chain }: ConnectWalletProp
   )
 
   const freighterInstalled = useFreighterInstalled()
-  // Freighter is detected asynchronously; every other wallet by a global it injects.
+  // Varial (the SDK's FREIGHTER) is detected asynchronously; every other wallet by a global it injects.
   const isInstalled = (option: WalletOption) => (option === WalletOption.FREIGHTER ? !!freighterInstalled : isWalletAvailable(option))
 
   const walletGroups = useMemo(() => {
@@ -96,7 +96,7 @@ export const ConnectWallet = ({ isOpen, onOpenChange, chain }: ConnectWalletProp
       { key: 'hardware', label: t('hardware'), wallets: sortGroup(WalletType.hardware) },
       { key: 'mobile', label: t('mobile'), wallets: mobile }
     ].filter(group => group.wallets.length > 0)
-    // `isInstalled` changes only with Freighter's answer.
+    // `isInstalled` changes only with Varial's answer.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [t, freighterInstalled])
 

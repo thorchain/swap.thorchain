@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Freighter">
-  <circle cx="16" cy="16" r="16" fill="#1B1B1B"/>
-  <text x="16" y="16" fill="#F5C542" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif"
-        font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">F</text>
+<svg width="32" height="32" viewBox="0 0 578 578" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="578" height="578" rx="144.5" fill="#0050FF"/>
+    <g transform="translate(91 91)" fill="#fff">
+        <path d="M27.2736 70.1924C20.555 68.7166 15.5721 76.0315 19.2454 81.835L201.848 370.336C205.698 376.419 214.94 374.566 215.986 367.448C238.006 217.676 189.691 105.86 27.2736 70.1924Z"/>
+        <path d="M304.422 22.1192C305.382 20.2076 308.583 20.8965 308.692 23.0383C311.141 71.043 333.537 105.929 375.881 127.695C377.78 128.672 377.115 131.84 374.988 131.949C327.564 134.391 293.094 157.035 271.577 199.881C270.617 201.792 267.417 201.103 267.308 198.962C264.859 150.957 242.462 116.071 200.119 94.3049C198.22 93.3284 198.885 90.1599 201.012 90.0506C248.436 87.6088 282.906 64.965 304.422 22.1192Z"/>
+    </g>
 </svg>

@@ -101,11 +101,13 @@ export const WALLETS: WalletParams[] = [
     supportedChains: supportedChains[WalletOption.RABBY]
   },
   {
+    // Varial is Freighter renamed: the extension and its API are unchanged, so the key (the icon's file name, which
+    // other views derive from the provider) and the SDK's FREIGHTER option keep the old name.
     key: 'freighter',
     type: WalletType.browser,
-    label: 'Freighter',
+    label: 'Varial',
     option: WalletOption.FREIGHTER,
-    link: 'https://www.freighter.app',
+    link: 'https://varialwallet.com',
     supportedChains: supportedChains[WalletOption.FREIGHTER]
   },
   {
@@ -233,7 +235,7 @@ export const isWalletAvailable = (option: WalletOption) => {
     case WalletOption.TREZOR:
     case WalletOption.KEYSTORE: return true
     case WalletOption.WALLETCONNECT: return walletConnectEnabled()
-    // Freighter injects no global: it answers a message, so it is detected asynchronously (useFreighterInstalled).
+    // Varial (formerly Freighter) injects no global: it answers a message, so it is detected asynchronously (useFreighterInstalled).
     case WalletOption.FREIGHTER: return false
 
     case WalletOption.BRAVE:

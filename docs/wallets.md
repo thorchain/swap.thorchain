@@ -50,5 +50,7 @@ Wallet connectors come from the TCSwap SDK (`@tcswap/wallets/*`, source in [TCSw
   key names every WalletConnect account, so pairing one of these while another WalletConnect wallet is connected disconnects that wallet's
   remaining chains, and the generic row is not clickable while any WalletConnect session is up (a connect from it would reuse the named session
   and drop the name).
-- **Freighter** (Stellar) — `@tcswap/wallets/freighter` (`connectFreighter`). It injects no global, so the connect dialog detects it asynchronously
-  (`useFreighterInstalled`); a reload restores it with `silent: true`, which never opens the extension's popup.
+- **Varial** (Stellar; named Freighter before its rebrand) — still `@tcswap/wallets/freighter` (`connectFreighter`), `WalletOption.FREIGHTER`, row
+  key `freighter` and `public/wallets/freighter.svg`: only the label, link and artwork changed, since the extension and its API did not. It
+  injects no global, so the connect dialog detects it asynchronously (`useFreighterInstalled`); a reload restores it with `silent: true`, which
+  never opens the extension's popup.
