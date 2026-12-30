@@ -19,8 +19,8 @@ interface WalletState {
   connectedWallets: WalletOption[]
   hasHydrated: boolean
   externalWalletMode: boolean
-  // The wallet a WalletConnect session was paired as (`'oath'`, `'unstoppable'`), unset for the generic row: the provider
-  // alone says only WalletConnect. Every WalletConnect connect rewrites it, so it never outlives its session.
+  // The wallet a WalletConnect session was paired as (`'oath'`, `'unstoppable'`, `'thorwallet'`), unset for the generic row:
+  // the provider alone says only WalletConnect. Every WalletConnect connect rewrites it, so it never outlives its session.
   walletConnectKey?: string
 
   select: (account?: WalletAccount) => void

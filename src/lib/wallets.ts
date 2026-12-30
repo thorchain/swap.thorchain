@@ -17,6 +17,7 @@ import { vultisigWallet } from '@tcswap/wallets/vultisig'
 import {
   oathWalletconnectTarget,
   preloadWalletconnect,
+  thorwalletWalletconnectTarget,
   unstoppableWalletconnectTarget,
   type WalletconnectTarget,
   walletconnectWallet
@@ -310,6 +311,7 @@ export const walletConnectEnabled = () => !!process.env.NEXT_PUBLIC_WALLETCONNEC
 // The SDK opens the pairing in the wallet's own view: a hand-off to the app on iOS, a QR code elsewhere.
 export const WALLETCONNECT_TARGETS: Record<string, WalletconnectTarget> = {
   oath: { ...oathWalletconnectTarget, iconUrl: '/wallets/oath.svg' },
+  thorwallet: { ...thorwalletWalletconnectTarget, iconUrl: '/wallets/thorwallet.svg' },
   unstoppable: { ...unstoppableWalletconnectTarget, iconUrl: '/wallets/unstoppable.svg', name: 'Unstoppable' }
 }
 

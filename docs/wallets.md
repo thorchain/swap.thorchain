@@ -29,18 +29,21 @@ Wallet connectors come from the TCSwap SDK (`@tcswap/wallets/*`, source in [TCSw
   (`restoreOnly`), and a session ended from the phone removes its chains (`onWalletconnectDisconnect`, then
   `disconnectWallet(WALLETCONNECT, chains)`). The connect dialog calls `preloadWalletconnect` when it opens, so the QR modal opens at once, and
   `isWalletconnectDismissed` tells a closed QR modal from a real error.
-- **Oath Wallet, Unstoppable Wallet** — not connectors of their own: extra rows in the Mobile group (`key: 'oath'`, `key: 'unstoppable'`) that
+- **Oath Wallet, Unstoppable Wallet, THORWallet** — not connectors of their own: extra rows in the Mobile group (`key: 'oath'`,
+  `key: 'unstoppable'`, `key: 'thorwallet'`) that
   connect through WalletConnect (`WalletOption.WALLETCONNECT`), so they are listed under the same project-ID condition and their accounts are
   WalletConnect accounts for signing, restoring and disconnecting. `WALLETCONNECT_TARGETS` in `src/lib/wallets.ts` is the registry, keyed by the
   row's key: each entry is one of the SDK's presets (`oathWalletconnectTarget`, `@tcswap/wallets` 4.3.40 or later;
-  `unstoppableWalletconnectTarget`, 4.3.41 or later) plus the local icon. To add another, add its preset to the SDK and an entry there, a
+  `unstoppableWalletconnectTarget`, 4.3.41 or later; `thorwalletWalletconnectTarget`, 4.3.42 or later) plus the local icon. To add another, add its preset to the SDK and an entry there, a
   `walletConnectTarget(...)` row in `src/components/connect-wallet/config.tsx` and `public/wallets/<key>.svg`. Clicking such a row closes the
   connect dialog and connects at once with `{ walletKey: <key> }`, which `connectWallet` looks up in the registry and passes as the SDK's
   `targetWallet`: the SDK then skips the wallet list and any reusable session, and starts a fresh pairing in the wallet's own view — a hand-off
-  to the app on iOS, a QR code to scan with the wallet elsewhere. A target that names its Android app (`app.android`, as Unstoppable's does) is
-  handed the pairing on an Android phone too. Oath is an iOS app; Unstoppable is on iOS and Android. Their chain lists are narrower than
+  to the app on iOS, a QR code to scan with the wallet elsewhere. A target that names its Android app (`app.android`, as Unstoppable's and THORWallet's do) is
+  handed the pairing on an Android phone too. Oath is an iOS app; Unstoppable and THORWallet are on iOS and Android. Their chain lists are narrower than
   WalletConnect's — Oath: Arbitrum, Avalanche, Base, BNB Smart Chain, Ethereum, THORChain; Unstoppable: Arbitrum, Avalanche,
-  Base, BNB Smart Chain, Ethereum (it also signs Solana and Stellar over WalletConnect, which the SDK's connector does not offer) — less any the connector lacks, so match on the row's `key` (`isWalletConnectTarget`) and its own
+  Base, BNB Smart Chain, Ethereum (it also signs Solana and Stellar over WalletConnect, which the SDK's connector does not offer); THORWallet:
+  Arbitrum, BNB Smart Chain, Ethereum, Maya, Polygon, THORChain (its entry in WalletConnect's wallet registry, which is also where its
+  `thorwallet://` link and store pages come from) — less any the connector lacks, so match on the row's `key` (`isWalletConnectTarget`) and its own
   `supportedChains`, never on `option`, which it shares with the generic WalletConnect row. Once connected, the provider alone says only
   WalletConnect, so the store keeps the row's key (`walletConnectKey`, persisted, rewritten by every WalletConnect connect) and `useWalletInfo`
   (`src/hooks/use-wallets.ts`) resolves the name and icon from it — use that, not `wallet(provider)`, wherever a connected wallet is named. One

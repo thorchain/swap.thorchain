@@ -159,6 +159,15 @@ export const WALLETS: WalletParams[] = [
           Chain.Base,
           Chain.BinanceSmartChain,
           Chain.Ethereum
+        ]),
+        // The chains THORWallet lists in WalletConnect's wallet registry.
+        walletConnectTarget('thorwallet', WALLETCONNECT_TARGETS.thorwallet.homepage ?? 'https://www.thorwallet.org', [
+          Chain.Arbitrum,
+          Chain.BinanceSmartChain,
+          Chain.Ethereum,
+          Chain.Maya,
+          Chain.Polygon,
+          Chain.THORChain
         ])
       ]
     : []),

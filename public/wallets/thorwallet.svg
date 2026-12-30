@@ -1,0 +1,10 @@
+<svg width="32" height="32" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="thorwalletMark" gradientUnits="userSpaceOnUse" x1="132" y1="256" x2="382" y2="256">
+            <stop offset="0" stop-color="#16D5EC"/>
+            <stop offset="1" stop-color="#2DF8A0"/>
+        </linearGradient>
+    </defs>
+    <rect width="512" height="512" rx="128" fill="#0A1B2B"/>
+    <path d="M368 108L201 176L270 251L146 404L336 324L270 251Z" fill="url(#thorwalletMark)" stroke="url(#thorwalletMark)" stroke-width="20" stroke-linejoin="round"/>
+</svg>
