@@ -67,10 +67,11 @@ export const executionTypeOf = (route?: QuoteResponseRoute): SwapExecutionMethod
 
 // THORChain paid by a plain transfer, for a sender with no wallet to attach the memo with (API_V3.md,
 // THORCHAIN_MEMOLESS). The memo is registered at commit and the deposit is matched to it by its amount,
-// whose last five 1e-8 digits are the registration's reference - so the amount to send is the order's,
-// up to 0.001 below the one asked for, and has to be sent exactly. Native coins only, never RUNE.
+// whose last five digits are the registration's reference - so the amount to send is the order's: the
+// one asked for or less than one step above it (0.001; 0.1 for TRX and XRP, which have 6 decimals),
+// never below it, and it has to be sent exactly. Native coins only, never RUNE.
 //
-// Below this the provider answers `amountTooSmall`.
+// Below this the provider answers `amountTooSmall` (two steps: 0.2 for TRX and XRP, with its own figure).
 export const MEMOLESS_MIN_AMOUNT = '0.002'
 
 // A memoless route reads as THORChain everywhere downstream; this is what tells it apart.

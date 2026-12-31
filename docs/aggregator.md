@@ -63,9 +63,10 @@ falling back to a wallet route so the form shows a price and asks for the wallet
 
 ## Memoless (External Wallet Mode)
 
-The aggregator's `THORCHAIN_MEMOLESS` provider, nothing else: native coins only, at least 0.002 of the asset, the exact amount and deposit address
-come from `commit`. Limit orders, and cancelling or modifying one, need a connected wallet — their memo is the app's own, which the memoless rail has
-no room for.
+The aggregator's `THORCHAIN_MEMOLESS` provider, nothing else: native coins only, at least 0.002 of the asset (0.2 for TRX and XRP), the exact amount
+and deposit address come from `commit`. That amount is the one entered or less than one step above it (0.001; 0.1 for TRX and XRP), never below: its
+last five digits are the reference THORChain matches the deposit by, and the server rounds up to it. Limit orders, and cancelling or modifying one,
+need a connected wallet — their memo is the app's own, which the memoless rail has no room for.
 
 THORChain keeps the registered memo for a few hours only (`meta.thorchain.memoless.registrationExpiresAt`, the order's `expiration`). The deposit
 screen shows half of what is left as a "Send within" countdown (`depositDeadline`, `src/lib/deposit-deadline.ts`) and withdraws the deposit details
