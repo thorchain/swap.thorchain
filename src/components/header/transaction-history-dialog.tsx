@@ -134,7 +134,10 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
               // Only with the tracker's refund leg: details stored from the older tracker carry the quote's
               // buy amount on a full refund too, and no such leg.
               const refundLeg = details?.legs?.find((leg: any) => leg.meta?.refund)
-              const isPartialFill = isRefunded && !!refundLeg && Number(details?.toAmount) > 0
+              // The newer tracker calls a partial fill 'completed' and names the cause on the refund leg. A
+              // completed swap can carry a refund leg for a surplus deposit too, so only that cause counts.
+              const isPartialFill =
+                !!refundLeg && (status === 'completed' ? refundLeg.meta.refundReason === 'partial_fill' : isRefunded && Number(details?.toAmount) > 0)
               // The whole deposit came back, so the output on the row is the quote's and never arrived.
               const neverDelivered = isRefunded && !!details && !isPartialFill
               // What came back, from the tracker's refund leg. Not always the sell asset, and a swap that
@@ -223,6 +226,8 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
                             </span>
                           ) : status === 'action_required' ? (
                             <CircleAlert className="text-jacob" size={24} />
+                          ) : isPartialFill ? (
+                            <Undo2 className="text-jacob" size={24} />
                           ) : status === 'completed' ? (
                             <Icon name="check" className="text-green-contrast size-6" />
                           ) : status === 'failed' ? (
@@ -230,7 +235,7 @@ export const TransactionHistoryDialog = ({ isOpen, onOpenChange }: HistoryDialog
                           ) : status === 'expired' ? (
                             <ClockFading className="text-lucian" size={24} />
                           ) : status === 'refunded' ? (
-                            <Undo2 className={isPartialFill ? 'text-jacob' : 'text-txt-label-small'} size={24} />
+                            <Undo2 className="text-txt-label-small" size={24} />
                           ) : status === 'broadcast' ? (
                             <SendHorizontal className="text-txt-label-small" size={24} />
                           ) : (
